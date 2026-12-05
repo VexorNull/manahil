@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>Manahil (مناھل) — Luxury Botanical Tulip Showcase</title>
+    <!-- Tailwind CSS for responsive layout & utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Luxury Calligraphy, Editorial Serif & Arabic/Urdu Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,700;1,700&family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Great+Vibes&family=Inter:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           A TO Z MOBILE-FIRST CSS ARCHITECTURE & BOTANICAL TULIP THEMING
+           ========================================================================== */
+        :root {
+            /* Theme 1 (Default): Rose Velvet */
+            --bg-deep: #14050c;
+            --orb-1: rgba(244, 63, 94, 0.30);
+            --orb-2: rgba(159, 18, 57, 0.28);
+            --orb-3: rgba(251, 207, 232, 0.18);
+            --accent-primary: #ffe4e6;
+            --accent-secondary: #fb7185;
+            --accent-gold: #fde68a;
+            --accent-glow: rgba(244, 63, 94, 0.65);
+            --text-gradient: linear-gradient(120deg, #fff1f2 0%, #fecdd3 24%, #fda4af 48%, #fde68a 74%, #fb7185 100%);
+            --border-gradient: conic-gradient(from var(--angle), transparent 12%, #fb7185, #fde68a, #ffe4e6, #be123c, transparent 88%);
+
+            /* Tulip SVG Painterly Palette */
+            --tulip-main-1: #ff85a1;
+            --tulip-main-2: #be123c;
+            --tulip-side-1: #fecdd3;
+            --tulip-side-2: #e11d48;
+            --tulip-accent-1: #fef08a;
+            --tulip-accent-2: #f59e0b;
+            --leaf-1: #34d399;
+            --leaf-2: #064e3b;
+
+            --petal-rgb: 253, 164, 175;
+            --firefly-rgb: 253, 230, 138;
+            --current-font: 'Great Vibes', cursive;
+        }
+
+        /* Theme 2: Golden Dawn */
+        [data-theme="golden"] {
+            --bg-deep: #06120d;
+            --orb-1: rgba(250, 204, 21, 0.25);
+            --orb-2: rgba(16, 185, 129, 0.22);
+            --orb-3: rgba(254, 243, 199, 0.18);
+            --accent-primary: #fef9c3;
+            --accent-secondary: #facc15;
+            --accent-gold: #fde047;
+            --accent-glow: rgba(250, 204, 21, 0.60);
+            --text-gradient: linear-gradient(120deg, #ffffff 0%, #fef08a 26%, #facc15 52%, #a7f3d0 78%, #fde047 100%);
+            --border-gradient: conic-gradient(from var(--angle), transparent 12%, #facc15, #fef08a, #6ee7b7, #ca8a04, transparent 88%);
+
+            --tulip-main-1: #fef08a;
+            --tulip-main-2: #d97706;
+            --tulip-side-1: #fffbeb;
+            --tulip-side-2: #eab308;
+            --tulip-accent-1: #fde68a;
+            --tulip-accent-2: #b45309;
+            --leaf-1: #6ee7b7;
+            --leaf-2: #064e3b;
+
+            --petal-rgb: 254, 240, 138;
+            --firefly-rgb: 167, 243, 208;
+        }
+
+        /* Theme 3: Lavender Dream */
+        [data-theme="lavender"] {
+            --bg-deep: #0b061a;
+            --orb-1: rgba(168, 85, 247, 0.30);
+            --orb-2: rgba(99, 102, 241, 0.25);
+            --orb-3: rgba(243, 232, 255, 0.18);
+            --accent-primary: #f3e8ff;
+            --accent-secondary: #c084fc;
+            --accent-gold: #e9d5ff;
+            --accent-glow: rgba(192, 132, 252, 0.65);
+            --text-gradient: linear-gradient(120deg, #ffffff 0%, #e9d5ff 25%, #c084fc 50%, #c7d2fe 75%, #e879f9 100%);
+            --border-gradient: conic-gradient(from var(--angle), transparent 12%, #c084fc, #f3e8ff, #818cf8, #7e22ce, transparent 88%);
+
+            --tulip-main-1: #e9d5ff;
+            --tulip-main-2: #7e22ce;
+            --tulip-side-1: #f5d0fe;
+            --tulip-side-2: #a21caf;
+            --tulip-accent-1: #e0e7ff;
+            --tulip-accent-2: #4f46e5;
+            --leaf-1: #5eead4;
+            --leaf-2: #115e59;
+
+            --petal-rgb: 233, 213, 255;
+            --firefly-rgb: 245, 208, 254;
+        }
+
+        /* Theme 4: Peach Blossom */
+        [data-theme="peach"] {
+            --bg-deep: #17080a;
+            --orb-1: rgba(251, 146, 60, 0.28);
+            --orb-2: rgba(244, 114, 182, 0.24);
+            --orb-3: rgba(254, 215, 170, 0.20);
+            --accent-primary: #ffedd5;
+            --accent-secondary: #fb923c;
+            --accent-gold: #fde68a;
+            --accent-glow: rgba(251, 146, 60, 0.65);
+            --text-gradient: linear-gradient(120deg, #fff7ed 0%, #fed7aa 25%, #fb923c 50%, #fbcfe8 75%, #fde68a 100%);
+            --border-gradient: conic-gradient(from var(--angle), transparent 12%, #fb923c, #fde68a, #fda4af, #c2410c, transparent 88%);
+
+            --tulip-main-1: #fed7aa;
+            --tulip-main-2: #ea580c;
+            --tulip-side-1: #fecdd3;
+            --tulip-side-2: #f43f5e;
+            --tulip-accent-1: #fef08a;
+            --tulip-accent-2: #d97706;
+            --leaf-1: #4ade80;
+            --leaf-2: #14532d;
+
+            --petal-rgb: 254, 215, 170;
+            --firefly-rgb: 253, 230, 138;
+        }
+
+        /* Conic Border Angle Property */
+        @property --angle {
+            syntax: '<angle>';
+            initial-value: 0deg;
+            inherits: false;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            background-color: var(--bg-deep);
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.8s ease;
+            position: relative;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        /* ==========================================================================
+           AURORA BOKEH LIGHT ORBS
+           ========================================================================== */
+        .aurora-container {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .aurora-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.9;
+            transition: background 0.8s ease;
+            animation: floatOrb 16s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 65vw;
+            height: 65vw;
+            max-width: 620px;
+            max-height: 620px;
+            background: radial-gradient(circle, var(--orb-1), transparent 70%);
+            top: -14%;
+            left: -14%;
+        }
+
+        .orb-2 {
+            width: 60vw;
+            height: 60vw;
+            max-width: 580px;
+            max-height: 580px;
+            background: radial-gradient(circle, var(--orb-2), transparent 70%);
+            bottom: -14%;
+            right: -12%;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 48vw;
+            height: 48vw;
+            max-width: 460px;
+            max-height: 460px;
+            background: radial-gradient(circle, var(--orb-3), transparent 70%);
+            top: 30%;
+            left: 26%;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(28px, -22px) scale(1.06); }
+            100% { transform: translate(-22px, 28px) scale(0.95); }
+        }
+
+        /* ==========================================================================
+           CANVAS FOR FALLING PETALS & GOLDEN FIREFLIES
+           ========================================================================== */
+        #petal-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ==========================================================================
+           SWAYING PAINTERLY TULIP BOUQUETS
+           ========================================================================== */
+        .tulip-bouquet-wrapper {
+            position: fixed;
+            pointer-events: none;
+            z-index: 4;
+            filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.7));
+            transition: opacity 0.5s ease;
+        }
+
+        .tulip-sway-slow {
+            transform-origin: bottom center;
+            animation: swayTulip 6.4s ease-in-out infinite alternate;
+        }
+
+        .tulip-sway-medium {
+            transform-origin: bottom center;
+            animation: swayTulipReverse 5.0s ease-in-out infinite alternate;
+        }
+
+        .tulip-sway-gentle {
+            transform-origin: bottom center;
+            animation: swayTulip 7.6s ease-in-out infinite alternate;
+            animation-delay: -2s;
+        }
+
+        @keyframes swayTulip {
+            0% { transform: rotate(-3.2deg) translateY(0px); }
+            50% { transform: rotate(2.2deg) translateY(-3px); }
+            100% { transform: rotate(3.8deg) translateY(0px); }
+        }
+
+        @keyframes swayTulipReverse {
+            0% { transform: rotate(3.4deg) translateY(0px); }
+            50% { transform: rotate(-2.0deg) translateY(-3px); }
+            100% { transform: rotate(-3.8deg) translateY(0px); }
+        }
+
+        /* ==========================================================================
+           3D GLASSMORPHISM CARD & LUMINOUS CRESCENT WREATH HALO
+           ========================================================================== */
+        .perspective-stage {
+            perspective: 1100px;
+            z-index: 10;
+        }
+
+        .luxury-card {
+            position: relative;
+            border-radius: 28px;
+            padding: 2.5px;
+            background: var(--border-gradient);
+            animation: spinBorder 7s linear infinite;
+            transform-style: preserve-3d;
+            transition: transform 0.16s ease-out, box-shadow 0.6s ease;
+            box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.88),
+                        0 0 44px -8px var(--accent-glow);
+        }
+
+        @keyframes spinBorder {
+            to { --angle: 360deg; }
+        }
+
+        .luxury-card-inner {
+            position: relative;
+            background: rgba(15, 9, 19, 0.74);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.20),
+                        inset 0 -1px 24px rgba(0, 0, 0, 0.60);
+        }
+
+        .card-spotlight {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.11), transparent 45%);
+            z-index: 2;
+        }
+
+        /* Glowing Crescent & Floral Halo Behind Name */
+        .wreath-halo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: clamp(230px, 64vw, 390px);
+            height: clamp(230px, 64vw, 390px);
+            transform: translate(-50%, -52%);
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.42;
+            animation: haloPulse 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes haloPulse {
+            0% { transform: translate(-50%, -52%) scale(0.97) rotate(-2deg); opacity: 0.36; }
+            100% { transform: translate(-50%, -52%) scale(1.03) rotate(2deg); opacity: 0.52; }
+        }
+
+        /* ==========================================================================
+           FLUID CALLIGRAPHY TYPOGRAPHY ("MANAHIL" & "مناھل")
+           ========================================================================== */
+        .name-display {
+            font-family: var(--current-font);
+            font-size: clamp(3.3rem, 13.5vw, 7.6rem);
+            background: var(--text-gradient);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmerFlow 4.2s linear infinite, gentleBreathe 4.8s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 24px var(--accent-glow));
+            line-height: 1.24;
+            padding: 0.08em 0.22em;
+            transition: filter 0.6s ease;
+            transform: translateZ(45px);
+        }
+
+        @keyframes gentleBreathe {
+            0% { transform: translateZ(45px) scale(1); }
+            100% { transform: translateZ(55px) scale(1.025); }
+        }
+
+        .urdu-subtitle {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.9rem, 6.5vw, 3.2rem);
+            color: var(--accent-primary);
+            text-shadow: 0 0 18px var(--accent-glow);
+            transform: translateZ(30px);
+            transition: color 0.6s ease, text-shadow 0.6s ease;
+        }
+
+        @keyframes shimmerFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        /* ==========================================================================
+           SVG ORNAMENTAL FLOURISHES
+           ========================================================================== */
+        .flourish-svg {
+            stroke: var(--accent-primary);
+            fill: none;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+            transition: stroke 0.6s ease, filter 0.6s ease;
+        }
+
+        .flourish-fill {
+            fill: var(--accent-primary);
+            transition: fill 0.6s ease;
+        }
+
+        .flourish-path {
+            stroke-dasharray: 450;
+            stroke-dashoffset: 0;
+            animation: drawFlourish 2.2s ease-out forwards;
+        }
+
+        @keyframes drawFlourish {
+            from { stroke-dashoffset: 450; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* ==========================================================================
+           RESPONSIVE TOUCH-OPTIMIZED CONTROL BAR & CLEAN WALLPAPER MODE
+           ========================================================================== */
+        .control-dock {
+            background: rgba(16, 10, 22, 0.78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* Hide UI in Clean Wallpaper Mode */
+        body.clean-mode .hide-in-clean {
+            opacity: 0 !important;
+            pointer-events: none !important;
+            transform: translateY(14px);
+        }
+
+        /* Horizontal scroll without ugly scrollbars on small screens */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .font-btn {
+            min-height: 40px;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(255, 255, 255, 0.05);
+            white-space: nowrap;
+        }
+
+        .font-btn:hover, .font-btn:active {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .font-btn.active {
+            border-color: var(--accent-primary);
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 0 16px var(--accent-glow);
+            color: var(--accent-primary);
+        }
+
+        .theme-swatch {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+        }
+
+        .theme-swatch:hover {
+            transform: scale(1.15);
+        }
+
+        .theme-swatch.active {
+            transform: scale(1.2);
+            box-shadow: 0 0 0 2px #14050c, 0 0 0 4px var(--accent-primary), 0 0 16px var(--accent-glow);
+        }
+
+        .action-pill-btn {
+            min-height: 40px;
+            min-width: 40px;
+        }
+
+        #toast {
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-between py-3 sm:py-5 px-3 sm:px-6" data-theme="rose">
+
+    <!-- ==========================================================================
+         SHARED SVG GRADIENTS FOR PAINTERLY TULIP PETALS, DEW & LEAVES
+         ========================================================================== -->
+    <svg width="0" height="0" class="hidden" aria-hidden="true">
+        <defs>
+            <linearGradient id="tulipGradMain" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--tulip-main-1); stop-opacity: 1" />
+                <stop offset="100%" style="stop-color: var(--tulip-main-2); stop-opacity: 1" />
+            </linearGradient>
+            <linearGradient id="tulipGradSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--tulip-side-1); stop-opacity: 1" />
+                <stop offset="100%" style="stop-color: var(--tulip-side-2); stop-opacity: 1" />
+            </linearGradient>
+            <linearGradient id="tulipGradAccent" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--tulip-accent-1); stop-opacity: 1" />
+                <stop offset="100%" style="stop-color: var(--tulip-accent-2); stop-opacity: 1" />
+            </linearGradient>
+            <linearGradient id="tulipLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--leaf-1); stop-opacity: 0.95" />
+                <stop offset="100%" style="stop-color: var(--leaf-2); stop-opacity: 0.95" />
+            </linearGradient>
+            <radialGradient id="dewDropGrad" cx="35%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="60%" stop-color="#ffffff" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+            </radialGradient>
+        </defs>
+    </svg>
+
+    <!-- Aurora Bokeh Background -->
+    <div class="aurora-container">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+    </div>
+
+    <!-- Falling Tulip Petals & Golden Fireflies Canvas -->
+    <canvas id="petal-canvas"></canvas>
+
+    <!-- ==========================================================================
+         CORNER BOTANICAL TULIP BOUQUET #1 (BOTTOM-LEFT — MOBILE & DESKTOP SCALED)
+         ========================================================================== -->
+    <div class="tulip-bouquet-wrapper bottom-0 left-0 w-36 xs:w-44 sm:w-64 md:w-80 opacity-90 sm:opacity-95">
+        <svg viewBox="0 0 320 360" class="w-full h-auto overflow-visible">
+            <g class="tulip-sway-gentle">
+                <path d="M40,360 C20,270 5,190 35,120 C55,190 65,270 65,360 Z" fill="url(#tulipLeafGrad)" opacity="0.85"/>
+                <path d="M95,360 C130,280 185,225 235,195 C195,255 155,305 120,360 Z" fill="url(#tulipLeafGrad)" opacity="0.9"/>
+                <path d="M65,360 C65,260 110,190 155,150 C130,220 105,290 90,360 Z" fill="url(#tulipLeafGrad)" opacity="0.75"/>
+            </g>
+
+            <!-- Tulip 1 -->
+            <g class="tulip-sway-medium">
+                <path d="M55,360 Q45,245 65,145" stroke="url(#tulipLeafGrad)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(65, 145) rotate(-14)">
+                    <path d="M0,-62 C-16,-45 -18,-15 0,0 C18,-15 16,-45 0,-62 Z" fill="url(#tulipGradMain)" opacity="0.85"/>
+                    <path d="M0,2 C-34,-8 -36,-46 -12,-58 C-4,-40 -2,-18 0,2 Z" fill="url(#tulipGradAccent)"/>
+                    <path d="M0,2 C34,-8 36,-46 12,-58 C4,-40 2,-18 0,2 Z" fill="url(#tulipGradAccent)"/>
+                    <path d="M0,4 C-22,-6 -20,-46 0,-64 C20,-46 22,-6 0,4 Z" fill="url(#tulipGradSide)"/>
+                    <!-- Dew Drop -->
+                    <circle cx="-7" cy="-28" r="2.6" fill="url(#dewDropGrad)" />
+                </g>
+            </g>
+
+            <!-- Hero Tall Tulip 2 -->
+            <g class="tulip-sway-slow">
+                <path d="M85,360 Q105,220 135,95" stroke="url(#tulipLeafGrad)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(135, 95) rotate(12)">
+                    <path d="M0,-72 C-20,-50 -22,-18 0,0 C22,-18 20,-50 0,-72 Z" fill="url(#tulipGradSide)" opacity="0.85"/>
+                    <path d="M0,2 C-40,-10 -42,-54 -14,-68 C-5,-46 -2,-20 0,2 Z" fill="url(#tulipGradMain)"/>
+                    <path d="M0,2 C40,-10 42,-54 14,-68 C5,-46 2,-20 0,2 Z" fill="url(#tulipGradMain)"/>
+                    <path d="M0,5 C-26,-8 -24,-54 0,-75 C24,-54 26,-8 0,5 Z" fill="url(#tulipGradSide)"/>
+                    <!-- Dew Drop -->
+                    <circle cx="8" cy="-34" r="3.2" fill="url(#dewDropGrad)" />
+                </g>
+            </g>
+
+            <!-- Tulip 3 -->
+            <g class="tulip-sway-gentle">
+                <path d="M110,360 Q155,260 205,175" stroke="url(#tulipLeafGrad)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(205, 175) rotate(28)">
+                    <path d="M0,-58 C-16,-40 -16,-14 0,0 C16,-14 16,-40 0,-58 Z" fill="url(#tulipGradAccent)" opacity="0.85"/>
+                    <path d="M0,2 C-32,-8 -34,-44 -10,-54 C-4,-38 -2,-16 0,2 Z" fill="url(#tulipGradSide)"/>
+                    <path d="M0,2 C32,-8 34,-44 10,-54 C4,-38 2,-16 0,2 Z" fill="url(#tulipGradSide)"/>
+                    <path d="M0,4 C-20,-6 -18,-44 0,-60 C18,-44 20,-6 0,4 Z" fill="url(#tulipGradMain)"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ==========================================================================
+         CORNER BOTANICAL TULIP BOUQUET #2 (BOTTOM-RIGHT — MOBILE & DESKTOP SCALED)
+         ========================================================================== -->
+    <div class="tulip-bouquet-wrapper bottom-0 right-0 w-36 xs:w-44 sm:w-64 md:w-80 opacity-90 sm:opacity-95 scale-x-[-1]">
+        <svg viewBox="0 0 320 360" class="w-full h-auto overflow-visible">
+            <g class="tulip-sway-gentle">
+                <path d="M40,360 C20,270 5,190 35,120 C55,190 65,270 65,360 Z" fill="url(#tulipLeafGrad)" opacity="0.85"/>
+                <path d="M95,360 C130,280 185,225 235,195 C195,255 155,305 120,360 Z" fill="url(#tulipLeafGrad)" opacity="0.9"/>
+            </g>
+
+            <g class="tulip-sway-slow">
+                <path d="M55,360 Q45,245 68,150" stroke="url(#tulipLeafGrad)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(68, 150) rotate(-12)">
+                    <path d="M0,-62 C-16,-45 -18,-15 0,0 C18,-15 16,-45 0,-62 Z" fill="url(#tulipGradSide)" opacity="0.85"/>
+                    <path d="M0,2 C-34,-8 -36,-46 -12,-58 C-4,-40 -2,-18 0,2 Z" fill="url(#tulipGradMain)"/>
+                    <path d="M0,2 C34,-8 36,-46 12,-58 C4,-40 2,-18 0,2 Z" fill="url(#tulipGradMain)"/>
+                    <path d="M0,4 C-22,-6 -20,-46 0,-64 C20,-46 22,-6 0,4 Z" fill="url(#tulipGradAccent)"/>
+                    <circle cx="-6" cy="-30" r="2.6" fill="url(#dewDropGrad)" />
+                </g>
+            </g>
+
+            <g class="tulip-sway-medium">
+                <path d="M85,360 Q110,220 142,102" stroke="url(#tulipLeafGrad)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(142, 102) rotate(14)">
+                    <path d="M0,-72 C-20,-50 -22,-18 0,0 C22,-18 20,-50 0,-72 Z" fill="url(#tulipGradMain)" opacity="0.85"/>
+                    <path d="M0,2 C-40,-10 -42,-54 -14,-68 C-5,-46 -2,-20 0,2 Z" fill="url(#tulipGradSide)"/>
+                    <path d="M0,2 C40,-10 42,-54 14,-68 C5,-46 2,-20 0,2 Z" fill="url(#tulipGradSide)"/>
+                    <path d="M0,5 C-26,-8 -24,-54 0,-75 C24,-54 26,-8 0,5 Z" fill="url(#tulipGradMain)"/>
+                    <circle cx="9" cy="-36" r="3.2" fill="url(#dewDropGrad)" />
+                </g>
+            </g>
+
+            <g class="tulip-sway-gentle">
+                <path d="M110,360 Q155,260 202,182" stroke="url(#tulipLeafGrad)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                <g transform="translate(202, 182) rotate(26)">
+                    <path d="M0,-58 C-16,-40 -16,-14 0,0 C16,-14 16,-40 0,-58 Z" fill="url(#tulipGradMain)" opacity="0.85"/>
+                    <path d="M0,2 C-32,-8 -34,-44 -10,-54 C-4,-38 -2,-16 0,2 Z" fill="url(#tulipGradAccent)"/>
+                    <path d="M0,2 C32,-8 34,-44 10,-54 C4,-38 2,-16 0,2 Z" fill="url(#tulipGradAccent)"/>
+                    <path d="M0,4 C-20,-6 -18,-44 0,-60 C18,-44 20,-6 0,4 Z" fill="url(#tulipGradSide)"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ==========================================================================
+         TOP-LEFT & TOP-RIGHT HANGING TULIP GARLANDS (RESPONSIVE)
+         ========================================================================== -->
+    <div class="tulip-bouquet-wrapper top-0 left-0 w-28 sm:w-48 opacity-75">
+        <svg viewBox="0 0 220 200" class="w-full h-auto overflow-visible">
+            <g class="tulip-sway-slow" style="transform-origin: top left;">
+                <path d="M0,0 Q60,32 105,88" stroke="url(#tulipLeafGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M22,8 C55,22 72,48 82,76 C60,58 38,36 22,8 Z" fill="url(#tulipLeafGrad)" opacity="0.8"/>
+                <g transform="translate(105, 88) rotate(135)">
+                    <path d="M0,2 C-24,-7 -26,-34 -7,-42 C-2,-29 -1,-13 0,2 Z" fill="url(#tulipGradMain)"/>
+                    <path d="M0,2 C24,-7 26,-34 7,-42 C2,-29 1,-13 0,2 Z" fill="url(#tulipGradMain)"/>
+                    <path d="M0,4 C-15,-5 -14,-34 0,-46 C14,-34 15,-5 0,4 Z" fill="url(#tulipGradAccent)"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <div class="tulip-bouquet-wrapper top-0 right-0 w-28 sm:w-48 opacity-75 scale-x-[-1]">
+        <svg viewBox="0 0 220 200" class="w-full h-auto overflow-visible">
+            <g class="tulip-sway-medium" style="transform-origin: top left;">
+                <path d="M0,0 Q60,32 105,88" stroke="url(#tulipLeafGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M22,8 C55,22 72,48 82,76 C60,58 38,36 22,8 Z" fill="url(#tulipLeafGrad)" opacity="0.8"/>
+                <g transform="translate(105, 88) rotate(135)">
+                    <path d="M0,2 C-24,-7 -26,-34 -7,-42 C-2,-29 -1,-13 0,2 Z" fill="url(#tulipGradSide)"/>
+                    <path d="M0,2 C24,-7 26,-34 7,-42 C2,-29 1,-13 0,2 Z" fill="url(#tulipGradSide)"/>
+                    <path d="M0,4 C-15,-5 -14,-34 0,-46 C14,-34 15,-5 0,4 Z" fill="url(#tulipGradMain)"/>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Top Header Bar with Clean Wallpaper Toggle -->
+    <header class="relative z-20 w-full max-w-4xl flex items-center justify-between gap-2 px-1">
+        <div class="hide-in-clean flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md text-[10px] sm:text-xs tracking-[0.2em] uppercase text-white/85 shadow-lg">
+            <span>🌷</span>
+            <span>Royal Botanical Edition</span>
+        </div>
+
+        <!-- Clean Wallpaper Mode Toggle (Always visible so user can toggle back easily) -->
+        <button id="clean-mode-btn"
+                class="action-pill-btn px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md text-[11px] sm:text-xs tracking-wider uppercase text-white/90 flex items-center gap-1.5 cursor-pointer shadow-lg transition active:scale-95 ml-auto"
+                title="Toggle Clean Wallpaper View">
+            <span id="clean-mode-icon">✨</span>
+            <span id="clean-mode-label">Clean View</span>
+        </button>
+    </header>
+
+    <!-- ==========================================================================
+         MAIN CENTERPIECE 3D GLASSMORPHISM CARD
+         ========================================================================== -->
+    <main class="perspective-stage w-full max-w-3xl my-auto py-2 sm:py-4 flex items-center justify-center">
+        <div id="tilt-card" class="luxury-card w-full cursor-pointer" title="Tap anywhere for a tulip petal & harp sparkle!">
+            <div class="luxury-card-inner px-4 py-8 sm:px-12 sm:py-12 md:py-14 flex flex-col items-center text-center">
+                <!-- Interactive Specular Spotlight -->
+                <div id="card-spotlight" class="card-spotlight"></div>
+
+                <!-- Luminous Golden Crescent & Botanical Wreath Halo Behind Name -->
+                <svg class="wreath-halo flourish-svg" viewBox="0 0 300 300">
+                    <circle cx="150" cy="150" r="122" stroke-width="1.2" stroke-dasharray="6 6" opacity="0.7" />
+                    <path d="M150,22 A128,128 0 1,0 278,150 A112,112 0 1,1 150,22 Z" class="flourish-fill" opacity="0.22" />
+                    <!-- Starlight Sparkles on Wreath -->
+                    <polygon class="flourish-fill" points="150,12 153,22 163,25 153,28 150,38 147,28 137,25 147,22" />
+                    <polygon class="flourish-fill" points="275,150 277,156 283,158 277,160 275,166 273,160 267,158 273,156" />
+                    <polygon class="flourish-fill" points="25,150 27,156 33,158 27,160 25,166 23,160 17,158 23,156" />
+                </svg>
+
+                <!-- Corner Botanical Vine & Mini Tulip Filigree (Top Left & Top Right) -->
+                <svg class="flourish-svg absolute top-3 left-3 sm:top-4 sm:left-4 w-12 h-12 sm:w-20 sm:h-20 opacity-85" viewBox="0 0 110 110">
+                    <path class="flourish-path" stroke-width="1.8" d="M12,98 C12,45 45,12 98,12 M12,70 C28,70 40,58 40,42 C40,30 28,24 20,30" />
+                    <g transform="translate(46, 46) rotate(45)">
+                        <path d="M0,0 C-10,-4 -10,-18 0,-24 C10,-18 10,-4 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                        <path d="M0,0 C-14,-2 -14,-15 -4,-20 C-2,-12 -1,-5 0,0 Z" fill="url(#tulipGradAccent)" stroke="none"/>
+                        <path d="M0,0 C14,-2 14,-15 4,-20 C2,-12 1,-5 0,0 Z" fill="url(#tulipGradAccent)" stroke="none"/>
+                    </g>
+                    <circle class="flourish-fill" cx="98" cy="12" r="2.8" />
+                    <circle class="flourish-fill" cx="12" cy="98" r="2.8" />
+                </svg>
+
+                <svg class="flourish-svg absolute top-3 right-3 sm:top-4 sm:right-4 w-12 h-12 sm:w-20 sm:h-20 opacity-85 scale-x-[-1]" viewBox="0 0 110 110">
+                    <path class="flourish-path" stroke-width="1.8" d="M12,98 C12,45 45,12 98,12 M12,70 C28,70 40,58 40,42 C40,30 28,24 20,30" />
+                    <g transform="translate(46, 46) rotate(45)">
+                        <path d="M0,0 C-10,-4 -10,-18 0,-24 C10,-18 10,-4 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                        <path d="M0,0 C-14,-2 -14,-15 -4,-20 C-2,-12 -1,-5 0,0 Z" fill="url(#tulipGradAccent)" stroke="none"/>
+                        <path d="M0,0 C14,-2 14,-15 4,-20 C2,-12 1,-5 0,0 Z" fill="url(#tulipGradAccent)" stroke="none"/>
+                    </g>
+                    <circle class="flourish-fill" cx="98" cy="12" r="2.8" />
+                    <circle class="flourish-fill" cx="12" cy="98" r="2.8" />
+                </svg>
+
+                <!-- TOP FLORAL CREST WITH BLOOMING TULIP CENTERPIECE -->
+                <div class="relative z-10 flex items-center justify-center mb-1">
+                    <svg class="flourish-svg w-48 sm:w-72 h-12 sm:h-14 overflow-visible" viewBox="0 0 280 56">
+                        <path class="flourish-path" stroke-width="1.6" d="M15,42 C65,42 95,22 140,22 C185,22 215,42 265,42" />
+                        <path class="flourish-path" stroke-width="1.3" d="M60,36 C90,26 115,42 140,32 C165,42 190,26 220,36" />
+                        <path d="M140,32 C125,30 114,22 108,14 C118,16 130,22 140,32 Z" fill="url(#tulipLeafGrad)" stroke="none"/>
+                        <path d="M140,32 C155,30 166,22 172,14 C162,16 150,22 140,32 Z" fill="url(#tulipLeafGrad)" stroke="none"/>
+                        <g transform="translate(140, 31)">
+                            <path d="M0,0 C-15,-5 -16,-24 -5,-30 C-2,-20 -1,-8 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                            <path d="M0,0 C15,-5 16,-24 5,-30 C2,-20 1,-8 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                            <path d="M0,2 C-10,-4 -9,-24 0,-33 C9,-24 10,-4 0,2 Z" fill="url(#tulipGradAccent)" stroke="none"/>
+                        </g>
+                        <circle class="flourish-fill" cx="12" cy="42" r="2.5" />
+                        <circle class="flourish-fill" cx="268" cy="42" r="2.5" />
+                    </svg>
+                </div>
+
+                <!-- HERO CALLIGRAPHY NAME: MANAHIL -->
+                <h1 id="manahil-text" class="name-display font-normal select-none z-10">
+                    Manahil
+                </h1>
+
+                <!-- GRACEFUL URDU CALLIGRAPHY SUBTITLE: مناہل -->
+                <div class="urdu-subtitle -mt-1 sm:-mt-2 mb-1.5 z-10 tracking-wide" lang="ur" dir="rtl">
+                    مناہل
+                </div>
+
+                <!-- BOTTOM FLORAL DIVIDER WITH TWIN TULIP BUDS -->
+                <svg class="flourish-svg w-60 sm:w-[25rem] h-12 sm:h-14 mt-1 mb-2.5 overflow-visible" viewBox="0 0 380 54">
+                    <path class="flourish-path" stroke-width="1.7" d="M15,26 C85,26 125,42 190,26 C255,10 295,26 365,26" />
+                    <path class="flourish-path" stroke-width="1.2" d="M90,26 C125,12 160,40 190,26 C220,12 255,40 290,26" />
+                    <g transform="translate(166, 26) rotate(-90)">
+                        <path d="M0,0 C-9,-3 -10,-16 -3,-21 C-1,-14 0,-6 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                        <path d="M0,0 C9,-3 10,-16 3,-21 C1,-14 0,-6 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                        <path d="M0,1 C-6,-3 -5,-16 0,-23 C5,-16 6,-3 0,1 Z" fill="url(#tulipGradSide)" stroke="none"/>
+                    </g>
+                    <g transform="translate(214, 26) rotate(90)">
+                        <path d="M0,0 C-9,-3 -10,-16 -3,-21 C-1,-14 0,-6 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                        <path d="M0,0 C9,-3 10,-16 3,-21 C1,-14 0,-6 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                        <path d="M0,1 C-6,-3 -5,-16 0,-23 C5,-16 6,-3 0,1 Z" fill="url(#tulipGradSide)" stroke="none"/>
+                    </g>
+                    <polygon class="flourish-fill" points="190,18 197,26 190,34 183,26" />
+                    <circle class="flourish-fill" cx="12" cy="26" r="2.5" />
+                    <circle class="flourish-fill" cx="368" cy="26" r="2.5" />
+                </svg>
+
+                <!-- POETIC MEANING TAGLINE -->
+                <p class="relative z-10 text-[11px] sm:text-sm tracking-[0.22em] sm:tracking-[0.26em] uppercase text-white/85 font-light px-2">
+                    ✦ Spring of Pure Joy &amp; Eternal Grace ✦
+                </p>
+
+                <!-- Corner Botanical Vine & Mini Tulip Filigree (Bottom Left & Bottom Right) -->
+                <svg class="flourish-svg absolute bottom-3 left-3 sm:bottom-4 sm:left-4 w-12 h-12 sm:w-20 sm:h-20 opacity-85 scale-y-[-1]" viewBox="0 0 110 110">
+                    <path class="flourish-path" stroke-width="1.8" d="M12,98 C12,45 45,12 98,12 M12,70 C28,70 40,58 40,42 C40,30 28,24 20,30" />
+                    <g transform="translate(46, 46) rotate(45)">
+                        <path d="M0,0 C-10,-4 -10,-18 0,-24 C10,-18 10,-4 0,0 Z" fill="url(#tulipGradSide)" stroke="none"/>
+                        <path d="M0,0 C-14,-2 -14,-15 -4,-20 C-2,-12 -1,-5 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                        <path d="M0,0 C14,-2 14,-15 4,-20 C2,-12 1,-5 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                    </g>
+                    <circle class="flourish-fill" cx="98" cy="12" r="2.8" />
+                    <circle class="flourish-fill" cx="12" cy="98" r="2.8" />
+                </svg>
+
+                <svg class="flourish-svg absolute bottom-3 right-3 sm:bottom-4 sm:right-4 w-12 h-12 sm:w-20 sm:h-20 opacity-85 scale-[-1]" viewBox="0 0 110 110">
+                    <path class="flourish-path" stroke-width="1.8" d="M12,98 C12,45 45,12 98,12 M12,70 C28,70 40,58 40,42 C40,30 28,24 20,30" />
+                    <g transform="translate(46, 46) rotate(45)">
+                        <path d="M0,0 C-10,-4 -10,-18 0,-24 C10,-18 10,-4 0,0 Z" fill="url(#tulipGradSide)" stroke="none"/>
+                        <path d="M0,0 C-14,-2 -14,-15 -4,-20 C-2,-12 -1,-5 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                        <path d="M0,0 C14,-2 14,-15 4,-20 C2,-12 1,-5 0,0 Z" fill="url(#tulipGradMain)" stroke="none"/>
+                    </g>
+                    <circle class="flourish-fill" cx="98" cy="12" r="2.8" />
+                    <circle class="flourish-fill" cx="12" cy="98" r="2.8" />
+                </svg>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==========================================================================
+         MOBILE-FIRST INTERACTIVE CUSTOMIZATION DOCK
+         ========================================================================== -->
+    <footer class="hide-in-clean relative z-20 w-full max-w-4xl flex flex-col items-center gap-2">
+        <div class="control-dock w-full rounded-2xl p-2.5 sm:px-5 sm:py-3.5 flex flex-col lg:flex-row items-center justify-between gap-2.5 sm:gap-3">
+
+            <!-- 5 Calligraphy & Luxury Fonts (Smooth horizontal scroll on mobile) -->
+            <div class="w-full lg:w-auto flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+                <button class="font-btn active px-3.5 py-1.5 rounded-xl text-base sm:text-lg cursor-pointer"
+                        style="font-family: 'Great Vibes', cursive;"
+                        data-font="'Great Vibes', cursive">
+                    Great Vibes
+                </button>
+                <button class="font-btn px-3.5 py-1.5 rounded-xl text-base sm:text-lg cursor-pointer"
+                        style="font-family: 'Alex Brush', cursive;"
+                        data-font="'Alex Brush', cursive">
+                    Alex Brush
+                </button>
+                <button class="font-btn px-3.5 py-1.5 rounded-xl text-base sm:text-lg cursor-pointer"
+                        style="font-family: 'Pinyon Script', cursive;"
+                        data-font="'Pinyon Script', cursive">
+                    Pinyon Script
+                </button>
+                <button class="font-btn px-3.5 py-1.5 rounded-xl text-sm sm:text-base italic cursor-pointer"
+                        style="font-family: 'Cormorant Garamond', serif;"
+                        data-font="'Cormorant Garamond', serif">
+                    Cormorant
+                </button>
+                <button class="font-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm tracking-wider cursor-pointer"
+                        style="font-family: 'Cinzel Decorative', serif;"
+                        data-font="'Cinzel Decorative', serif">
+                    Cinzel Royal
+                </button>
+            </div>
+
+            <!-- Divider on Desktop -->
+            <div class="hidden lg:block w-px h-8 bg-white/15"></div>
+
+            <!-- 4 Tulip Garden Themes + Petal Shower + Harp Chime Toggle -->
+            <div class="w-full lg:w-auto flex flex-wrap items-center justify-between sm:justify-center gap-3">
+                <!-- Botanical Swatches -->
+                <div class="flex items-center gap-2.5" aria-label="Tulip Garden Themes">
+                    <button class="theme-swatch active rounded-full cursor-pointer"
+                            style="background: linear-gradient(135deg, #fecdd3, #be123c);"
+                            data-theme="rose"
+                            title="Rose Velvet"></button>
+                    <button class="theme-swatch rounded-full cursor-pointer"
+                            style="background: linear-gradient(135deg, #fef08a, #d97706);"
+                            data-theme="golden"
+                            title="Golden Dawn"></button>
+                    <button class="theme-swatch rounded-full cursor-pointer"
+                            style="background: linear-gradient(135deg, #e9d5ff, #7e22ce);"
+                            data-theme="lavender"
+                            title="Lavender Dream"></button>
+                    <button class="theme-swatch rounded-full cursor-pointer"
+                            style="background: linear-gradient(135deg, #fed7aa, #ea580c);"
+                            data-theme="peach"
+                            title="Peach Blossom"></button>
+                </div>
+
+                <!-- Interactive Action Buttons -->
+                <div class="flex items-center gap-2">
+                    <button id="petal-shower-btn"
+                            class="action-pill-btn px-3.5 py-1.5 rounded-xl text-xs font-medium tracking-wider uppercase bg-white/10 hover:bg-white/20 border border-white/15 transition active:scale-95 flex items-center gap-1.5 cursor-pointer shadow-md">
+                        <span>🌷</span>
+                        <span>Shower</span>
+                    </button>
+
+                    <button id="chime-toggle-btn"
+                            class="action-pill-btn px-3 py-1.5 rounded-xl text-xs font-medium tracking-wider uppercase bg-white/10 hover:bg-white/20 border border-white/15 transition active:scale-95 flex items-center gap-1.5 cursor-pointer shadow-md"
+                            title="Toggle Harp Sparkle Chimes on Tap">
+                        <span id="chime-icon">🔇</span>
+                        <span class="hidden xs:inline" id="chime-label">Chime</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle Tasteful Signature -->
+        <div class="text-[10px] tracking-[0.22em] text-white/35 uppercase">
+            Created with ♥ by @vexornull
+        </div>
+    </footer>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-black/80 border border-white/15 text-[11px] tracking-widest uppercase text-white/95 opacity-0 pointer-events-none shadow-xl">
+        Style Updated
+    </div>
+
+    <script>
+        /* ==========================================================================
+           1. DOM REFERENCES & TOAST NOTIFICATION HELPER
+           ========================================================================== */
+        const body = document.body;
+        const root = document.documentElement;
+        const tiltCard = document.getElementById('tilt-card');
+        const spotlight = document.getElementById('card-spotlight');
+        const fontButtons = document.querySelectorAll('.font-btn');
+        const themeSwatches = document.querySelectorAll('.theme-swatch');
+        const petalShowerBtn = document.getElementById('petal-shower-btn');
+        const chimeToggleBtn = document.getElementById('chime-toggle-btn');
+        const chimeIcon = document.getElementById('chime-icon');
+        const cleanModeBtn = document.getElementById('clean-mode-btn');
+        const cleanModeIcon = document.getElementById('clean-mode-icon');
+        const cleanModeLabel = document.getElementById('clean-mode-label');
+        const toast = document.getElementById('toast');
+
+        let toastTimer;
+        function showToast(message) {
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 0)';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, -8px)';
+            }, 1800);
+        }
+
+        /* ==========================================================================
+           2. WEB AUDIO API CELESTIAL HARP / WIND-CHIME SPARKLE (MUTED BY DEFAULT)
+           ========================================================================== */
+        let chimeEnabled = false;
+        let audioCtx = null;
+
+        function playHarpSparkle() {
+            if (!chimeEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                // Pentatonic celestial harp notes (C5, E5, G5, B5, D6, E6)
+                const notes = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51];
+                const now = audioCtx.currentTime;
+
+                for (let i = 0; i < 3; i++) {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    const freq = notes[Math.floor(Math.random() * notes.length)];
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.07);
+
+                    gain.gain.setValueAtTime(0.0001, now + i * 0.07);
+                    gain.gain.exponentialRampToValueAtTime(0.055, now + i * 0.07 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.07 + 1.1);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(now + i * 0.07);
+                    osc.stop(now + i * 0.07 + 1.15);
+                }
+            } catch (err) {
+                // Gracefully ignore if blocked by browser autoplay policy
+            }
+        }
+
+        chimeToggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chimeEnabled = !chimeEnabled;
+            chimeIcon.textContent = chimeEnabled ? '🔔' : '🔇';
+            if (chimeEnabled) {
+                playHarpSparkle();
+                showToast('🔔 Harp Chimes On');
+            } else {
+                showToast('🔇 Harp Chimes Muted');
+            }
+        });
+
+        /* ==========================================================================
+           3. CLEAN WALLPAPER / SCREENSHOT MODE TOGGLE
+           ========================================================================== */
+        cleanModeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isClean = body.classList.toggle('clean-mode');
+            cleanModeIcon.textContent = isClean ? '👁️' : '✨';
+            cleanModeLabel.textContent = isClean ? 'Show Controls' : 'Clean View';
+            if (isClean) {
+                showToast('Wallpaper View — Ready for Screenshot');
+            }
+        });
+
+        /* ==========================================================================
+           4. FONT & BOTANICAL TULIP THEME SWITCHER
+           ========================================================================== */
+        fontButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                fontButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const selectedFont = btn.getAttribute('data-font');
+                root.style.setProperty('--current-font', selectedFont);
+                triggerPetalBurst(window.innerWidth / 2, window.innerHeight / 2, 24);
+                playHarpSparkle();
+                showToast(`Font: ${btn.textContent.trim()}`);
+            });
+        });
+
+        const themeNames = {
+            rose: 'Rose Velvet',
+            golden: 'Golden Dawn',
+            lavender: 'Lavender Dream',
+            peach: 'Peach Blossom'
+        };
+
+        themeSwatches.forEach(swatch => {
+            swatch.addEventListener('click', (e) => {
+                e.stopPropagation();
+                themeSwatches.forEach(s => s.classList.remove('active'));
+                swatch.classList.add('active');
+
+                const theme = swatch.getAttribute('data-theme');
+                body.setAttribute('data-theme', theme);
+                triggerPetalBurst(window.innerWidth / 2, window.innerHeight / 2, 32);
+                playHarpSparkle();
+                showToast(`Palette: ${themeNames[theme]}`);
+            });
+        });
+
+        /* ==========================================================================
+           5. 3D TILT & DYNAMIC SPECULAR SPOTLIGHT (MOUSE + MOBILE TOUCH)
+           ========================================================================== */
+        function handleTilt(clientX, clientY) {
+            const rect = tiltCard.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            spotlight.style.setProperty('--mouse-x', `${x}px`);
+            spotlight.style.setProperty('--mouse-y', `${y}px`);
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -7.5;
+            const rotateY = ((x - centerX) / centerX) * 7.5;
+
+            tiltCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+        }
+
+        function resetTilt() {
+            tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        }
+
+        tiltCard.addEventListener('mousemove', (e) => handleTilt(e.clientX, e.clientY));
+        tiltCard.addEventListener('mouseleave', resetTilt);
+
+        tiltCard.addEventListener('touchmove', (e) => {
+            if (e.touches.length > 0) {
+                handleTilt(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+        tiltCard.addEventListener('touchend', resetTilt);
+
+        /* ==========================================================================
+           6. 60FPS CANVAS ENGINE: 3D-SHADED TULIP PETALS & GOLDEN FIREFLIES
+           ========================================================================== */
+        const canvas = document.getElementById('petal-canvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+        let fireflies = [];
+        let burstParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function getThemeColors() {
+            const styles = getComputedStyle(body);
+            return {
+                petalRGB: styles.getPropertyValue('--petal-rgb').trim() || '253, 164, 175',
+                fireflyRGB: styles.getPropertyValue('--firefly-rgb').trim() || '253, 230, 138'
+            };
+        }
+
+        class TulipPetal {
+            constructor(x, y, isBurst = false) {
+                this.x = x !== undefined ? x : Math.random() * canvas.width;
+                this.y = y !== undefined ? y : Math.random() * canvas.height - canvas.height;
+                this.isBurst = isBurst;
+
+                if (isBurst) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 5.2 + 1.6;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed - 1.4;
+                    this.size = Math.random() * 7.5 + 5.5;
+                    this.life = 1.0;
+                    this.decay = Math.random() * 0.015 + 0.012;
+                } else {
+                    this.vx = (Math.random() - 0.5) * 0.75;
+                    this.vy = Math.random() * 1.05 + 0.5;
+                    this.size = Math.random() * 6.5 + 4.8;
+                    this.life = Math.random() * 0.45 + 0.45;
+                }
+
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotSpeed = (Math.random() - 0.5) * 0.032;
+                this.swayOffset = Math.random() * Math.PI * 2;
+                this.swaySpeed = Math.random() * 0.024 + 0.012;
+                this.flipPhase = Math.random() * Math.PI * 2;
+            }
+
+            update() {
+                this.swayOffset += this.swaySpeed;
+                this.rotation += this.rotSpeed;
+                this.flipPhase += 0.04;
+
+                if (this.isBurst) {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += 0.068;
+                    this.vx *= 0.97;
+                    this.life -= this.decay;
+                } else {
+                    this.x += this.vx + Math.sin(this.swayOffset) * 0.6;
+                    this.y += this.vy;
+
+                    if (this.y > canvas.height + 20) {
+                        this.y = -20;
+                        this.x = Math.random() * canvas.width;
+                    }
+                    if (this.x < -20) this.x = canvas.width + 20;
+                    if (this.x > canvas.width + 20) this.x = -20;
+                }
+            }
+
+            draw(petalRGB) {
+                if (this.life <= 0) return;
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                // Subtle 3D flutter scale
+                const scaleX = 0.7 + 0.3 * Math.abs(Math.sin(this.flipPhase));
+                ctx.scale(scaleX, 1);
+
+                const grad = ctx.createLinearGradient(0, -this.size, 0, this.size);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${this.life * 0.95})`);
+                grad.addColorStop(0.5, `rgba(${petalRGB}, ${this.life})`);
+                grad.addColorStop(1, `rgba(${petalRGB}, ${this.life * 0.4})`);
+
+                ctx.fillStyle = grad;
+                ctx.shadowBlur = 7;
+                ctx.shadowColor = `rgba(${petalRGB}, 0.45)`;
+
+                ctx.beginPath();
+                ctx.moveTo(0, -this.size);
+                ctx.bezierCurveTo(this.size * 0.85, -this.size * 0.4, this.size * 0.75, this.size * 0.65, 0, this.size);
+                ctx.bezierCurveTo(-this.size * 0.75, this.size * 0.65, -this.size * 0.85, -this.size * 0.4, 0, -this.size);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        class Firefly {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.42;
+                this.vy = -Math.random() * 0.48 - 0.14;
+                this.size = Math.random() * 2.2 + 0.9;
+                this.alpha = Math.random();
+                this.pulseSpeed = Math.random() * 0.024 + 0.01;
+                this.pulseDir = 1;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha += this.pulseSpeed * this.pulseDir;
+
+                if (this.alpha >= 0.95 || this.alpha <= 0.12) {
+                    this.pulseDir *= -1;
+                }
+
+                if (this.y < -10) this.y = canvas.height + 10;
+                if (this.x < -10) this.x = canvas.width + 10;
+                if (this.x > canvas.width + 10) this.x = -10;
+            }
+
+            draw(fireflyRGB) {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.fillStyle = `rgba(${fireflyRGB}, ${this.alpha})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = `rgba(${fireflyRGB}, 0.9)`;
+
+                ctx.beginPath();
+                const r = this.size;
+                ctx.moveTo(0, -r * 1.8);
+                ctx.quadraticCurveTo(0, 0, r * 1.8, 0);
+                ctx.quadraticCurveTo(0, 0, 0, r * 1.8);
+                ctx.quadraticCurveTo(0, 0, -r * 1.8, 0);
+                ctx.quadraticCurveTo(0, 0, 0, -r * 1.8);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            petals = [];
+            fireflies = [];
+            const isMobile = window.innerWidth < 640;
+            const petalCount = isMobile ? 18 : 32;
+            const fireflyCount = isMobile ? 28 : 52;
+
+            for (let i = 0; i < petalCount; i++) {
+                const p = new TulipPetal();
+                p.y = Math.random() * canvas.height;
+                petals.push(p);
+            }
+            for (let i = 0; i < fireflyCount; i++) {
+                fireflies.push(new Firefly());
+            }
+        }
+
+        function triggerPetalBurst(x, y, count = 24) {
+            const safeCount = window.innerWidth < 640 ? Math.min(count, 20) : count;
+            for (let i = 0; i < safeCount; i++) {
+                burstParticles.push(new TulipPetal(x, y, true));
+            }
+        }
+
+        function triggerPetalShower() {
+            const columns = window.innerWidth < 640 ? 12 : 20;
+            for (let i = 0; i < columns; i++) {
+                const px = (canvas.width / columns) * i + Math.random() * 35;
+                const py = -Math.random() * 140 - 10;
+                const showerPetal = new TulipPetal(px, py, true);
+                showerPetal.vx = (Math.random() - 0.5) * 1.6;
+                showerPetal.vy = Math.random() * 2.4 + 1.7;
+                showerPetal.decay = 0.006;
+                burstParticles.push(showerPetal);
+            }
+            playHarpSparkle();
+            showToast('🌷 Tulip Petal Shower!');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            triggerPetalBurst(e.clientX, e.clientY, 22);
+            playHarpSparkle();
+        });
+
+        petalShowerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            triggerPetalShower();
+        });
+
+        function animateScene() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const { petalRGB, fireflyRGB } = getThemeColors();
+
+            fireflies.forEach(f => {
+                f.update();
+                f.draw(fireflyRGB);
+            });
+
+            petals.forEach(p => {
+                p.update();
+                p.draw(petalRGB);
+            });
+
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                const bp = burstParticles[i];
+                bp.update();
+                bp.draw(petalRGB);
+                if (bp.life <= 0) {
+                    burstParticles.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(animateScene);
+        }
+
+        window.onload = function () {
+            initParticles();
+            animateScene();
+            setTimeout(() => {
+                triggerPetalBurst(window.innerWidth / 2, window.innerHeight / 2, 26);
+            }, 350);
+        };
+    </script>
+</body>
+</html>
