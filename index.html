@@ -1005,6 +1005,7 @@
     <div class="scroll-fill" id="scroll-fill"></div>
   </div>
   <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
+  <audio id="bg-music" src="https://files.catbox.moe/nbabkn.mp3" loop preload="auto" aria-hidden="true" style="display:none;"></audio>
 
   <div class="wrap">
     <header>
@@ -1337,6 +1338,42 @@ apke ghar mai sb kese hain?</div>
         body: "Din guzarte ja rahe hain, aur har baat mein wohi pehle din jaisi apniyat aur khushi barkarar rahe."
       }
     ];
+
+    // Background music unlock on first user interaction (no visible controls/button)
+    const bgMusic = document.getElementById("bg-music");
+    if (bgMusic) {
+      bgMusic.volume = 0.65;
+    }
+    let musicStarted = false;
+
+    function unlockBgMusic() {
+      if (musicStarted || !bgMusic) return;
+      const playPromise = bgMusic.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.then(() => {
+          musicStarted = true;
+          removeUnlockListeners();
+        }).catch(() => {});
+      } else {
+        musicStarted = true;
+        removeUnlockListeners();
+      }
+    }
+
+    const unlockEvents = ["pointerdown", "touchstart", "click", "scroll", "keydown"];
+    function removeUnlockListeners() {
+      unlockEvents.forEach((evt) => {
+        window.removeEventListener(evt, unlockBgMusic, { capture: true });
+        document.removeEventListener(evt, unlockBgMusic, { capture: true });
+      });
+    }
+
+    unlockEvents.forEach((evt) => {
+      window.addEventListener(evt, unlockBgMusic, { passive: true, capture: true });
+      document.addEventListener(evt, unlockBgMusic, { passive: true, capture: true });
+    });
+
+    unlockBgMusic();
 
     // Day / Evening palette toggle
     const modeToggle = document.getElementById("mode-toggle");
