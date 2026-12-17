@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manahil &amp; Tanveer — 08.11.2026</title>
+  <title>Manveer — Manahil &amp; Tanveer · 08.11.2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -22,6 +22,9 @@
       --tulip-blush: #f2d5dc;
       --tulip-mist: #f8e8ec;
       --stem: #556b58;
+      --tanveer-blue: #3b5998;
+      --manahil-purple: #6e4f8c;
+      --shared-black: #1e1c20;
       --line: rgba(36, 29, 34, 0.11);
       --line-strong: rgba(36, 29, 34, 0.22);
       --shadow-soft: 0 14px 36px rgba(36, 29, 34, 0.045);
@@ -40,6 +43,9 @@
       --tulip-blush: rgba(217, 119, 144, 0.18);
       --tulip-mist: rgba(217, 119, 144, 0.12);
       --stem: #77947b;
+      --tanveer-blue: #6d92df;
+      --manahil-purple: #a782cc;
+      --shared-black: #0f0d10;
       --line: rgba(245, 238, 233, 0.11);
       --line-strong: rgba(245, 238, 233, 0.22);
       --shadow-soft: 0 16px 38px rgba(0, 0, 0, 0.28);
@@ -85,7 +91,7 @@
     .scroll-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--tulip), var(--stem));
+      background: linear-gradient(90deg, var(--tanveer-blue), var(--tulip), var(--manahil-purple));
       transition: width 0.12s linear;
     }
 
@@ -124,7 +130,7 @@
     .wrap {
       position: relative;
       z-index: 1;
-      max-width: 840px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -144,27 +150,32 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
 
     .brand-mark {
       font-family: "Cormorant Garamond", serif;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--ink);
       text-transform: none;
+    }
+
+    .brand-mark span {
+      color: var(--tulip);
+      font-style: italic;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -199,7 +210,7 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .header-date {
@@ -213,7 +224,7 @@
       border: 1px solid var(--line-strong);
       color: var(--ink);
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 5px 11px;
@@ -257,7 +268,7 @@
       line-height: 1.01;
       letter-spacing: -0.015em;
       color: var(--ink);
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
 
     h1 .amp {
@@ -267,17 +278,26 @@
       padding: 0 6px;
     }
 
+    .manveer-sub {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--tulip-deep);
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
     .lead {
       font-size: 1.02rem;
       color: var(--ink-muted);
-      max-width: 455px;
+      max-width: 465px;
       margin-bottom: 28px;
     }
 
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 22px;
       padding-top: 18px;
       border-top: 1px solid var(--line);
       font-size: 0.88rem;
@@ -448,6 +468,289 @@
     .clock-subbar strong {
       color: var(--tulip-deep);
       font-weight: 500;
+    }
+
+    /* Birthday Countdowns */
+    .birthdays-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .bday-card {
+      background: linear-gradient(180deg, var(--paper-elevated), var(--paper-soft));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s var(--ease), border-color 0.3s ease;
+    }
+
+    .bday-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .bday-card.tanveer::before {
+      background: linear-gradient(90deg, var(--tanveer-blue), var(--shared-black));
+    }
+
+    .bday-card.manahil::before {
+      background: linear-gradient(90deg, var(--manahil-purple), var(--shared-black));
+    }
+
+    .bday-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+    }
+
+    .bday-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .bday-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .bday-date {
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--ink-muted);
+    }
+
+    .bday-timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .bday-unit {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .bday-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bday-lbl {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .bday-status {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Combined Heart Photo Frame */
+    .heart-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--paper-elevated);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .heart-photo-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-soft);
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .heart-photo-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .heart-photo-fallback {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    .heart-copy .heart-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tulip-deep);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .heart-copy h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.1rem;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .heart-copy p {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    .heart-quote {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.28rem;
+      color: var(--ink);
+      padding-left: 14px;
+      border-left: 2px solid var(--tulip);
+      margin-bottom: 20px;
+    }
+
+    /* Two Halves / Our Little Things */
+    .duo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .duo-card {
+      background: var(--paper-elevated);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .duo-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .duo-card-header h3 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .duo-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .color-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--paper-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .color-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .fav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .fav-list li strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .shared-banner {
+      margin-top: 16px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(59, 89, 152, 0.08), rgba(30, 28, 32, 0.08), rgba(110, 79, 140, 0.08));
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .shared-banner em {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.15rem;
+      color: var(--tulip-deep);
     }
 
     /* First Conversation Thread */
@@ -745,6 +1048,10 @@
       font-size: 0.82rem;
       padding: 8px 14px;
       border-radius: 8px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
@@ -920,7 +1227,7 @@
     .footer-sign {
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: var(--ink);
     }
 
@@ -950,14 +1257,20 @@
       }
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 780px) {
       header {
         border-radius: 18px;
         position: static;
       }
 
-      .hero {
+      .hero,
+      .birthdays-grid,
+      .heart-showcase,
+      .duo-grid {
         grid-template-columns: 1fr;
+      }
+
+      .hero {
         padding: 44px 0 40px;
         gap: 32px;
       }
@@ -971,7 +1284,6 @@
         max-width: 90%;
       }
 
-      .clock-row,
       .promises-grid {
         grid-template-columns: 1fr;
       }
@@ -984,7 +1296,8 @@
         grid-template-columns: 1fr;
       }
 
-      .letter-box {
+      .letter-box,
+      .heart-showcase {
         padding: 24px 20px;
       }
 
@@ -1009,16 +1322,18 @@
 
   <div class="wrap">
     <header>
-      <span class="brand-mark">M &amp; T</span>
+      <span class="brand-mark">Manveer <span>&middot;</span> M &amp; T</span>
       <nav class="nav-links" aria-label="Sections">
         <a href="#clock">Time</a>
+        <a href="#birthdays">Birthdays</a>
+        <a href="#our-heart">Our Heart</a>
+        <a href="#about-us">Us</a>
         <a href="#first-chat">First Chat</a>
         <a href="#garden">Tulips</a>
         <a href="#notes">Notes</a>
-        <a href="#promises">Promises</a>
       </nav>
       <div class="header-right">
-        <span class="header-date">8 Nov 2026 &middot; 8:27 PM</span>
+        <span class="header-date">8 Nov 2026</span>
         <button type="button" class="mode-toggle" id="mode-toggle" aria-label="Toggle day or evening palette">Evening</button>
       </div>
     </header>
@@ -1026,13 +1341,14 @@
     <main>
       <section class="hero visible">
         <div>
-          <div class="kicker">For Manahil &mdash; who loves tulips</div>
+          <div class="kicker">Manveer &mdash; For Manahil &amp; Tanveer</div>
           <h1>
             Manahil <span class="amp">&amp;</span> Tanveer
           </h1>
+          <div class="manveer-sub">Known together as Manveer</div>
           <p class="lead">
             The engagement/proposal was finalized on 8 November 2026, and our conversation started at 8:27 PM.
-A quiet little page kept just for us.
+            Two halves, one heart, and a quiet little page kept just for us.
           </p>
           <div class="hero-meta">
             <span>
@@ -1044,8 +1360,8 @@ A quiet little page kept just for us.
               8:27 PM
             </span>
             <span>
-              <strong>Favourite Flower</strong>
-              Tulip
+              <strong>Couple Name</strong>
+              Manveer
             </span>
           </div>
         </div>
@@ -1096,6 +1412,165 @@ A quiet little page kept just for us.
         <div class="clock-subbar">
           <span>Total heartbeats (~72 bpm): <strong id="heartbeats">0</strong></span>
           <span>Next monthly 8th: <strong id="next-eighth">—</strong></span>
+        </div>
+      </section>
+
+      <!-- Birthday Countdowns -->
+      <section id="birthdays">
+        <div class="section-top">
+          <h2>Our Birthday Countdowns</h2>
+          <span class="section-note">Counting down to our favorite days</span>
+        </div>
+
+        <div class="birthdays-grid">
+          <div class="bday-card tanveer">
+            <div class="bday-head">
+              <span class="bday-name">Tanveer’s Birthday</span>
+              <span class="bday-date">10 July</span>
+            </div>
+            <div class="bday-timer">
+              <div class="bday-unit">
+                <div class="bday-num" id="t-days">0</div>
+                <div class="bday-lbl">Days</div>
+              </div>
+              <div class="bday-unit">
+                <div class="bday-num" id="t-hours">00</div>
+                <div class="bday-lbl">Hours</div>
+              </div>
+              <div class="bday-unit">
+                <div class="bday-num" id="t-mins">00</div>
+                <div class="bday-lbl">Mins</div>
+              </div>
+              <div class="bday-unit">
+                <div class="bday-num" id="t-secs">00</div>
+                <div class="bday-lbl">Secs</div>
+              </div>
+            </div>
+            <div class="bday-status" id="t-status">Until 10 July</div>
+          </div>
+
+          <div class="bday-card manahil">
+            <div class="bday-head">
+              <span class="bday-name">Manahil’s Birthday</span>
+              <span class="bday-date">7 August</span>
+            </div>
+            <div class="bday-timer">
+              <div class="bday-unit">
+                <div class="bday-num" id="m-days">0</div>
+                <div class="bday-lbl">Days</div>
+              </div>
+              <div class="bday-unit">
+                <div class="bday-num" id="m-hours">00</div>
+                <div class="bday-lbl">Hours</div>
+              </div>
+              <div class="bday-unit">
+                <div class="bday-num" id="m-mins">00</div>
+                <div class="bday-lbl">Mins</div>
+              </div>
+              <div class="bday-unit">
+                <div class="bday-num" id="m-secs">00</div>
+                <div class="bday-lbl">Secs</div>
+              </div>
+            </div>
+            <div class="bday-status" id="m-status">Until 7 August</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two Halves, One Heart Image -->
+      <section id="our-heart">
+        <div class="section-top">
+          <h2>Two Halves, One Heart</h2>
+          <span class="section-note">Made by both of us</span>
+        </div>
+
+        <div class="heart-showcase">
+          <div class="heart-photo-wrap">
+            <img
+              id="heart-img"
+              src="https://lh3.googleusercontent.com/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd=w1200"
+              alt="Two halves of a heart drawn by Manahil and Tanveer joined together"
+              onerror="handleHeartImgError(this)"
+            />
+            <div class="heart-photo-fallback" id="heart-fallback">
+              <p>Our heart drawing is saved on Google Drive.</p>
+              <a class="btn primary" href="https://drive.google.com/file/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd/view" target="_blank" rel="noopener noreferrer" style="margin-top:12px;">View Picture on Drive</a>
+            </div>
+          </div>
+
+          <div class="heart-copy">
+            <span class="heart-kicker">Manveer Keepsake</span>
+            <h3>Half hers, half mine — complete together.</h3>
+            <p>
+              She drew one half of the heart, and I drew the other. Separately they were just two quiet lines,
+              but the moment we put them side by side, they became the whole picture.
+            </p>
+            <div class="heart-quote">
+              “Just like this drawing, we are two different halves that make one complete story.”
+            </div>
+            <div class="btn-row">
+              <a class="btn" href="https://drive.google.com/file/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd/view" target="_blank" rel="noopener noreferrer">Open Full Image</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us / Colors & Favorites -->
+      <section id="about-us">
+        <div class="section-top">
+          <h2>Our Little Things</h2>
+          <span class="section-note">Blue, Purple, Black &amp; everything in between</span>
+        </div>
+
+        <div class="duo-grid">
+          <div class="duo-card">
+            <div class="duo-card-header">
+              <h3>Tanveer</h3>
+              <span class="duo-tag">10 July</span>
+            </div>
+            <div class="color-row">
+              <span class="color-chip">
+                <span class="color-dot" style="background: #3b5998;"></span>Blue
+              </span>
+              <span class="color-chip">
+                <span class="color-dot" style="background: #1e1c20;"></span>Black
+              </span>
+            </div>
+            <ul class="fav-list">
+              <li><strong>Favorite colors:</strong> Calm Blue &amp; classic Black.</li>
+              <li><strong>Special day:</strong> 10 July.</li>
+              <li><strong>Always remembers:</strong> Fresh tulips &amp; our 8:27 PM start.</li>
+            </ul>
+          </div>
+
+          <div class="duo-card">
+            <div class="duo-card-header">
+              <h3>Manahil</h3>
+              <span class="duo-tag">7 August</span>
+            </div>
+            <div class="color-row">
+              <span class="color-chip">
+                <span class="color-dot" style="background: #6e4f8c;"></span>Purple
+              </span>
+              <span class="color-chip">
+                <span class="color-dot" style="background: #1e1c20;"></span>Black
+              </span>
+            </div>
+            <ul class="fav-list">
+              <li><strong>Favorite colors:</strong> Soft Purple &amp; classic Black.</li>
+              <li><strong>Favorite flower:</strong> Tulips, always.</li>
+              <li><strong>Movie mood:</strong> Late-night Horror movies.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="shared-banner">
+          <span>What ties us together:</span>
+          <em>Black</em>
+          <span>&middot;</span>
+          <em>Our 8:27 PM story</em>
+          <span>&middot;</span>
+          <em>Manveer</em>
         </div>
       </section>
 
@@ -1177,14 +1652,14 @@ apke ghar mai sb kese hain?</div>
             <button type="button" class="swatch-btn active" data-color="#c9647d">
               <span class="swatch-dot" style="background:#c9647d"></span>Rose
             </button>
+            <button type="button" class="swatch-btn" data-color="#6e4f8c">
+              <span class="swatch-dot" style="background:#6e4f8c"></span>Purple
+            </button>
+            <button type="button" class="swatch-btn" data-color="#3b5998">
+              <span class="swatch-dot" style="background:#3b5998"></span>Blue
+            </button>
             <button type="button" class="swatch-btn" data-color="#e396ab">
               <span class="swatch-dot" style="background:#e396ab"></span>Blush
-            </button>
-            <button type="button" class="swatch-btn" data-color="#b64863">
-              <span class="swatch-dot" style="background:#b64863"></span>Crimson
-            </button>
-            <button type="button" class="swatch-btn" data-color="#f2c4ce">
-              <span class="swatch-dot" style="background:#f2c4ce"></span>Soft Pearl
             </button>
           </div>
           <div class="btn-row">
@@ -1202,7 +1677,7 @@ apke ghar mai sb kese hain?</div>
       <section id="notes">
         <div class="section-top">
           <h2>Little Notes</h2>
-          <span class="section-note">Manahil &amp; Tanveer</span>
+          <span class="section-note">Manveer &middot; Manahil &amp; Tanveer</span>
         </div>
 
         <div class="letter-box">
@@ -1249,14 +1724,21 @@ apke ghar mai sb kese hain?</div>
             <span class="m-stamp">8 November 2026</span>
             <div class="m-desc">
               <strong>Baat pakki</strong>
-              <span>Manahil aur Tanveer ke darmiyan ek naya aur pakka rishta tay hua.</span>
+              <span>Manahil aur Tanveer ke darmiyan ek naya aur pakka rishta tay hua — Manveer.</span>
             </div>
           </li>
           <li>
-            <span class="m-stamp">Tulips</span>
+            <span class="m-stamp">Two Halves</span>
+            <div class="m-desc">
+              <strong>One complete heart</strong>
+              <span>Adha dil uska, adha mera—saath mila kar poori kahani.</span>
+            </div>
+          </li>
+          <li>
+            <span class="m-stamp">Tulips &amp; Horror</span>
             <div class="m-desc">
               <strong>Jo tumhein pasand hai</strong>
-              <span>Jahan bhi tulips hon, wahan tumhari pasand aur muskurahat yaad aati hai.</span>
+              <span>Tulips, purple, black, aur horror movies—choti choti cheezen jo tumhari yaad dilati hain.</span>
             </div>
           </li>
         </ul>
@@ -1285,15 +1767,15 @@ apke ghar mai sb kese hain?</div>
           <button type="button" class="promise-item" data-id="p3">
             <span class="check-box">✓</span>
             <span class="promise-copy">
-              <strong>Keep the 8:27 PM warmth</strong>
-              <span>That easy comfort from the very beginning.</span>
+              <strong>A horror movie night</strong>
+              <span>Because Manahil’s movie pick always wins.</span>
             </span>
           </button>
           <button type="button" class="promise-item" data-id="p4">
             <span class="check-box">✓</span>
             <span class="promise-copy">
-              <strong>Show up with patience</strong>
-              <span>Growing steadily year after year.</span>
+              <strong>Keep the 8:27 PM warmth</strong>
+              <span>Growing steadily together as Manveer.</span>
             </span>
           </button>
         </div>
@@ -1305,15 +1787,15 @@ apke ghar mai sb kese hain?</div>
       <div class="btn-row">
         <button type="button" class="btn" id="print-btn">Print / Save PDF</button>
       </div>
-      <span class="footer-sign">Manahil &amp; Tanveer</span>
+      <span class="footer-sign">Manveer — Manahil &amp; Tanveer</span>
     </footer>
   </div>
 
   <script>
     const START_MOMENT = new Date("2026-11-08T20:27:00");
-    const STORAGE_KEY_NOTES = "mt_tulip_notes_v1";
+    const STORAGE_KEY_NOTES = "mt_tulip_notes_v2";
     const STORAGE_KEY_PROMISES = "mt_tulip_promises_v1";
-    const STORAGE_KEY_GARDEN = "mt_tulip_garden_v1";
+    const STORAGE_KEY_GARDEN = "mt_tulip_garden_v2";
     const STORAGE_KEY_MODE = "mt_tulip_mode_v1";
 
     const DEFAULT_NOTES = [
@@ -1323,14 +1805,14 @@ apke ghar mai sb kese hain?</div>
         body: "Sab kuch us waqt se badal gaya jab 8:27 PM par hamari baat shuru hui. Ek choti si shuruat jo ab sabse khaas lagti hai."
       },
       {
-        label: "Baat Pakki",
-        title: "8 November 2026",
-        body: "Baat pakki hone ka din hamesha alag rahega—Manahil aur Tanveer ka naam ek saath aur ek naye safar ki pehli dastak."
+        label: "Manveer",
+        title: "Two Halves, One Name",
+        body: "Manahil aur Tanveer — aur dono ko mila kar Manveer. Jaise adha dil tumhara aur adha mera mil kar poora hota hai."
       },
       {
         label: "For Manahil",
-        title: "Tulips & You",
-        body: "Tumhein tulip pasand hai, aur ab jab bhi koi tulip dikhta hai to bas tumhari yaad aur ek sukoon sa mehsoos hota hai."
+        title: "Tulips, Purple & Horror Movies",
+        body: "Tulips tumhari pasand hain, purple aur black tumhare rang hain, aur horror movies tumhara mood—sab kuch is page mein mehfooz hai."
       },
       {
         label: "Us & Now",
@@ -1339,7 +1821,19 @@ apke ghar mai sb kese hain?</div>
       }
     ];
 
-    // Background music unlock on first user interaction (no visible controls/button)
+    // Fallback handler for Google Drive heart image
+    let heartFallbackTried = false;
+    function handleHeartImgError(img) {
+      if (!heartFallbackTried) {
+        heartFallbackTried = true;
+        img.src = "https://drive.google.com/uc?export=view&id=1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd";
+      } else {
+        img.style.display = "none";
+        document.getElementById("heart-fallback").style.display = "block";
+      }
+    }
+
+    // Background music unlock on first user interaction
     const bgMusic = document.getElementById("bg-music");
     if (bgMusic) {
       bgMusic.volume = 0.65;
@@ -1449,13 +1943,54 @@ apke ghar mai sb kese hain?</div>
 
     document.getElementById("replay-chat-btn").addEventListener("click", playChatSequence);
 
-    // Clock & stats
+    // Main Clock & stats
     function getNextEighth(fromDate) {
       const candidate = new Date(fromDate.getFullYear(), fromDate.getMonth(), 8, 20, 27, 0);
       if (candidate <= fromDate) {
         candidate.setMonth(candidate.getMonth() + 1);
       }
       return candidate;
+    }
+
+    // Birthday Countdown Helper (month is 0-indexed: July = 6, August = 7)
+    function updateBirthdayCard(now, monthIndex, dayNum, prefix, labelName) {
+      const isToday = now.getMonth() === monthIndex && now.getDate() === dayNum;
+      const statusEl = document.getElementById(`${prefix}-status`);
+
+      if (isToday) {
+        document.getElementById(`${prefix}-days`).textContent = "0";
+        document.getElementById(`${prefix}-hours`).textContent = "00";
+        document.getElementById(`${prefix}-mins`).textContent = "00";
+        document.getElementById(`${prefix}-secs`).textContent = "00";
+        statusEl.textContent = `Happy Birthday, ${labelName}!`;
+        return;
+      }
+
+      let target = new Date(now.getFullYear(), monthIndex, dayNum, 0, 0, 0);
+      if (target <= now) {
+        target = new Date(now.getFullYear() + 1, monthIndex, dayNum, 0, 0, 0);
+      }
+
+      let diff = target - now;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= 1000 * 60 * 60 * 24;
+      const h = Math.floor(diff / (1000 * 60 * 60));
+      diff %= 1000 * 60 * 60;
+      const m = Math.floor(diff / (1000 * 60));
+      diff %= 1000 * 60;
+      const s = Math.floor(diff / 1000);
+
+      document.getElementById(`${prefix}-days`).textContent = d;
+      document.getElementById(`${prefix}-hours`).textContent = String(h).padStart(2, "0");
+      document.getElementById(`${prefix}-mins`).textContent = String(m).padStart(2, "0");
+      document.getElementById(`${prefix}-secs`).textContent = String(s).padStart(2, "0");
+
+      const targetStr = target.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      statusEl.textContent = `Counting down to ${targetStr}`;
     }
 
     function updateClock() {
@@ -1490,6 +2025,10 @@ apke ghar mai sb kese hain?</div>
       document.getElementById("next-eighth").textContent =
         nextEighth.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
         ` (${daysUntilEighth}d)`;
+
+      // Update birthdays (Tanveer: 10 July, Manahil: 7 August)
+      updateBirthdayCard(now, 6, 10, "t", "Tanveer");
+      updateBirthdayCard(now, 7, 7, "m", "Manahil");
     }
 
     updateClock();
@@ -1511,10 +2050,10 @@ apke ghar mai sb kese hain?</div>
         }
       } catch (e) {}
       plantedTulips = [
-        { nx: 0.22, color: "#c9647d", scale: 0.96 },
-        { nx: 0.42, color: "#e396ab", scale: 1.05 },
-        { nx: 0.62, color: "#b64863", scale: 0.92 },
-        { nx: 0.80, color: "#f2c4ce", scale: 1.0 }
+        { nx: 0.22, color: "#3b5998", scale: 0.96 },
+        { nx: 0.42, color: "#c9647d", scale: 1.05 },
+        { nx: 0.62, color: "#6e4f8c", scale: 0.98 },
+        { nx: 0.80, color: "#e396ab", scale: 0.94 }
       ];
     }
 
