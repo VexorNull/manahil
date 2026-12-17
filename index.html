@@ -4,7 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Manveer — Manahil &amp; Tanveer · 08.11.2026</title>
-  <link rel="icon" type="image/png" href="https://vexornull.github.io/favicon/favicon.png">
+  <meta name="description" content="Manveer — Manahil & Tanveer. Baat Pakki: 8 November 2026 · First Conversation: 9 Nov 2026, 8:27 PM. Two halves, one heart." />
+  <meta name="theme-color" content="#c9647d" />
+
+  <!-- Open Graph / Social Media Link Preview (WhatsApp, Facebook, LinkedIn, Telegram) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Manveer" />
+  <meta property="og:title" content="Manveer — Manahil &amp; Tanveer · 08.11.2026" />
+  <meta property="og:description" content="Baat Pakki: 8 November 2026 · First Conversation: 9 Nov 2026, 8:27 PM. Two halves, one heart — a quiet little page kept just for us." />
+  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd=w1200" />
+  <meta property="og:image:secure_url" content="https://lh3.googleusercontent.com/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd=w1200" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="1500" />
+  <meta property="og:image:alt" content="Two halves of a heart drawn by Manahil and Tanveer joined together" />
+
+  <!-- Twitter / X Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Manveer — Manahil &amp; Tanveer · 08.11.2026" />
+  <meta name="twitter:description" content="Baat Pakki: 8 November 2026 · First Conversation: 9 Nov 2026, 8:27 PM. Two halves, one heart." />
+  <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd=w1200" />
+  <meta name="twitter:image:alt" content="Two halves of a heart drawn by Manahil and Tanveer" />
+
+  <!-- Legacy image link fallback -->
+  <link rel="image_src" href="https://lh3.googleusercontent.com/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd=w1200" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -200,7 +224,7 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .header-date {
@@ -208,6 +232,7 @@
       font-weight: 500;
     }
 
+    .icon-btn,
     .mode-toggle {
       appearance: none;
       background: var(--paper-soft);
@@ -223,7 +248,14 @@
       transition: all 0.2s ease;
     }
 
+    .icon-btn:hover,
     .mode-toggle:hover {
+      border-color: var(--tulip);
+      color: var(--tulip-deep);
+    }
+
+    .icon-btn.playing {
+      background: var(--tulip-blush);
       border-color: var(--tulip);
       color: var(--tulip-deep);
     }
@@ -1298,6 +1330,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
       font-size: 0.86rem;
       color: var(--ink-muted);
     }
@@ -1307,6 +1340,41 @@
       font-style: italic;
       font-size: 1.35rem;
       color: var(--ink);
+    }
+
+    /* Back to Top button */
+    .top-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 35;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: color-mix(in srgb, var(--paper-elevated) 90%, transparent);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-size: 1rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s var(--ease);
+    }
+
+    .top-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .top-btn:hover {
+      border-color: var(--tulip);
+      color: var(--tulip-deep);
     }
 
     /* Toast Notification */
@@ -1342,7 +1410,8 @@
       .btn-row,
       .composer,
       .tulip-caption small,
-      .toast {
+      .toast,
+      .top-btn {
         display: none !important;
       }
       .msg-row { opacity: 1 !important; transform: none !important; }
@@ -1387,6 +1456,7 @@
       </nav>
       <div class="header-right">
         <span class="header-date">8 Nov 2026</span>
+        <button type="button" class="icon-btn" id="music-toggle" aria-label="Play or pause music" title="Play / Pause Music">♪ Play</button>
         <button type="button" class="mode-toggle" id="mode-toggle" aria-label="Toggle day or evening palette">Evening</button>
       </div>
     </header>
@@ -1469,7 +1539,7 @@
         </div>
       </section>
 
-      <!-- Couple Shayari Card (105+ Random / Next / Filterable) -->
+      <!-- Couple Shayari Card -->
       <section id="shayari">
         <div class="section-top">
           <h2>Couple Shayari</h2>
@@ -1879,16 +1949,17 @@ apke ghar mai sb kese hain?</div>
     <footer>
       <span>8 Nov 2026 &middot; First Chat 9 Nov, 8:27 PM</span>
       <div class="btn-row">
+        <button type="button" class="btn" id="share-btn">Share Page</button>
         <button type="button" class="btn" id="print-btn">Print / Save PDF</button>
       </div>
       <span class="footer-sign">Manveer — Manahil &amp; Tanveer</span>
     </footer>
   </div>
 
+  <button type="button" class="top-btn" id="top-btn" aria-label="Back to top" title="Back to top">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    // First conversation date updated to 9 November 2026, 8:27 PM
     const START_MOMENT = new Date("2026-11-09T20:27:00");
     const STORAGE_KEY_NOTES = "mt_tulip_notes_v3";
     const STORAGE_KEY_PROMISES = "mt_tulip_promises_v1";
@@ -1919,7 +1990,6 @@ apke ghar mai sb kese hain?</div>
       }
     ];
 
-    // 105 Pyari, Simple & Sweet Couple Shayariyan (Manveer edition)
     const SHAYARI_LIST = [
       // Sweet (30)
       { cat: "Sweet", text: "Baat sirf itni si hai ke tum achay lagte ho,\nBina kisi wajah ke mere dil ke paas lagte ho." },
@@ -2057,37 +2127,46 @@ apke ghar mai sb kese hain?</div>
       }
     }
 
-    // Background music unlock on first user interaction
+    // Background music + manual toggle
     const bgMusic = document.getElementById("bg-music");
+    const musicToggle = document.getElementById("music-toggle");
     if (bgMusic) bgMusic.volume = 0.65;
-    let musicStarted = false;
 
-    function unlockBgMusic() {
-      if (musicStarted || !bgMusic) return;
-      const playPromise = bgMusic.play();
-      if (playPromise && typeof playPromise.then === "function") {
-        playPromise.then(() => {
-          musicStarted = true;
-          removeUnlockListeners();
-        }).catch(() => {});
+    function syncMusicUI() {
+      if (!bgMusic || !musicToggle) return;
+      const isPlaying = !bgMusic.paused;
+      musicToggle.textContent = isPlaying ? "♪ Pause" : "♪ Play";
+      musicToggle.classList.toggle("playing", isPlaying);
+    }
+
+    musicToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!bgMusic) return;
+      if (bgMusic.paused) {
+        bgMusic.play().then(syncMusicUI).catch(() => showToast("Tap anywhere to allow audio"));
       } else {
-        musicStarted = true;
-        removeUnlockListeners();
+        bgMusic.pause();
+        syncMusicUI();
       }
-    }
-
-    const unlockEvents = ["pointerdown", "touchstart", "click", "scroll", "keydown"];
-    function removeUnlockListeners() {
-      unlockEvents.forEach((evt) => {
-        window.removeEventListener(evt, unlockBgMusic, { capture: true });
-        document.removeEventListener(evt, unlockBgMusic, { capture: true });
-      });
-    }
-    unlockEvents.forEach((evt) => {
-      window.addEventListener(evt, unlockBgMusic, { passive: true, capture: true });
-      document.addEventListener(evt, unlockBgMusic, { passive: true, capture: true });
     });
-    unlockBgMusic();
+
+    // Share button (Native Share API with clipboard fallback)
+    document.getElementById("share-btn").addEventListener("click", async () => {
+      const shareData = {
+        title: "Manveer — Manahil & Tanveer",
+        text: "Manveer — Baat Pakki: 8 Nov 2026 · First Conversation: 9 Nov 2026, 8:27 PM",
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (err) {}
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.href).then(() => showToast("Link copied to share!"));
+      } else {
+        showToast("Copy the link from the address bar");
+      }
+    });
 
     // Day / Evening palette toggle
     const modeToggle = document.getElementById("mode-toggle");
@@ -2099,8 +2178,9 @@ apke ghar mai sb kese hain?</div>
     try { applyMode(localStorage.getItem(STORAGE_KEY_MODE) === "evening"); } catch (e) {}
     modeToggle.addEventListener("click", () => applyMode(!document.body.classList.contains("evening")));
 
-    // Scroll progress bar & active nav link
+    // Scroll progress bar, active nav link & back-to-top button
     const scrollFill = document.getElementById("scroll-fill");
+    const topBtn = document.getElementById("top-btn");
     const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
     const trackedSections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
 
@@ -2108,6 +2188,7 @@ apke ghar mai sb kese hain?</div>
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       scrollFill.style.width = `${pct}%`;
+      topBtn.classList.toggle("show", window.scrollY > 380);
 
       const marker = window.scrollY + window.innerHeight * 0.35;
       let activeId = "";
@@ -2115,6 +2196,7 @@ apke ghar mai sb kese hain?</div>
       navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
     }
     window.addEventListener("scroll", updateScrollUI, { passive: true });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     updateScrollUI();
 
     // Reveal sections & chat stagger
@@ -2227,7 +2309,7 @@ apke ghar mai sb kese hain?</div>
 
     let activeCat = "All";
     let filteredIndices = SHAYARI_LIST.map((_, i) => i);
-    let currentPos = Math.floor(Math.random() * SHAYARI_LIST.length); // Start on a random shayari
+    let currentPos = Math.floor(Math.random() * SHAYARI_LIST.length);
 
     const shayariStage = document.getElementById("shayari-stage");
     const shayariLines = document.getElementById("shayari-lines");
