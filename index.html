@@ -76,7 +76,6 @@
       transition: background-color 0.45s var(--ease), color 0.45s var(--ease);
     }
 
-    /* Subtle reading progress rule */
     .scroll-track {
       position: fixed;
       top: 0;
@@ -111,20 +110,10 @@
     }
 
     @keyframes petalFall {
-      0% {
-        transform: translate3d(0, -30px, 0) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.44;
-      }
-      85% {
-        opacity: 0.34;
-      }
-      100% {
-        transform: translate3d(var(--drift, 45px), 106vh, 0) rotate(var(--spin, 220deg));
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.44; }
+      85% { opacity: 0.34; }
+      100% { transform: translate3d(var(--drift, 45px), 106vh, 0) rotate(var(--spin, 220deg)); opacity: 0; }
     }
 
     .wrap {
@@ -152,8 +141,8 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      font-size: 0.74rem;
-      letter-spacing: 0.09em;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
@@ -175,7 +164,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -224,7 +213,7 @@
       border: 1px solid var(--line-strong);
       color: var(--ink);
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 5px 11px;
@@ -468,6 +457,106 @@
     .clock-subbar strong {
       color: var(--tulip-deep);
       font-weight: 500;
+    }
+
+    /* Shayari Card */
+    .shayari-card {
+      position: relative;
+      background:
+        radial-gradient(circle at top right, var(--tulip-mist), transparent 48%),
+        linear-gradient(180deg, var(--paper-elevated), var(--paper-soft));
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 36px 32px 26px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .shayari-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--tanveer-blue), var(--tulip), var(--manahil-purple));
+    }
+
+    .shayari-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .shayari-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .shayari-stage {
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 18px 12px;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .shayari-stage.fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .shayari-mark {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.6rem;
+      line-height: 0.6;
+      color: var(--tulip);
+      opacity: 0.55;
+      margin-bottom: 14px;
+    }
+
+    .shayari-lines {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.45rem, 3.2vw, 1.95rem);
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-line;
+      max-width: 640px;
+    }
+
+    .shayari-meta {
+      margin-top: 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tulip-deep);
+    }
+
+    .shayari-foot {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .fav-btn.active {
+      background: var(--tulip-blush);
+      border-color: var(--tulip);
+      color: var(--tulip-deep);
     }
 
     /* Birthday Countdowns */
@@ -810,14 +899,8 @@
       transform: translateY(0);
     }
 
-    .msg-row.from-tanveer {
-      align-self: flex-start;
-    }
-
-    .msg-row.from-manahil {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
+    .msg-row.from-tanveer { align-self: flex-start; }
+    .msg-row.from-manahil { align-self: flex-end; align-items: flex-end; }
 
     .msg-sender {
       font-size: 0.68rem;
@@ -985,8 +1068,8 @@
       border: 1px solid var(--line);
       color: var(--ink-muted);
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 0.82rem;
-      padding: 7px 15px;
+      font-size: 0.78rem;
+      padding: 6px 13px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.22s ease;
@@ -1082,9 +1165,7 @@
       gap: 12px;
     }
 
-    .composer.open {
-      display: flex;
-    }
+    .composer.open { display: flex; }
 
     .composer-row {
       display: grid;
@@ -1118,21 +1199,17 @@
     }
 
     /* Milestones & Promises */
-    .milestones {
-      list-style: none;
-    }
+    .milestones { list-style: none; }
 
     .milestones li {
       display: grid;
-      grid-template-columns: 165px 1fr;
+      grid-template-columns: 180px 1fr;
       gap: 20px;
       padding: 18px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .milestones li:last-child {
-      border-bottom: none;
-    }
+    .milestones li:last-child { border-bottom: none; }
 
     .m-stamp {
       font-size: 0.84rem;
@@ -1231,85 +1308,59 @@
       color: var(--ink);
     }
 
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media print {
       .scroll-track,
       .petals-layer,
       header,
       .garden-toolbar,
       .letter-selector,
+      .shayari-filters,
       .btn-row,
       .composer,
-      .tulip-caption small {
+      .tulip-caption small,
+      .toast {
         display: none !important;
       }
-      .msg-row {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      section {
-        opacity: 1 !important;
-        transform: none !important;
-        break-inside: avoid;
-      }
-      body {
-        background: #fff;
-        color: #241d22;
-      }
+      .msg-row { opacity: 1 !important; transform: none !important; }
+      section { opacity: 1 !important; transform: none !important; break-inside: avoid; }
+      body { background: #fff; color: #241d22; }
     }
 
     @media (max-width: 780px) {
-      header {
-        border-radius: 18px;
-        position: static;
-      }
-
-      .hero,
-      .birthdays-grid,
-      .heart-showcase,
-      .duo-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 44px 0 40px;
-        gap: 32px;
-      }
-
-      .tulip-frame {
-        max-width: 260px;
-        margin: 0 auto;
-      }
-
-      .msg-row {
-        max-width: 90%;
-      }
-
-      .promises-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .clock-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .composer-row {
-        grid-template-columns: 1fr;
-      }
-
-      .letter-box,
-      .heart-showcase {
-        padding: 24px 20px;
-      }
-
-      .milestones li {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
-
-      footer {
-        flex-direction: column;
-        text-align: center;
-      }
+      header { border-radius: 18px; position: static; }
+      .hero, .birthdays-grid, .heart-showcase, .duo-grid { grid-template-columns: 1fr; }
+      .hero { padding: 44px 0 40px; gap: 32px; }
+      .tulip-frame { max-width: 260px; margin: 0 auto; }
+      .msg-row { max-width: 90%; }
+      .promises-grid { grid-template-columns: 1fr; }
+      .clock-row { grid-template-columns: repeat(2, 1fr); }
+      .composer-row { grid-template-columns: 1fr; }
+      .letter-box, .heart-showcase, .shayari-card { padding: 24px 20px; }
+      .milestones li { grid-template-columns: 1fr; gap: 6px; }
+      footer { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
@@ -1325,6 +1376,7 @@
       <span class="brand-mark">Manveer <span>&middot;</span> M &amp; T</span>
       <nav class="nav-links" aria-label="Sections">
         <a href="#clock">Time</a>
+        <a href="#shayari">Shayari</a>
         <a href="#birthdays">Birthdays</a>
         <a href="#our-heart">Our Heart</a>
         <a href="#about-us">Us</a>
@@ -1347,7 +1399,8 @@
           </h1>
           <div class="manveer-sub">Known together as Manveer</div>
           <p class="lead">
-            The engagement/proposal was finalized on 8 November 2026, and our conversation started at 8:27 PM.
+            The engagement/proposal was finalized on 8 November 2026, and the very next day on
+            9 November 2026 at 8:27 PM, our first conversation started.
             Two halves, one heart, and a quiet little page kept just for us.
           </p>
           <div class="hero-meta">
@@ -1356,8 +1409,8 @@
               8 November 2026
             </span>
             <span>
-              <strong>First Spark</strong>
-              8:27 PM
+              <strong>First Conversation</strong>
+              9 Nov 2026 &middot; 8:27 PM
             </span>
             <span>
               <strong>Couple Name</strong>
@@ -1388,7 +1441,7 @@
 
       <section id="clock">
         <div class="section-top">
-          <h2>Since 8 November, 8:27 PM</h2>
+          <h2>Since 9 November, 8:27 PM</h2>
           <span class="section-note" id="clock-mode-label">Elapsed time</span>
         </div>
         <div class="clock-row">
@@ -1411,7 +1464,47 @@
         </div>
         <div class="clock-subbar">
           <span>Total heartbeats (~72 bpm): <strong id="heartbeats">0</strong></span>
-          <span>Next monthly 8th: <strong id="next-eighth">—</strong></span>
+          <span>Next monthly 9th: <strong id="next-ninth">—</strong></span>
+        </div>
+      </section>
+
+      <!-- Couple Shayari Card (105+ Random / Next / Filterable) -->
+      <section id="shayari">
+        <div class="section-top">
+          <h2>Couple Shayari</h2>
+          <span class="section-note" id="shayari-total-note">105 pyari lines &middot; just for Manveer</span>
+        </div>
+
+        <div class="shayari-card">
+          <div class="shayari-top">
+            <div class="shayari-filters" id="shayari-filters">
+              <button type="button" class="pill active" data-cat="All">All</button>
+              <button type="button" class="pill" data-cat="Sweet">Sweet</button>
+              <button type="button" class="pill" data-cat="Talks">Late Talks</button>
+              <button type="button" class="pill" data-cat="Tulips">Tulips &amp; Colors</button>
+              <button type="button" class="pill" data-cat="Forever">Forever</button>
+              <button type="button" class="pill" data-cat="Favorites">Saved ♥</button>
+            </div>
+            <span class="section-note" id="shayari-index">1 / 105</span>
+          </div>
+
+          <div class="shayari-stage" id="shayari-stage">
+            <div class="shayari-mark">“</div>
+            <p class="shayari-lines" id="shayari-lines"></p>
+            <div class="shayari-meta" id="shayari-cat-label">Sweet</div>
+          </div>
+
+          <div class="shayari-foot">
+            <div class="btn-row">
+              <button type="button" class="btn" id="shayari-prev-btn">Prev</button>
+              <button type="button" class="btn primary" id="shayari-next-btn">Next →</button>
+              <button type="button" class="btn" id="shayari-random-btn">Random ✦</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn fav-btn" id="shayari-fav-btn" title="Save to favorites">♡ Save</button>
+              <button type="button" class="btn" id="shayari-copy-btn">Copy</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1539,7 +1632,7 @@
             <ul class="fav-list">
               <li><strong>Favorite colors:</strong> Calm Blue &amp; classic Black.</li>
               <li><strong>Special day:</strong> 10 July.</li>
-              <li><strong>Always remembers:</strong> Fresh tulips &amp; our 8:27 PM start.</li>
+              <li><strong>Always remembers:</strong> Fresh tulips &amp; our 9 Nov, 8:27 PM start.</li>
             </ul>
           </div>
 
@@ -1568,7 +1661,7 @@
           <span>What ties us together:</span>
           <em>Black</em>
           <span>&middot;</span>
-          <em>Our 8:27 PM story</em>
+          <em>9 Nov &middot; 8:27 PM</em>
           <span>&middot;</span>
           <em>Manveer</em>
         </div>
@@ -1577,7 +1670,7 @@
       <section id="first-chat">
         <div class="section-top">
           <h2>Where It All Started</h2>
-          <span class="section-note">8:27 PM &middot; Opening lines</span>
+          <span class="section-note">9 Nov 2026 &middot; 8:27 PM &middot; Opening lines</span>
         </div>
 
         <div class="chat-card">
@@ -1586,7 +1679,7 @@
               <span class="chat-dot"></span>
               <span>Tanveer &amp; Manahil</span>
             </div>
-            <span>Saved from the beginning</span>
+            <span>9 November 2026</span>
           </div>
 
           <div class="chat-thread" id="chat-thread">
@@ -1710,21 +1803,21 @@ apke ghar mai sb kese hain?</div>
       <section>
         <div class="section-top">
           <h2>Where It Started</h2>
-          <span class="section-note">8 Nov 2026</span>
+          <span class="section-note">8 &amp; 9 Nov 2026</span>
         </div>
         <ul class="milestones">
-          <li>
-            <span class="m-stamp">8 Nov 2026 &middot; 8:27 PM</span>
-            <div class="m-desc">
-              <strong>Jab baat shuru hui</strong>
-              <span>Ek waqt jo seedha yaad ban gaya—8:27 PM aur hamari shuruat.</span>
-            </div>
-          </li>
           <li>
             <span class="m-stamp">8 November 2026</span>
             <div class="m-desc">
               <strong>Baat pakki</strong>
               <span>Manahil aur Tanveer ke darmiyan ek naya aur pakka rishta tay hua — Manveer.</span>
+            </div>
+          </li>
+          <li>
+            <span class="m-stamp">9 Nov 2026 &middot; 8:27 PM</span>
+            <div class="m-desc">
+              <strong>Jab pehli baat shuru hui</strong>
+              <span>Agle hi din 8:27 PM par ek waqt jo seedha yaad ban gaya aur hamari shuruat hui.</span>
             </div>
           </li>
           <li>
@@ -1783,7 +1876,7 @@ apke ghar mai sb kese hain?</div>
     </main>
 
     <footer>
-      <span>8 November 2026 &middot; 8:27 PM</span>
+      <span>8 Nov 2026 &middot; First Chat 9 Nov, 8:27 PM</span>
       <div class="btn-row">
         <button type="button" class="btn" id="print-btn">Print / Save PDF</button>
       </div>
@@ -1791,18 +1884,22 @@ apke ghar mai sb kese hain?</div>
     </footer>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script>
-    const START_MOMENT = new Date("2026-11-08T20:27:00");
-    const STORAGE_KEY_NOTES = "mt_tulip_notes_v2";
+    // First conversation date updated to 9 November 2026, 8:27 PM
+    const START_MOMENT = new Date("2026-11-09T20:27:00");
+    const STORAGE_KEY_NOTES = "mt_tulip_notes_v3";
     const STORAGE_KEY_PROMISES = "mt_tulip_promises_v1";
     const STORAGE_KEY_GARDEN = "mt_tulip_garden_v2";
     const STORAGE_KEY_MODE = "mt_tulip_mode_v1";
+    const STORAGE_KEY_FAV_SHAYARI = "mt_fav_shayari_v1";
 
     const DEFAULT_NOTES = [
       {
-        label: "8:27 PM",
-        title: "8:27 PM on 8 November",
-        body: "Sab kuch us waqt se badal gaya jab 8:27 PM par hamari baat shuru hui. Ek choti si shuruat jo ab sabse khaas lagti hai."
+        label: "9 Nov · 8:27 PM",
+        title: "8:27 PM on 9 November",
+        body: "8 November ko baat pakki hui aur agle hi din 9 November ko 8:27 PM par pehli baat shuru hui. Ek choti si shuruat jo ab sabse khaas lagti hai."
       },
       {
         label: "Manveer",
@@ -1821,6 +1918,132 @@ apke ghar mai sb kese hain?</div>
       }
     ];
 
+    // 105 Pyari, Simple & Sweet Couple Shayariyan (Manveer edition)
+    const SHAYARI_LIST = [
+      // Sweet (30)
+      { cat: "Sweet", text: "Baat sirf itni si hai ke tum achay lagte ho,\nBina kisi wajah ke mere dil ke paas lagte ho." },
+      { cat: "Sweet", text: "Na koi badi khwahish hai, na lambe waadon ka shor,\nBas tum saath raho toh har din lagta hai kuch aur." },
+      { cat: "Sweet", text: "Tumhari aik hansi hi kaafi hai din sanwarne ke liye,\nDil ko koi bada bahana nahi chahiye muskurane ke liye." },
+      { cat: "Sweet", text: "Saadgi mein bhi tumhara alag hi asar hai,\nTum paas ho toh har fikr be-khabar hai." },
+      { cat: "Sweet", text: "Mujhe zyada bolna nahi aata,\nBas itna jaanta hoon ke tumhare bina mann nahi lagta." },
+      { cat: "Sweet", text: "Zindagi ke safar mein agar tumhara saath ho,\nPhir chahe jitni bhi dhup ho, sukoon hi baat ho." },
+      { cat: "Sweet", text: "Tum se mil kar itna samajh aaya hai,\nSukoon kisi jagah ka nahi, kisi insaan ka naam hota hai." },
+      { cat: "Sweet", text: "Choti choti baatein jab tumse hoti hain,\nPura din khubsurat aur halka lagta hai." },
+      { cat: "Sweet", text: "Har kisi ko nahi milta aisa pyara sa rishta,\nJahan khamoshi mein bhi apnapan mehsoos ho." },
+      { cat: "Sweet", text: "Tumhari aadat si ho gayi hai ab,\nSubah ka khayal bhi tumhi se shuru hota hai." },
+      { cat: "Sweet", text: "Dil ne bas ek hi dua maangi hai,\nTumhari muskurahat aur hamari dosti hamesha salamat rahe." },
+      { cat: "Sweet", text: "Koi zaroori nahi ke har roz taareef ho,\nBas itna yaad rakhna, tum mere liye bohot khaas ho." },
+      { cat: "Sweet", text: "Jab tumhara naam screen par aata hai,\nChehre par khud-ba-khud muskan aa jati hai." },
+      { cat: "Sweet", text: "Ishq badi baaton mein nahi hota,\nKabhi kabhi 'khana khaya?' puchna bhi pyar hota hai." },
+      { cat: "Sweet", text: "Tumhare saath waqt kuch zyada hi jaldi guzar jata hai,\nAur tumhare bina wohi ghadi ruk si jati hai." },
+      { cat: "Sweet", text: "Hum dono alag zaroor hain apni apni jagah,\nPar saath mil kar bilkul ek jaise lagte hain." },
+      { cat: "Sweet", text: "Mera favorite hissa din ka woh hota hai,\nJab main tumhein apne din ki choti choti baatein batata hoon." },
+      { cat: "Sweet", text: "Kuch log zindagi mein itni narmi se aate hain,\nKe lagta hai unse janmon ka rishta tha." },
+      { cat: "Sweet", text: "Agar koi puche ke khushi kya hai,\nToh bas tumhara naam le kar muskura deta hoon." },
+      { cat: "Sweet", text: "Tumhari fikr karna mujhe achha lagta hai,\nShayad isliye ke dil ko tumse sachha lagta hai." },
+      { cat: "Sweet", text: "Har baat par hansne ki aadat hai tumhari,\nAur usi hansi ko dekhne ki aadat hai hamari." },
+      { cat: "Sweet", text: "Na chahiye mujhe chaand, na sitaron ka jahan,\nBas tumhara haath aur ek chota sa aashiyan." },
+      { cat: "Sweet", text: "Jab sab kuch mushkil lagne lagta hai,\nTumhari ek pyari si baat sab aasaan kar deti hai." },
+      { cat: "Sweet", text: "Pyar shor nahi, ek pyara sa ehsaas hai,\nJo bas do dilon ke beech chupke se rehta hai." },
+      { cat: "Sweet", text: "Tumhe dekh kar lagta hai jaise,\nKisi ne meri saari duayen sun li hon." },
+      { cat: "Sweet", text: "Meri har choti si khushi mein tumhara zikr hota hai,\nBina bataye bhi dil ko tumhara fikr hota hai." },
+      { cat: "Sweet", text: "Thodi si shararat, thodi si care,\nBas isi tarah chalta rahe hamara yeh pyara pair." },
+      { cat: "Sweet", text: "Na jaane kyun tumse baat kar ke,\nSaari thakan ek pal mein door ho jati hai." },
+      { cat: "Sweet", text: "Dil mein jitni bhi achhi baatein hain,\nUn sab ka taaluq kahin na kahin tumse hai." },
+      { cat: "Sweet", text: "Tum meri zindagi ki woh pyari si aadat ho,\nJise chhodna nahi, umr bhar nibhana hai." },
+
+      // Late Talks / 8:27 PM (25)
+      { cat: "Talks", text: "8:27 PM ka woh chota sa lamha,\nAaj bhi dil mein taaza phool ki tarah mehakta hai." },
+      { cat: "Talks", text: "Ek 'Assalamualaikum' se shuru hui thi kahani,\nAb lagta hai puri zindagi tumhi se sunani." },
+      { cat: "Talks", text: "Raat bhar baatein zaroori nahi,\nBas sone se pehle tumhari khairiyat mil jaye." },
+      { cat: "Talks", text: "Woh pehli guftagu aaj bhi yaad hai mujhe,\nKitni saadgi se dil mein utar gaye the tum." },
+      { cat: "Talks", text: "9 November ki shaam aur woh 8:27 ka waqt,\nMeri zindagi ka sabse khoobsurat ittefaq hai." },
+      { cat: "Talks", text: "Tumhari awaz mein ajeeb sa sukoon hai,\nJaise shaam ki hawa kisi khule baagh mein." },
+      { cat: "Talks", text: "Message type karte waqt jo muskurahat aati hai,\nWoh kisi aur baat se kabhi nahi aati." },
+      { cat: "Talks", text: "Baat khatam hone ka mann hi nahi karta,\nChahe kehne ko kuch naya bacha bhi na ho." },
+      { cat: "Talks", text: "Pehle phone sirf kaam ke liye dekhta tha,\nAb har notification par tumhara intezar hota hai." },
+      { cat: "Talks", text: "Thodi der hi sahi par baat zaroor ho,\nIsi bahane din ka ek hissa hamara ho." },
+      { cat: "Talks", text: "Raat ki khamoshi aur hamari halki phulki baatein,\nInhi se banti hain sabse pyari yaadein." },
+      { cat: "Talks", text: "Neend aankhon mein hoti hai magar,\nTumse 'Good Night' kehne ka intezar rehta hai." },
+      { cat: "Talks", text: "Jab tum puchte ho 'ghar mein sab kaise hain?',\nDil ko lagta hai jaise koi apna sa mil gaya." },
+      { cat: "Talks", text: "Khamosh bhi rahein toh bura nahi lagta,\nTumhari maujoodgi hi kaafi bolti hai." },
+      { cat: "Talks", text: "Din bhar ki bhaag-daud ke baad,\nTumse paanch minute baat karna kisi dawa se kam nahi." },
+      { cat: "Talks", text: "Kabhi hansi mazaak, kabhi dil ki baat,\nHar rang mein achhi lagti hai tumhari mulaqaat." },
+      { cat: "Talks", text: "Hamari chat ka sabse achha hissa yeh hai,\nKe usmein koi dikhawa nahi, sirf sachai hai." },
+      { cat: "Talks", text: "Ek choti si hello ne raaste jod diye,\nAb har kal mein tumhara naam shaamil hai." },
+      { cat: "Talks", text: "Waqt chahe kitna bhi tez guzar jaye,\nWoh 8:27 wala ehsaas kabhi purana na hoga." },
+      { cat: "Talks", text: "Tumhari 'hm' aur 'acha' mein bhi,\nMujhe hamesha apnapan hi nazar aata hai." },
+      { cat: "Talks", text: "Har shaam jab ghadi 8:27 par aati hai,\nDil mein tumhari yaad ek baar zaroor muskurati hai." },
+      { cat: "Talks", text: "Baatein badi nahi, niyat saaf honi chahiye,\nAur dosti ke saath thodi si shararat khaas honi chahiye." },
+      { cat: "Talks", text: "Phone ki battery kam ho toh chalega,\nBas hamari baaton ka silsila chalta rahe." },
+      { cat: "Talks", text: "Tumhare ek 'kya kar rahe ho' se,\nMera poora mood theek ho jata hai." },
+      { cat: "Talks", text: "Woh pehla din tha jab sirf naam jaante the,\nAur aaj ek doosre ki khamoshi bhi padh lete hain." },
+
+      // Tulips & Colors (25)
+      { cat: "Tulips", text: "Tulips ki tarah naram hai tumhara andaaz,\nAur purple rang ki tarah alag hai tumhari pehchaan." },
+      { cat: "Tulips", text: "Mera rang neela, tumhara rang purple,\nAur dono ko mila kar black mein sabse khoobsurat jodi." },
+      { cat: "Tulips", text: "Ek phool agar dena ho toh tulip hi dunga,\nKyunki uski saadgi bilkul tumhari tarah hai." },
+      { cat: "Tulips", text: "Siyah rang toh dono ko pasand hai,\nShayad isliye kyunki usmein har rang chhup kar mehfooz rehta hai." },
+      { cat: "Tulips", text: "Blue ki khamoshi aur purple ka sukoon,\nJab saath milte hain toh banta hai Manveer ka junoon." },
+      { cat: "Tulips", text: "Tumhein tulips pasand hain, mujhe tumhari pasand,\nBas isi choti si baat par dil haar baithe." },
+      { cat: "Tulips", text: "Horror movie lagao toh dar bhi pyara lagta hai,\nBas saath tumhara ho toh andhera bhi ujala lagta hai." },
+      { cat: "Tulips", text: "Raat ka siyah rang aur tumhara chehra,\nDono hi dekhne mein lajawab lagte hain." },
+      { cat: "Tulips", text: "Phool toh hazaar hain duniya ke baaghon mein,\nPar mujhe wahi pasand jo tumhare chehre par hansi laye." },
+      { cat: "Tulips", text: "Aasman neela hai aur shaam halki jaamni,\nBilkul jaise Tanveer aur Manahil ki kahani." },
+      { cat: "Tulips", text: "Horror movie mein agar darr lage bhi,\nToh mera haath pakadne ka bahana mil jata hai." },
+      { cat: "Tulips", text: "Kaala rang pehno toh nazar na lage,\nItni saadgi se bhi koi itna khoobsurat kaise lage." },
+      { cat: "Tulips", text: "Tulip ke patton par jaise subah ki shabnam ho,\nBilkul waise hi mere dil mein tumhara naam naram ho." },
+      { cat: "Tulips", text: "Rang chahe blue ho, purple ho ya black,\nSabse pyara lagta hai jab hum dono saath hon." },
+      { cat: "Tulips", text: "Mujhe horror movies samajh nahi aati thi pehle,\nAb tumhare liye unmein bhi maza dhoond leta hoon." },
+      { cat: "Tulips", text: "Ek chota sa tulip aur ek pyara sa waada,\nTumhari khushi se badh kar nahi kuch zyada." },
+      { cat: "Tulips", text: "Siyah jode mein jab tum muskuraogi,\nUs din meri saari shaamein roshan ho jayengi." },
+      { cat: "Tulips", text: "Jaamni shaamein aur neela aasman,\nIsi tarah khubsurat rahe hamara yeh jahan." },
+      { cat: "Tulips", text: "Phool murjha bhi jayein toh khushbu nahi jati,\nWoh pehli tulip wali baat dil se nahi jati." },
+      { cat: "Tulips", text: "Popcorn ho, horror movie ho aur tumhara saath ho,\nIsse zyada perfect koi weekend kya hoga." },
+      { cat: "Tulips", text: "Adha dil tumne banaya, adha maine,\nAur mil kar ban gaya ek mukammal rang." },
+      { cat: "Tulips", text: "Simple se rang, simple se khwab,\nAur in sab mein tum sabse lajawab." },
+      { cat: "Tulips", text: "Tulips ke rang toh bohot se hote hain,\nPar meri pasand woh hai jo tumhein pasand ho." },
+      { cat: "Tulips", text: "Black hamara common color hai,\nShayad kismat ne pehle hi hints diye the." },
+      { cat: "Tulips", text: "Chai ki garam chuski aur halki thand,\nAur baaton mein tumhari wohi pyari si pasand." },
+
+      // Forever / Manveer (25)
+      { cat: "Forever", text: "Manahil aur Tanveer — dono alag lafz the,\nMil kar 'Manveer' bane toh poori dua lagne lage." },
+      { cat: "Forever", text: "8 November ko baat pakki hui,\nAur us din se meri har dua aur pakki hui." },
+      { cat: "Forever", text: "Na jaldi hai kisi cheez ki, na shikwa hai kisi baat ka,\nBas har kadam par tumhara haath ho." },
+      { cat: "Forever", text: "Adha dil tumhara, adha dil mera,\nMil kar hi toh hota hai yeh safar poora." },
+      { cat: "Forever", text: "Allah ke shukr se jo rishta mila hai,\nUsey izzat aur mohabbat se sambhal kar rakhna hai." },
+      { cat: "Forever", text: "Saath chalna hai bas itna kaafi hai,\nManzil khud-ba-khud khoobsurat ho jayegi." },
+      { cat: "Forever", text: "Har mausam badlega, har saal guzrega,\nBas hamara apnapan hamesha aisa hi rahega." },
+      { cat: "Forever", text: "Kisi bade jashn ki zaroorat nahi mujhe,\nHar saal 8 November ko tumhein thank you kehna kaafi hai." },
+      { cat: "Forever", text: "Izzat se pyar karna sabse bada tohfa hai,\nAur maine tumhein yahi dene ka irada kiya hai." },
+      { cat: "Forever", text: "Ghar ki asli khubsurati deewaron se nahi,\nBalki saath rehne walon ke sukoon se hoti hai." },
+      { cat: "Forever", text: "Tum meri zindagi ki sabse achhi chahat ho,\nJis par mujhe hamesha naaz rahega." },
+      { cat: "Forever", text: "Waqt ke saath log badal jaate hain aksar,\nHumne waqt ke saath aur gehra hona hai." },
+      { cat: "Forever", text: "Jahan tumhari izzat ho aur meri dua,\nWahin se shuru hoti hai hamari Manveer wali duniya." },
+      { cat: "Forever", text: "Thoda sabr, bohot si izzat aur hamesha ka saath,\nBas yahi hai meri zindagi ki sabse pyari baat." },
+      { cat: "Forever", text: "Har naye din ka aghaaz tumhare naam se ho,\nAur har shaam mein tumhari hansi ka sukoon ho." },
+      { cat: "Forever", text: "Jab dono mil kar ek hi dua maangein,\nPhir kisi mushkil se kya darna." },
+      { cat: "Forever", text: "Rishta wohi khoobsurat hota hai,\nJismein dono ko khul kar jeene ka haq ho." },
+      { cat: "Forever", text: "Kabhi choti si narazgi ho bhi jaye,\nToh manaane mein der nahi lagani." },
+      { cat: "Forever", text: "Meri har kamyabi mein tumhari dua hogi,\nAur meri har hansi mein tumhara hissa hoga." },
+      { cat: "Forever", text: "Kismat ne hum dono ko khoob milaya hai,\nEk doosre ki kami ko khoob nibhaya hai." },
+      { cat: "Forever", text: "Duniya ki bheed mein agar ek naam chhunna ho,\nToh aankhein band kar ke Manahil hi chhununga." },
+      { cat: "Forever", text: "Na koi badi shartein, na dikhawe ki duniya,\nBas seedha sa rishta aur hamesha ka saath." },
+      { cat: "Forever", text: "10 July aur 7 August dono khaas hain,\nKyunki in dono din meri khushiyaan paida hui thin." },
+      { cat: "Forever", text: "Aaj bhi pyara hai aur aane wala kal bhi,\nJab tak tumhara naam mere naam ke saath hai." },
+      { cat: "Forever", text: "Hamesha khush raho, aabad raho aur muskurati raho,\nBas itni si dua hai Manveer ke liye." }
+    ];
+
+    // Toast helper
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
     // Fallback handler for Google Drive heart image
     let heartFallbackTried = false;
     function handleHeartImgError(img) {
@@ -1835,9 +2058,7 @@ apke ghar mai sb kese hain?</div>
 
     // Background music unlock on first user interaction
     const bgMusic = document.getElementById("bg-music");
-    if (bgMusic) {
-      bgMusic.volume = 0.65;
-    }
+    if (bgMusic) bgMusic.volume = 0.65;
     let musicStarted = false;
 
     function unlockBgMusic() {
@@ -1861,12 +2082,10 @@ apke ghar mai sb kese hain?</div>
         document.removeEventListener(evt, unlockBgMusic, { capture: true });
       });
     }
-
     unlockEvents.forEach((evt) => {
       window.addEventListener(evt, unlockBgMusic, { passive: true, capture: true });
       document.addEventListener(evt, unlockBgMusic, { passive: true, capture: true });
     });
-
     unlockBgMusic();
 
     // Day / Evening palette toggle
@@ -1874,25 +2093,15 @@ apke ghar mai sb kese hain?</div>
     function applyMode(isEvening) {
       document.body.classList.toggle("evening", isEvening);
       modeToggle.textContent = isEvening ? "Daylight" : "Evening";
-      try {
-        localStorage.setItem(STORAGE_KEY_MODE, isEvening ? "evening" : "day");
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY_MODE, isEvening ? "evening" : "day"); } catch (e) {}
     }
-
-    try {
-      applyMode(localStorage.getItem(STORAGE_KEY_MODE) === "evening");
-    } catch (e) {}
-
-    modeToggle.addEventListener("click", () => {
-      applyMode(!document.body.classList.contains("evening"));
-    });
+    try { applyMode(localStorage.getItem(STORAGE_KEY_MODE) === "evening"); } catch (e) {}
+    modeToggle.addEventListener("click", () => applyMode(!document.body.classList.contains("evening")));
 
     // Scroll progress bar & active nav link
     const scrollFill = document.getElementById("scroll-fill");
     const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
-    const trackedSections = navAnchors
-      .map((a) => document.querySelector(a.getAttribute("href")))
-      .filter(Boolean);
+    const trackedSections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
 
     function updateScrollUI() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1901,28 +2110,18 @@ apke ghar mai sb kese hain?</div>
 
       const marker = window.scrollY + window.innerHeight * 0.35;
       let activeId = "";
-      trackedSections.forEach((sec) => {
-        if (sec.offsetTop <= marker) activeId = sec.id;
-      });
-      navAnchors.forEach((a) => {
-        a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`);
-      });
+      trackedSections.forEach((sec) => { if (sec.offsetTop <= marker) activeId = sec.id; });
+      navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${activeId}`));
     }
-
     window.addEventListener("scroll", updateScrollUI, { passive: true });
     updateScrollUI();
 
-    // Reveal sections on scroll & stagger first conversation
+    // Reveal sections & chat stagger
     const msgRows = Array.from(document.querySelectorAll("#chat-thread .msg-row"));
     let chatPlayed = false;
-
     function playChatSequence() {
       msgRows.forEach((row) => row.classList.remove("shown"));
-      msgRows.forEach((row, idx) => {
-        setTimeout(() => {
-          row.classList.add("shown");
-        }, idx * 190);
-      });
+      msgRows.forEach((row, idx) => setTimeout(() => row.classList.add("shown"), idx * 190));
     }
 
     const observer = new IntersectionObserver(
@@ -1940,19 +2139,15 @@ apke ghar mai sb kese hain?</div>
       { threshold: 0.1 }
     );
     document.querySelectorAll("section").forEach((sec) => observer.observe(sec));
-
     document.getElementById("replay-chat-btn").addEventListener("click", playChatSequence);
 
-    // Main Clock & stats
-    function getNextEighth(fromDate) {
-      const candidate = new Date(fromDate.getFullYear(), fromDate.getMonth(), 8, 20, 27, 0);
-      if (candidate <= fromDate) {
-        candidate.setMonth(candidate.getMonth() + 1);
-      }
+    // Next monthly 9th helper
+    function getNextNinth(fromDate) {
+      const candidate = new Date(fromDate.getFullYear(), fromDate.getMonth(), 9, 20, 27, 0);
+      if (candidate <= fromDate) candidate.setMonth(candidate.getMonth() + 1);
       return candidate;
     }
 
-    // Birthday Countdown Helper (month is 0-indexed: July = 6, August = 7)
     function updateBirthdayCard(now, monthIndex, dayNum, prefix, labelName) {
       const isToday = now.getMonth() === monthIndex && now.getDate() === dayNum;
       const statusEl = document.getElementById(`${prefix}-status`);
@@ -1967,9 +2162,7 @@ apke ghar mai sb kese hain?</div>
       }
 
       let target = new Date(now.getFullYear(), monthIndex, dayNum, 0, 0, 0);
-      if (target <= now) {
-        target = new Date(now.getFullYear() + 1, monthIndex, dayNum, 0, 0, 0);
-      }
+      if (target <= now) target = new Date(now.getFullYear() + 1, monthIndex, dayNum, 0, 0, 0);
 
       let diff = target - now;
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -1984,13 +2177,7 @@ apke ghar mai sb kese hain?</div>
       document.getElementById(`${prefix}-hours`).textContent = String(h).padStart(2, "0");
       document.getElementById(`${prefix}-mins`).textContent = String(m).padStart(2, "0");
       document.getElementById(`${prefix}-secs`).textContent = String(s).padStart(2, "0");
-
-      const targetStr = target.toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-      statusEl.textContent = `Counting down to ${targetStr}`;
+      statusEl.textContent = `Counting down to ${target.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`;
     }
 
     function updateClock() {
@@ -2000,8 +2187,8 @@ apke ghar mai sb kese hain?</div>
       let diff = Math.abs(rawDiff);
 
       document.getElementById("clock-mode-label").textContent = isFuture
-        ? "Counting down to 8 Nov 2026, 8:27 PM"
-        : "Elapsed time since start";
+        ? "Counting down to 9 Nov 2026, 8:27 PM"
+        : "Elapsed time since 9 Nov 2026, 8:27 PM";
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       diff %= 1000 * 60 * 60 * 24;
@@ -2017,22 +2204,142 @@ apke ghar mai sb kese hain?</div>
       document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
 
       const elapsedSeconds = Math.max(0, Math.floor(rawDiff / 1000));
-      const beats = Math.round((elapsedSeconds / 60) * 72);
-      document.getElementById("heartbeats").textContent = beats.toLocaleString();
+      document.getElementById("heartbeats").textContent = Math.round((elapsedSeconds / 60) * 72).toLocaleString();
 
-      const nextEighth = getNextEighth(now);
-      const daysUntilEighth = Math.max(0, Math.ceil((nextEighth - now) / (1000 * 60 * 60 * 24)));
-      document.getElementById("next-eighth").textContent =
-        nextEighth.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
-        ` (${daysUntilEighth}d)`;
+      const nextNinth = getNextNinth(now);
+      const daysUntilNinth = Math.max(0, Math.ceil((nextNinth - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById("next-ninth").textContent =
+        nextNinth.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ` (${daysUntilNinth}d)`;
 
-      // Update birthdays (Tanveer: 10 July, Manahil: 7 August)
       updateBirthdayCard(now, 6, 10, "t", "Tanveer");
       updateBirthdayCard(now, 7, 7, "m", "Manahil");
     }
-
     updateClock();
     setInterval(updateClock, 1000);
+
+    // Shayari Card Logic
+    let favShayari = [];
+    try {
+      const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEY_FAV_SHAYARI));
+      if (Array.isArray(savedFavs)) favShayari = savedFavs;
+    } catch (e) {}
+
+    let activeCat = "All";
+    let filteredIndices = SHAYARI_LIST.map((_, i) => i);
+    let currentPos = Math.floor(Math.random() * SHAYARI_LIST.length); // Start on a random shayari
+
+    const shayariStage = document.getElementById("shayari-stage");
+    const shayariLines = document.getElementById("shayari-lines");
+    const shayariCatLabel = document.getElementById("shayari-cat-label");
+    const shayariIndex = document.getElementById("shayari-index");
+    const shayariFavBtn = document.getElementById("shayari-fav-btn");
+    const shayariTotalNote = document.getElementById("shayari-total-note");
+
+    shayariTotalNote.textContent = `${SHAYARI_LIST.length} pyari lines · just for Manveer`;
+
+    function getFilteredList() {
+      if (activeCat === "All") return SHAYARI_LIST.map((_, i) => i);
+      if (activeCat === "Favorites") return favShayari.filter((idx) => idx >= 0 && idx < SHAYARI_LIST.length);
+      return SHAYARI_LIST.map((item, i) => (item.cat === activeCat ? i : -1)).filter((i) => i !== -1);
+    }
+
+    function renderShayari(animate = true) {
+      const show = () => {
+        if (filteredIndices.length === 0) {
+          shayariLines.textContent = "Abhi koi shayari save nahi ki gayi.\nDil wale button (♡) se apni pasand ki lines save karein.";
+          shayariCatLabel.textContent = "Saved ♥";
+          shayariIndex.textContent = "0 / 0";
+          shayariFavBtn.classList.remove("active");
+          shayariFavBtn.textContent = "♡ Save";
+          return;
+        }
+        if (currentPos >= filteredIndices.length) currentPos = 0;
+        if (currentPos < 0) currentPos = filteredIndices.length - 1;
+
+        const actualIdx = filteredIndices[currentPos];
+        const entry = SHAYARI_LIST[actualIdx];
+        shayariLines.textContent = entry.text;
+        shayariCatLabel.textContent = entry.cat;
+        shayariIndex.textContent = `${currentPos + 1} / ${filteredIndices.length}`;
+
+        const isFav = favShayari.includes(actualIdx);
+        shayariFavBtn.classList.toggle("active", isFav);
+        shayariFavBtn.textContent = isFav ? "♥ Saved" : "♡ Save";
+      };
+
+      if (animate) {
+        shayariStage.classList.add("fading");
+        setTimeout(() => {
+          show();
+          shayariStage.classList.remove("fading");
+        }, 160);
+      } else {
+        show();
+      }
+    }
+
+    document.querySelectorAll("#shayari-filters .pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#shayari-filters .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        filteredIndices = getFilteredList();
+        currentPos = 0;
+        renderShayari(true);
+      });
+    });
+
+    document.getElementById("shayari-next-btn").addEventListener("click", () => {
+      if (!filteredIndices.length) return;
+      currentPos = (currentPos + 1) % filteredIndices.length;
+      renderShayari(true);
+    });
+
+    document.getElementById("shayari-prev-btn").addEventListener("click", () => {
+      if (!filteredIndices.length) return;
+      currentPos = (currentPos - 1 + filteredIndices.length) % filteredIndices.length;
+      renderShayari(true);
+    });
+
+    document.getElementById("shayari-random-btn").addEventListener("click", () => {
+      if (filteredIndices.length <= 1) return;
+      let nextPos = currentPos;
+      while (nextPos === currentPos) {
+        nextPos = Math.floor(Math.random() * filteredIndices.length);
+      }
+      currentPos = nextPos;
+      renderShayari(true);
+    });
+
+    shayariFavBtn.addEventListener("click", () => {
+      if (!filteredIndices.length) return;
+      const actualIdx = filteredIndices[currentPos];
+      if (favShayari.includes(actualIdx)) {
+        favShayari = favShayari.filter((id) => id !== actualIdx);
+        showToast("Removed from saved");
+      } else {
+        favShayari.push(actualIdx);
+        showToast("Saved to favorites ♥");
+      }
+      try { localStorage.setItem(STORAGE_KEY_FAV_SHAYARI, JSON.stringify(favShayari)); } catch (e) {}
+      if (activeCat === "Favorites") {
+        filteredIndices = getFilteredList();
+        if (currentPos >= filteredIndices.length) currentPos = Math.max(0, filteredIndices.length - 1);
+      }
+      renderShayari(false);
+    });
+
+    document.getElementById("shayari-copy-btn").addEventListener("click", () => {
+      if (!filteredIndices.length) return;
+      const text = SHAYARI_LIST[filteredIndices[currentPos]].text;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Shayari copied!"));
+      } else {
+        showToast("Copy ready");
+      }
+    });
+
+    renderShayari(false);
 
     // Interactive Tulip Patch Canvas
     const gardenCanvas = document.getElementById("tulip-garden-canvas");
@@ -2058,9 +2365,7 @@ apke ghar mai sb kese hain?</div>
     }
 
     function saveGarden() {
-      try {
-        localStorage.setItem(STORAGE_KEY_GARDEN, JSON.stringify(plantedTulips));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY_GARDEN, JSON.stringify(plantedTulips)); } catch (e) {}
     }
 
     function resizeGardenCanvas() {
@@ -2120,10 +2425,8 @@ apke ghar mai sb kese hain?</div>
 
     function drawGarden(w, h) {
       gCtx.clearRect(0, 0, w, h);
-
       gCtx.fillStyle = "rgba(85, 107, 88, 0.08)";
       gCtx.fillRect(0, h - 34, w, 34);
-
       gCtx.strokeStyle = "rgba(36, 29, 34, 0.1)";
       gCtx.lineWidth = 1;
       gCtx.beginPath();
@@ -2131,10 +2434,7 @@ apke ghar mai sb kese hain?</div>
       gCtx.lineTo(w, h - 34);
       gCtx.stroke();
 
-      plantedTulips.forEach((t) => {
-        drawSingleTulip(t.nx * w, h - 28, t.color, t.scale || 1);
-      });
-
+      plantedTulips.forEach((t) => drawSingleTulip(t.nx * w, h - 28, t.color, t.scale || 1));
       tulipCountEl.textContent = `${plantedTulips.length} ${plantedTulips.length === 1 ? "tulip" : "tulips"} planted`;
     }
 
@@ -2149,8 +2449,7 @@ apke ghar mai sb kese hain?</div>
     gardenCanvas.addEventListener("click", (e) => {
       const rect = gardenCanvas.getBoundingClientRect();
       const nx = Math.max(0.06, Math.min(0.94, (e.clientX - rect.left) / rect.width));
-      const scale = 0.85 + Math.random() * 0.28;
-      plantedTulips.push({ nx, color: selectedTulipColor, scale });
+      plantedTulips.push({ nx, color: selectedTulipColor, scale: 0.85 + Math.random() * 0.28 });
       if (plantedTulips.length > 36) plantedTulips.shift();
       saveGarden();
       drawGarden(rect.width, 230);
@@ -2165,9 +2464,7 @@ apke ghar mai sb kese hain?</div>
           scale: 0.86 + Math.random() * 0.24
         });
       }
-      if (plantedTulips.length > 36) {
-        plantedTulips = plantedTulips.slice(-36);
-      }
+      if (plantedTulips.length > 36) plantedTulips = plantedTulips.slice(-36);
       saveGarden();
       drawGarden(rect.width, 230);
     });
@@ -2199,9 +2496,7 @@ apke ghar mai sb kese hain?</div>
     const indexEl = document.getElementById("note-index");
 
     function persistNotes() {
-      try {
-        localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes)); } catch (e) {}
     }
 
     function renderNote() {
@@ -2237,9 +2532,7 @@ apke ghar mai sb kese hain?</div>
     const composer = document.getElementById("note-composer");
     document.getElementById("toggle-composer-btn").addEventListener("click", () => {
       composer.classList.toggle("open");
-      if (composer.classList.contains("open")) {
-        document.getElementById("new-tag").focus();
-      }
+      if (composer.classList.contains("open")) document.getElementById("new-tag").focus();
     });
 
     document.getElementById("cancel-note-btn").addEventListener("click", () => {
@@ -2260,8 +2553,8 @@ apke ghar mai sb kese hain?</div>
       renderNote();
       composer.reset();
       composer.classList.remove("open");
+      showToast("Note saved!");
     });
-
     renderNote();
 
     // Promises Checklist
@@ -2275,28 +2568,18 @@ apke ghar mai sb kese hain?</div>
     const promiseTally = document.getElementById("promise-tally");
 
     function syncPromisesUI() {
-      promiseButtons.forEach((btn) => {
-        const id = btn.dataset.id;
-        btn.classList.toggle("kept", keptIds.includes(id));
-      });
+      promiseButtons.forEach((btn) => btn.classList.toggle("kept", keptIds.includes(btn.dataset.id)));
       promiseTally.textContent = `${keptIds.length} / ${promiseButtons.length} marked`;
     }
 
     promiseButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.id;
-        if (keptIds.includes(id)) {
-          keptIds = keptIds.filter((item) => item !== id);
-        } else {
-          keptIds.push(id);
-        }
-        try {
-          localStorage.setItem(STORAGE_KEY_PROMISES, JSON.stringify(keptIds));
-        } catch (e) {}
+        keptIds = keptIds.includes(id) ? keptIds.filter((item) => item !== id) : [...keptIds, id];
+        try { localStorage.setItem(STORAGE_KEY_PROMISES, JSON.stringify(keptIds)); } catch (e) {}
         syncPromisesUI();
       });
     });
-
     syncPromisesUI();
 
     // Falling Tulip Petals
@@ -2318,42 +2601,23 @@ apke ghar mai sb kese hain?</div>
       el.style.animationDelay = `${delay}s`;
       el.style.setProperty("--drift", `${drift}px`);
       el.style.setProperty("--spin", `${spin}deg`);
-
-      el.innerHTML = `
-        <svg width="16" height="22" viewBox="0 0 16 22" fill="none">
-          <path d="M8 1 C3 6, 1 13, 8 21 C15 13, 13 6, 8 1 Z" fill="${color}" />
-        </svg>
-      `;
+      el.innerHTML = `<svg width="16" height="22" viewBox="0 0 16 22" fill="none"><path d="M8 1 C3 6, 1 13, 8 21 C15 13, 13 6, 8 1 Z" fill="${color}" /></svg>`;
 
       petalsLayer.appendChild(el);
-
-      setTimeout(() => {
-        el.remove();
-      }, (duration + Math.abs(delay)) * 1000 + 500);
+      setTimeout(() => el.remove(), (duration + Math.abs(delay)) * 1000 + 500);
     }
 
-    for (let i = 0; i < 8; i++) {
-      spawnPetal();
-    }
-
-    setInterval(() => {
-      if (petalsLayer.children.length < 14) {
-        spawnPetal();
-      }
-    }, 2400);
+    for (let i = 0; i < 8; i++) spawnPetal();
+    setInterval(() => { if (petalsLayer.children.length < 14) spawnPetal(); }, 2400);
 
     const tulipCard = document.getElementById("tulip-card");
     tulipCard.addEventListener("click", () => {
       tulipCard.classList.add("bloomed");
-      for (let i = 0; i < 5; i++) {
-        spawnPetal(65 + Math.random() * 25);
-      }
+      for (let i = 0; i < 5; i++) spawnPetal(65 + Math.random() * 25);
       setTimeout(() => tulipCard.classList.remove("bloomed"), 900);
     });
 
-    document.getElementById("print-btn").addEventListener("click", () => {
-      window.print();
-    });
+    document.getElementById("print-btn").addEventListener("click", () => window.print());
   </script>
 </body>
 </html>
