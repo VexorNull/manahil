@@ -6,8 +6,7 @@
   <title>Manveer — Manahil &amp; Tanveer · 08.11.2026</title>
   <meta name="description" content="Manveer — Manahil & Tanveer. Baat Pakki: 8 November 2026 · First Conversation: 9 Nov 2026, 8:27 PM. Two halves, one heart." />
   <meta name="theme-color" content="#c9647d" />
-
-  <!-- Open Graph / Social Media Link Preview -->
+  <!-- Open Graph / Social Media Link Preview (WhatsApp, Facebook, LinkedIn, Telegram) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Manveer" />
   <meta property="og:title" content="Manveer — Manahil &amp; Tanveer · 08.11.2026" />
@@ -18,16 +17,14 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="1500" />
   <meta property="og:image:alt" content="Two halves of a heart drawn by Manahil and Tanveer joined together" />
-
   <!-- Twitter / X Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Manveer — Manahil &amp; Tanveer · 08.11.2026" />
   <meta name="twitter:description" content="Baat Pakki: 8 November 2026 · First Conversation: 9 Nov 2026, 8:27 PM. Two halves, one heart." />
   <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd=w1200" />
   <meta name="twitter:image:alt" content="Two halves of a heart drawn by Manahil and Tanveer" />
-
+  <!-- Legacy image link fallback -->
   <link rel="image_src" href="https://lh3.googleusercontent.com/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd=w1200" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -55,7 +52,6 @@
       --shadow-lift: 0 20px 44px rgba(36, 29, 34, 0.075);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
-
     body.evening {
       --paper: #151114;
       --paper-soft: #1e181d;
@@ -75,17 +71,14 @@
       --shadow-soft: 0 16px 38px rgba(0, 0, 0, 0.28);
       --shadow-lift: 0 22px 48px rgba(0, 0, 0, 0.42);
     }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
-
     html {
       scroll-behavior: smooth;
     }
-
     body {
       background-color: var(--paper);
       background-image:
@@ -99,7 +92,6 @@
       overflow-x: hidden;
       transition: background-color 0.45s var(--ease), color 0.45s var(--ease);
     }
-
     .scroll-track {
       position: fixed;
       top: 0;
@@ -110,14 +102,12 @@
       background: transparent;
       pointer-events: none;
     }
-
     .scroll-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--tanveer-blue), var(--tulip), var(--manahil-purple));
       transition: width 0.12s linear;
     }
-
     .petals-layer {
       position: fixed;
       inset: 0;
@@ -125,21 +115,18 @@
       z-index: 0;
       overflow: hidden;
     }
-
     .petal {
       position: absolute;
       top: -40px;
       opacity: 0;
       animation: petalFall linear infinite;
     }
-
     @keyframes petalFall {
       0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
       12% { opacity: 0.44; }
       85% { opacity: 0.34; }
       100% { transform: translate3d(var(--drift, 45px), 106vh, 0) rotate(var(--spin, 220deg)); opacity: 0; }
     }
-
     .wrap {
       position: relative;
       z-index: 1;
@@ -147,7 +134,6 @@
       margin: 0 auto;
       padding: 0 24px;
     }
-
     header {
       position: sticky;
       top: 10px;
@@ -170,7 +156,6 @@
       text-transform: uppercase;
       color: var(--ink-muted);
     }
-
     .brand-mark {
       font-family: "Cormorant Garamond", serif;
       font-size: 1.15rem;
@@ -179,26 +164,22 @@
       color: var(--ink);
       text-transform: none;
     }
-
     .brand-mark span {
       color: var(--tulip);
       font-style: italic;
     }
-
     .nav-links {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
-
     .nav-links a {
       text-decoration: none;
       color: var(--ink-muted);
       position: relative;
       transition: color 0.22s ease;
     }
-
     .nav-links a::after {
       content: "";
       position: absolute;
@@ -209,28 +190,23 @@
       background: var(--tulip);
       transition: width 0.25s var(--ease);
     }
-
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--tulip-deep);
     }
-
     .nav-links a:hover::after,
     .nav-links a.active::after {
       width: 100%;
     }
-
     .header-right {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-
     .header-date {
       color: var(--tulip-deep);
       font-weight: 500;
     }
-
     .icon-btn,
     .mode-toggle {
       appearance: none;
@@ -246,19 +222,16 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
     .icon-btn:hover,
     .mode-toggle:hover {
       border-color: var(--tulip);
       color: var(--tulip-deep);
     }
-
     .icon-btn.playing {
       background: var(--tulip-blush);
       border-color: var(--tulip);
       color: var(--tulip-deep);
     }
-
     .hero {
       padding: 72px 0 60px;
       display: grid;
@@ -267,7 +240,6 @@
       align-items: center;
       border-bottom: 1px solid var(--line);
     }
-
     .kicker {
       display: inline-flex;
       align-items: center;
@@ -281,7 +253,6 @@
       background: var(--tulip-mist);
       border: 1px solid rgba(201, 100, 125, 0.2);
     }
-
     h1 {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 500;
@@ -291,14 +262,12 @@
       color: var(--ink);
       margin-bottom: 14px;
     }
-
     h1 .amp {
       font-style: italic;
       color: var(--tulip);
       font-weight: 400;
       padding: 0 6px;
     }
-
     .manveer-sub {
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
@@ -307,14 +276,12 @@
       margin-bottom: 16px;
       letter-spacing: 0.02em;
     }
-
     .lead {
       font-size: 1.02rem;
       color: var(--ink-muted);
       max-width: 465px;
       margin-bottom: 28px;
     }
-
     .hero-meta {
       display: flex;
       flex-wrap: wrap;
@@ -324,7 +291,6 @@
       font-size: 0.88rem;
       color: var(--ink);
     }
-
     .hero-meta span strong {
       display: block;
       font-size: 0.68rem;
@@ -334,7 +300,6 @@
       font-weight: 500;
       margin-bottom: 2px;
     }
-
     .tulip-frame {
       position: relative;
       background: linear-gradient(175deg, var(--paper-elevated), var(--paper-soft));
@@ -347,7 +312,6 @@
       box-shadow: var(--shadow-soft);
       transition: transform 0.45s var(--ease), border-color 0.35s ease, box-shadow 0.45s var(--ease);
     }
-
     .tulip-frame::before {
       content: "";
       position: absolute;
@@ -356,37 +320,31 @@
       border: 1px dashed var(--line);
       pointer-events: none;
     }
-
     .tulip-frame:hover {
       transform: translateY(-5px);
       border-color: rgba(201, 100, 125, 0.38);
       box-shadow: var(--shadow-lift);
     }
-
     .tulip-svg {
       width: 170px;
       height: 225px;
       margin: 0 auto 10px;
       display: block;
     }
-
     .tulip-bloom {
       transform-origin: 90px 115px;
       transition: transform 0.55s var(--ease);
     }
-
     .tulip-frame:hover .tulip-bloom,
     .tulip-frame.bloomed .tulip-bloom {
       transform: scale(1.06) rotate(-1.5deg);
     }
-
     .tulip-caption {
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
       font-size: 1.1rem;
       color: var(--ink-muted);
     }
-
     .tulip-caption small {
       display: block;
       font-family: "Plus Jakarta Sans", sans-serif;
@@ -397,7 +355,6 @@
       color: var(--tulip-deep);
       margin-top: 4px;
     }
-
     section {
       padding: 64px 0;
       border-bottom: 1px solid var(--line);
@@ -405,12 +362,10 @@
       transform: translateY(18px);
       transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
     }
-
     section.visible {
       opacity: 1;
       transform: translateY(0);
     }
-
     .section-top {
       display: flex;
       justify-content: space-between;
@@ -419,7 +374,6 @@
       flex-wrap: wrap;
       margin-bottom: 28px;
     }
-
     h2 {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-weight: 500;
@@ -427,18 +381,15 @@
       line-height: 1.1;
       letter-spacing: -0.01em;
     }
-
     .section-note {
       font-size: 0.84rem;
       color: var(--ink-muted);
     }
-
     .clock-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
-
     .unit {
       background: linear-gradient(180deg, var(--paper-elevated), var(--paper-soft));
       border: 1px solid var(--line);
@@ -448,12 +399,10 @@
       box-shadow: var(--shadow-soft);
       transition: transform 0.3s var(--ease), border-color 0.3s ease;
     }
-
     .unit:hover {
       transform: translateY(-2px);
       border-color: rgba(201, 100, 125, 0.3);
     }
-
     .unit-num {
       font-family: "Cormorant Garamond", serif;
       font-size: clamp(2.15rem, 4.5vw, 3.05rem);
@@ -462,7 +411,6 @@
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
-
     .unit-label {
       margin-top: 6px;
       font-size: 0.72rem;
@@ -470,7 +418,6 @@
       text-transform: uppercase;
       color: var(--ink-muted);
     }
-
     .clock-subbar {
       margin-top: 14px;
       padding: 12px 16px;
@@ -485,378 +432,10 @@
       font-size: 0.84rem;
       color: var(--ink-muted);
     }
-
     .clock-subbar strong {
       color: var(--tulip-deep);
       font-weight: 500;
     }
-
-    /* ================= MUSIC PLAYER CARD ================= */
-    .music-card {
-      position: relative;
-      background:
-        radial-gradient(circle at top left, var(--tulip-mist), transparent 45%),
-        linear-gradient(180deg, var(--paper-elevated), var(--paper-soft));
-      border: 1px solid var(--line-strong);
-      border-radius: 22px;
-      padding: 28px 30px;
-      box-shadow: var(--shadow-soft);
-      overflow: hidden;
-    }
-
-    .music-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--tanveer-blue), var(--tulip), var(--manahil-purple));
-    }
-
-    .player-layout {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .vinyl-wrap {
-      position: relative;
-      width: 148px;
-      height: 148px;
-      margin: 0 auto;
-    }
-
-    .vinyl-disc {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background:
-        repeating-radial-gradient(
-          circle at center,
-          #1c181d 0px,
-          #1c181d 3px,
-          #2a232b 4px,
-          #1c181d 6px
-        );
-      border: 4px solid var(--paper-elevated);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-      display: grid;
-      place-items: center;
-      animation: spinVinyl 14s linear infinite;
-      animation-play-state: paused;
-    }
-
-    .music-card.is-playing .vinyl-disc {
-      animation-play-state: running;
-    }
-
-    @keyframes spinVinyl {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .vinyl-label {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--tulip), var(--manahil-purple));
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-size: 0.95rem;
-      font-weight: 600;
-      position: relative;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .vinyl-label::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--paper-elevated);
-      position: absolute;
-    }
-
-    .vinyl-eq {
-      position: absolute;
-      bottom: -4px;
-      right: 2px;
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 22px;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--paper-elevated);
-      border: 1px solid var(--line-strong);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .eq-bar {
-      width: 3px;
-      height: 5px;
-      border-radius: 2px;
-      background: var(--tulip);
-      transition: height 0.2s ease;
-    }
-
-    .music-card.is-playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite alternate; }
-    .music-card.is-playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.15s infinite alternate; }
-    .music-card.is-playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out 0.3s infinite alternate; }
-
-    @keyframes eqBounce {
-      0% { height: 4px; }
-      100% { height: 13px; }
-    }
-
-    .player-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 14px;
-    }
-
-    .player-kicker {
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--tulip-deep);
-      font-weight: 500;
-    }
-
-    .track-title {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(1.7rem, 3.2vw, 2.2rem);
-      font-weight: 500;
-      line-height: 1.1;
-      color: var(--ink);
-    }
-
-    .track-artist {
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-    }
-
-    .progress-wrap {
-      margin-bottom: 16px;
-    }
-
-    .progress-slider,
-    .vol-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--line-strong);
-      outline: none;
-      cursor: pointer;
-    }
-
-    .progress-slider::-webkit-slider-thumb,
-    .vol-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--tulip);
-      border: 2px solid var(--paper-elevated);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .progress-slider::-webkit-slider-thumb:hover,
-    .vol-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-    }
-
-    .time-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      margin-top: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .player-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .ctrl-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ctrl-btn {
-      appearance: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      background: var(--paper-elevated);
-      color: var(--ink);
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .ctrl-btn:hover {
-      border-color: var(--tulip);
-      color: var(--tulip-deep);
-      transform: translateY(-1px);
-    }
-
-    .ctrl-btn.active {
-      background: var(--tulip-blush);
-      border-color: var(--tulip);
-      color: var(--tulip-deep);
-    }
-
-    .ctrl-btn.play-main {
-      width: 46px;
-      height: 46px;
-      background: var(--tulip);
-      border-color: var(--tulip);
-      color: #fff;
-      font-size: 1rem;
-      box-shadow: 0 8px 20px rgba(201, 100, 125, 0.35);
-    }
-
-    .ctrl-btn.play-main:hover {
-      background: var(--tulip-deep);
-      border-color: var(--tulip-deep);
-      color: #fff;
-    }
-
-    .vol-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      min-width: 110px;
-    }
-
-    .playlist-wrap {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-    }
-
-    .playlist-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-    }
-
-    .playlist-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .track-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: color-mix(in srgb, var(--paper) 65%, transparent);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .track-item:hover {
-      background: var(--paper-elevated);
-      border-color: var(--line);
-    }
-
-    .track-item.active {
-      background: var(--tulip-mist);
-      border-color: rgba(201, 100, 125, 0.35);
-    }
-
-    .track-item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .track-num {
-      width: 20px;
-      text-align: center;
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-
-    .track-item.active .track-num {
-      color: var(--tulip-deep);
-      font-weight: 600;
-    }
-
-    .track-item-info {
-      min-width: 0;
-    }
-
-    .track-item-title {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .track-item-artist {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--ink-muted);
-    }
-
-    .track-badge {
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      color: var(--ink-muted);
-      flex-shrink: 0;
-    }
-
-    .track-item.active .track-badge {
-      border-color: var(--tulip);
-      color: var(--tulip-deep);
-      background: var(--paper-elevated);
-    }
-
     /* Shayari Card */
     .shayari-card {
       position: relative;
@@ -869,7 +448,6 @@
       box-shadow: var(--shadow-soft);
       overflow: hidden;
     }
-
     .shayari-card::before {
       content: "";
       position: absolute;
@@ -879,7 +457,6 @@
       height: 3px;
       background: linear-gradient(90deg, var(--tanveer-blue), var(--tulip), var(--manahil-purple));
     }
-
     .shayari-top {
       display: flex;
       justify-content: space-between;
@@ -888,13 +465,11 @@
       gap: 10px;
       margin-bottom: 22px;
     }
-
     .shayari-filters {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
-
     .shayari-stage {
       min-height: 145px;
       display: flex;
@@ -905,12 +480,10 @@
       padding: 18px 12px;
       transition: opacity 0.25s ease, transform 0.25s var(--ease);
     }
-
     .shayari-stage.fading {
       opacity: 0;
       transform: translateY(6px);
     }
-
     .shayari-mark {
       font-family: "Cormorant Garamond", serif;
       font-size: 2.6rem;
@@ -919,7 +492,6 @@
       opacity: 0.55;
       margin-bottom: 14px;
     }
-
     .shayari-lines {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
@@ -929,7 +501,6 @@
       white-space: pre-line;
       max-width: 640px;
     }
-
     .shayari-meta {
       margin-top: 14px;
       font-size: 0.72rem;
@@ -937,7 +508,6 @@
       text-transform: uppercase;
       color: var(--tulip-deep);
     }
-
     .shayari-foot {
       margin-top: 22px;
       padding-top: 16px;
@@ -950,20 +520,17 @@
       font-size: 0.82rem;
       color: var(--ink-muted);
     }
-
     .fav-btn.active {
       background: var(--tulip-blush);
       border-color: var(--tulip);
       color: var(--tulip-deep);
     }
-
     /* Birthday Countdowns */
     .birthdays-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
-
     .bday-card {
       background: linear-gradient(180deg, var(--paper-elevated), var(--paper-soft));
       border: 1px solid var(--line);
@@ -974,7 +541,6 @@
       overflow: hidden;
       transition: transform 0.3s var(--ease), border-color 0.3s ease;
     }
-
     .bday-card::before {
       content: "";
       position: absolute;
@@ -983,20 +549,16 @@
       right: 0;
       height: 3px;
     }
-
     .bday-card.tanveer::before {
       background: linear-gradient(90deg, var(--tanveer-blue), var(--shared-black));
     }
-
     .bday-card.manahil::before {
       background: linear-gradient(90deg, var(--manahil-purple), var(--shared-black));
     }
-
     .bday-card:hover {
       transform: translateY(-3px);
       border-color: var(--line-strong);
     }
-
     .bday-head {
       display: flex;
       justify-content: space-between;
@@ -1004,14 +566,12 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-
     .bday-name {
       font-family: "Cormorant Garamond", serif;
       font-size: 1.7rem;
       font-weight: 500;
       color: var(--ink);
     }
-
     .bday-date {
       font-size: 0.74rem;
       letter-spacing: 0.12em;
@@ -1021,13 +581,11 @@
       border: 1px solid var(--line-strong);
       color: var(--ink-muted);
     }
-
     .bday-timer {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
-
     .bday-unit {
       background: var(--paper);
       border: 1px solid var(--line);
@@ -1035,7 +593,6 @@
       padding: 12px 6px;
       text-align: center;
     }
-
     .bday-num {
       font-family: "Cormorant Garamond", serif;
       font-size: 1.7rem;
@@ -1044,7 +601,6 @@
       color: var(--ink);
       font-variant-numeric: tabular-nums;
     }
-
     .bday-lbl {
       font-size: 0.62rem;
       letter-spacing: 0.12em;
@@ -1052,14 +608,12 @@
       color: var(--ink-muted);
       margin-top: 3px;
     }
-
     .bday-status {
       margin-top: 12px;
       font-size: 0.8rem;
       color: var(--ink-muted);
       font-style: italic;
     }
-
     /* Combined Heart Photo Frame */
     .heart-showcase {
       display: grid;
@@ -1072,7 +626,6 @@
       padding: 28px;
       box-shadow: var(--shadow-soft);
     }
-
     .heart-photo-wrap {
       position: relative;
       border-radius: 16px;
@@ -1084,7 +637,6 @@
       align-items: center;
       justify-content: center;
     }
-
     .heart-photo-wrap img {
       width: 100%;
       height: 100%;
@@ -1092,11 +644,9 @@
       display: block;
       transition: transform 0.6s var(--ease);
     }
-
     .heart-photo-wrap:hover img {
       transform: scale(1.03);
     }
-
     .heart-photo-fallback {
       display: none;
       text-align: center;
@@ -1104,7 +654,6 @@
       color: var(--ink-muted);
       font-size: 0.9rem;
     }
-
     .heart-copy .heart-kicker {
       font-size: 0.72rem;
       letter-spacing: 0.14em;
@@ -1113,7 +662,6 @@
       margin-bottom: 10px;
       display: block;
     }
-
     .heart-copy h3 {
       font-family: "Cormorant Garamond", serif;
       font-size: 2.1rem;
@@ -1122,13 +670,11 @@
       margin-bottom: 14px;
       color: var(--ink);
     }
-
     .heart-copy p {
       font-size: 0.96rem;
       color: var(--ink-muted);
       margin-bottom: 16px;
     }
-
     .heart-quote {
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
@@ -1138,14 +684,12 @@
       border-left: 2px solid var(--tulip);
       margin-bottom: 20px;
     }
-
     /* Two Halves / Our Little Things */
     .duo-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 18px;
     }
-
     .duo-card {
       background: var(--paper-elevated);
       border: 1px solid var(--line);
@@ -1156,7 +700,6 @@
       flex-direction: column;
       gap: 14px;
     }
-
     .duo-card-header {
       display: flex;
       justify-content: space-between;
@@ -1164,27 +707,23 @@
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
-
     .duo-card-header h3 {
       font-family: "Cormorant Garamond", serif;
       font-size: 1.8rem;
       font-weight: 500;
       color: var(--ink);
     }
-
     .duo-tag {
       font-size: 0.7rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
-
     .color-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-
     .color-chip {
       display: inline-flex;
       align-items: center;
@@ -1196,14 +735,12 @@
       border: 1px solid var(--line);
       color: var(--ink);
     }
-
     .color-dot {
       width: 11px;
       height: 11px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
-
     .fav-list {
       list-style: none;
       display: flex;
@@ -1212,12 +749,10 @@
       font-size: 0.9rem;
       color: var(--ink-muted);
     }
-
     .fav-list li strong {
       color: var(--ink);
       font-weight: 500;
     }
-
     .shared-banner {
       margin-top: 16px;
       padding: 14px 20px;
@@ -1233,13 +768,11 @@
       color: var(--ink);
       text-align: center;
     }
-
     .shared-banner em {
       font-family: "Cormorant Garamond", serif;
       font-size: 1.15rem;
       color: var(--tulip-deep);
     }
-
     /* First Conversation Thread */
     .chat-card {
       background: var(--paper-elevated);
@@ -1248,7 +781,6 @@
       overflow: hidden;
       box-shadow: var(--shadow-soft);
     }
-
     .chat-topbar {
       padding: 14px 20px;
       background: var(--paper-soft);
@@ -1260,7 +792,6 @@
       flex-wrap: wrap;
       font-size: 0.82rem;
     }
-
     .chat-participants {
       display: flex;
       align-items: center;
@@ -1268,21 +799,18 @@
       color: var(--ink);
       font-weight: 500;
     }
-
     .chat-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
       background: var(--tulip);
     }
-
     .chat-thread {
       padding: 24px 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-
     .msg-row {
       display: flex;
       flex-direction: column;
@@ -1291,15 +819,12 @@
       transform: translateY(10px);
       transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
     }
-
     .msg-row.shown {
       opacity: 1;
       transform: translateY(0);
     }
-
     .msg-row.from-tanveer { align-self: flex-start; }
     .msg-row.from-manahil { align-self: flex-end; align-items: flex-end; }
-
     .msg-sender {
       font-size: 0.68rem;
       letter-spacing: 0.1em;
@@ -1308,7 +833,6 @@
       margin-bottom: 4px;
       padding: 0 4px;
     }
-
     .bubble {
       padding: 11px 16px;
       border-radius: 16px;
@@ -1317,32 +841,27 @@
       white-space: pre-line;
       border: 1px solid var(--line);
     }
-
     .from-tanveer .bubble {
       background: var(--paper-soft);
       color: var(--ink);
       border-bottom-left-radius: 4px;
     }
-
     .from-manahil .bubble {
       background: var(--tulip-blush);
       border-color: rgba(201, 100, 125, 0.28);
       color: var(--ink);
       border-bottom-right-radius: 4px;
     }
-
     .msg-row.from-system {
       align-self: center;
       max-width: 92%;
       align-items: center;
       margin-top: 6px;
     }
-
     .msg-row.from-system .msg-sender {
       color: var(--tulip-deep);
       font-weight: 500;
     }
-
     .msg-row.from-system .bubble {
       background: var(--paper);
       border-style: dashed;
@@ -1353,7 +872,6 @@
       border-radius: 12px;
       padding: 10px 16px;
     }
-
     .chat-footer {
       padding: 12px 20px;
       background: var(--paper-soft);
@@ -1366,7 +884,6 @@
       font-size: 0.8rem;
       color: var(--ink-muted);
     }
-
     /* Tulip Patch */
     .garden-toolbar {
       display: flex;
@@ -1376,14 +893,12 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-
     .palette-picks {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .swatch-btn {
       appearance: none;
       border: 1px solid var(--line-strong);
@@ -1399,20 +914,17 @@
       gap: 7px;
       transition: all 0.2s ease;
     }
-
     .swatch-btn.active {
       border-color: var(--ink);
       background: var(--paper-soft);
       font-weight: 500;
     }
-
     .swatch-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
       display: inline-block;
     }
-
     .garden-canvas-wrap {
       position: relative;
       background: linear-gradient(180deg, var(--paper-elevated), var(--paper-soft));
@@ -1423,13 +935,11 @@
       cursor: crosshair;
       box-shadow: var(--shadow-soft);
     }
-
     #tulip-garden-canvas {
       display: block;
       width: 100%;
       height: 230px;
     }
-
     .garden-hint {
       position: absolute;
       bottom: 10px;
@@ -1443,7 +953,6 @@
       border: 1px solid var(--line);
       pointer-events: none;
     }
-
     /* Notes & Personal Vault */
     .letter-box {
       background: var(--paper-elevated);
@@ -1452,14 +961,12 @@
       padding: 34px 32px;
       box-shadow: var(--shadow-soft);
     }
-
     .letter-selector {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 24px;
     }
-
     .pill {
       appearance: none;
       background: transparent;
@@ -1472,18 +979,15 @@
       cursor: pointer;
       transition: all 0.22s ease;
     }
-
     .pill:hover {
       border-color: var(--tulip);
       color: var(--ink);
     }
-
     .pill.active {
       background: var(--tulip);
       border-color: var(--tulip);
       color: #fff;
     }
-
     .letter-heading {
       font-family: "Cormorant Garamond", serif;
       font-size: 1.78rem;
@@ -1491,7 +995,6 @@
       margin-bottom: 10px;
       color: var(--ink);
     }
-
     .letter-text {
       font-family: "Cormorant Garamond", serif;
       font-size: 1.38rem;
@@ -1500,7 +1003,6 @@
       opacity: 0.9;
       min-height: 98px;
     }
-
     .letter-foot {
       margin-top: 22px;
       padding-top: 16px;
@@ -1513,13 +1015,11 @@
       font-size: 0.82rem;
       color: var(--ink-muted);
     }
-
     .btn-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-
     .btn {
       appearance: none;
       background: var(--paper-soft);
@@ -1536,24 +1036,20 @@
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
-
     .btn:hover {
       background: var(--tulip-blush);
       border-color: var(--tulip);
       transform: translateY(-1px);
     }
-
     .btn.primary {
       background: var(--tulip);
       border-color: var(--tulip);
       color: #fff;
     }
-
     .btn.primary:hover {
       background: var(--tulip-deep);
       border-color: var(--tulip-deep);
     }
-
     .composer {
       margin-top: 20px;
       padding-top: 20px;
@@ -1562,15 +1058,12 @@
       flex-direction: column;
       gap: 12px;
     }
-
     .composer.open { display: flex; }
-
     .composer-row {
       display: grid;
       grid-template-columns: 150px 1fr;
       gap: 10px;
     }
-
     .input,
     .textarea {
       width: 100%;
@@ -1583,22 +1076,18 @@
       color: var(--ink);
       outline: none;
     }
-
     .input:focus,
     .textarea:focus {
       border-color: var(--tulip-deep);
     }
-
     .textarea {
       min-height: 76px;
       resize: vertical;
       font-family: "Cormorant Garamond", serif;
       font-size: 1.15rem;
     }
-
     /* Milestones & Promises */
     .milestones { list-style: none; }
-
     .milestones li {
       display: grid;
       grid-template-columns: 180px 1fr;
@@ -1606,33 +1095,27 @@
       padding: 18px 0;
       border-bottom: 1px solid var(--line);
     }
-
     .milestones li:last-child { border-bottom: none; }
-
     .m-stamp {
       font-size: 0.84rem;
       font-weight: 500;
       color: var(--tulip-deep);
     }
-
     .m-desc strong {
       display: block;
       font-weight: 500;
       color: var(--ink);
       margin-bottom: 2px;
     }
-
     .m-desc span {
       font-size: 0.92rem;
       color: var(--ink-muted);
     }
-
     .promises-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-
     .promise-item {
       background: var(--paper-elevated);
       border: 1px solid var(--line);
@@ -1646,17 +1129,14 @@
       box-shadow: var(--shadow-soft);
       transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s var(--ease);
     }
-
     .promise-item:hover {
       border-color: var(--tulip);
       transform: translateY(-2px);
     }
-
     .promise-item.kept {
       background: var(--paper-soft);
       border-color: rgba(85, 107, 88, 0.45);
     }
-
     .check-box {
       width: 18px;
       height: 18px;
@@ -1671,24 +1151,20 @@
       background: transparent;
       transition: all 0.2s ease;
     }
-
     .promise-item.kept .check-box {
       background: var(--stem);
       border-color: var(--stem);
     }
-
     .promise-copy strong {
       display: block;
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--ink);
     }
-
     .promise-copy span {
       font-size: 0.82rem;
       color: var(--ink-muted);
     }
-
     footer {
       padding: 40px 0 56px;
       display: flex;
@@ -1699,14 +1175,12 @@
       font-size: 0.86rem;
       color: var(--ink-muted);
     }
-
     .footer-sign {
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
       font-size: 1.35rem;
       color: var(--ink);
     }
-
     /* Back to Top button */
     .top-btn {
       position: fixed;
@@ -1730,18 +1204,15 @@
       transform: translateY(10px);
       transition: all 0.25s var(--ease);
     }
-
     .top-btn.show {
       opacity: 1;
       pointer-events: auto;
       transform: translateY(0);
     }
-
     .top-btn:hover {
       border-color: var(--tulip);
       color: var(--tulip-deep);
     }
-
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -1759,12 +1230,10 @@
       z-index: 60;
       transition: opacity 0.25s ease, transform 0.25s var(--ease);
     }
-
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-
     @media print {
       .scroll-track,
       .petals-layer,
@@ -1776,27 +1245,23 @@
       .composer,
       .tulip-caption small,
       .toast,
-      .top-btn,
-      #music {
+      .top-btn {
         display: none !important;
       }
       .msg-row { opacity: 1 !important; transform: none !important; }
       section { opacity: 1 !important; transform: none !important; break-inside: avoid; }
       body { background: #fff; color: #241d22; }
     }
-
     @media (max-width: 780px) {
       header { border-radius: 18px; position: static; }
-      .hero, .birthdays-grid, .heart-showcase, .duo-grid, .player-layout { grid-template-columns: 1fr; }
+      .hero, .birthdays-grid, .heart-showcase, .duo-grid { grid-template-columns: 1fr; }
       .hero { padding: 44px 0 40px; gap: 32px; }
       .tulip-frame { max-width: 260px; margin: 0 auto; }
-      .player-meta { text-align: center; }
-      .player-controls { justify-content: center; }
       .msg-row { max-width: 90%; }
       .promises-grid { grid-template-columns: 1fr; }
       .clock-row { grid-template-columns: repeat(2, 1fr); }
       .composer-row { grid-template-columns: 1fr; }
-      .letter-box, .heart-showcase, .shayari-card, .music-card { padding: 24px 20px; }
+      .letter-box, .heart-showcase, .shayari-card { padding: 24px 20px; }
       .milestones li { grid-template-columns: 1fr; gap: 6px; }
       footer { flex-direction: column; text-align: center; }
     }
@@ -1807,19 +1272,12 @@
     <div class="scroll-fill" id="scroll-fill"></div>
   </div>
   <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
-
-  <!-- Theme Background Song (Top header button controls this separately) -->
   <audio id="bg-music" src="https://files.catbox.moe/02xh3n.mp3" loop preload="auto" aria-hidden="true" style="display:none;"></audio>
-
-  <!-- Playlist Player Audio (Separate from theme background song) -->
-  <audio id="playlist-audio" preload="metadata" aria-hidden="true" style="display:none;"></audio>
-
   <div class="wrap">
     <header>
       <span class="brand-mark">Manveer <span>&middot;</span> M &amp; T</span>
       <nav class="nav-links" aria-label="Sections">
         <a href="#clock">Time</a>
-        <a href="#music">Music</a>
         <a href="#shayari">Shayari</a>
         <a href="#birthdays">Birthdays</a>
         <a href="#our-heart">Our Heart</a>
@@ -1830,11 +1288,10 @@
       </nav>
       <div class="header-right">
         <span class="header-date">8 Nov 2026</span>
-        <button type="button" class="icon-btn" id="music-toggle" aria-label="Play or pause theme music" title="Theme Background Music">♪ Play</button>
+        <button type="button" class="icon-btn" id="music-toggle" aria-label="Play or pause music" title="Play / Pause Music">♪ Play</button>
         <button type="button" class="mode-toggle" id="mode-toggle" aria-label="Toggle day or evening palette">Evening</button>
       </div>
     </header>
-
     <main>
       <section class="hero visible">
         <div>
@@ -1863,13 +1320,11 @@
             </span>
           </div>
         </div>
-
         <div class="tulip-frame" id="tulip-card" title="Click to release a few tulip petals">
           <svg class="tulip-svg" viewBox="0 0 180 230" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M90 122 C89 156, 88 188, 90 218" stroke="#556b58" stroke-width="4" stroke-linecap="round" />
             <path d="M89 178 C64 170, 46 150, 42 126 C62 132, 78 148, 89 174 Z" fill="#637d66" />
             <path d="M90 166 C114 156, 134 136, 140 112 C118 118, 102 136, 90 162 Z" fill="#556b58" />
-
             <g class="tulip-bloom">
               <path d="M90 36 C74 52, 66 78, 70 114 L110 114 C114 78, 106 52, 90 36 Z" fill="#b3526a" />
               <path d="M46 54 C42 84, 54 112, 90 122 C86 86, 72 62, 46 54 Z" fill="#d4728a" />
@@ -1883,7 +1338,6 @@
           </div>
         </div>
       </section>
-
       <section id="clock">
         <div class="section-top">
           <h2>Since 9 November, 8:27 PM</h2>
@@ -1912,93 +1366,12 @@
           <span>Next monthly 9th: <strong id="next-ninth">—</strong></span>
         </div>
       </section>
-
-      <!-- ================= MUSIC PLAYER SECTION ================= -->
-      <section id="music">
-        <div class="section-top">
-          <h2>Our Playlist</h2>
-          <span class="section-note" id="playlist-status">Auto-loaded from music/ folder</span>
-        </div>
-
-        <div class="music-card" id="music-card">
-          <div class="player-layout">
-            <div class="vinyl-wrap">
-              <div class="vinyl-disc">
-                <div class="vinyl-label">M&amp;T</div>
-              </div>
-              <div class="vinyl-eq" aria-hidden="true">
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-                <span class="eq-bar"></span>
-              </div>
-            </div>
-
-            <div class="player-body">
-              <div class="player-meta">
-                <span class="player-kicker" id="track-kicker">0 / 0</span>
-                <h3 class="track-title" id="track-title">No Tracks</h3>
-                <span class="track-artist" id="track-artist">Add audio files to music/</span>
-              </div>
-
-              <div class="progress-wrap">
-                <input
-                  type="range"
-                  class="progress-slider"
-                  id="progress-slider"
-                  min="0"
-                  max="100"
-                  value="0"
-                  aria-label="Seek audio position"
-                />
-                <div class="time-row">
-                  <span id="current-time">0:00</span>
-                  <span id="total-duration">0:00</span>
-                </div>
-              </div>
-
-              <div class="player-controls">
-                <div class="ctrl-group">
-                  <button type="button" class="ctrl-btn" id="shuffle-btn" title="Shuffle">⇄</button>
-                  <button type="button" class="ctrl-btn" id="prev-track-btn" title="Previous Song">⏮</button>
-                  <button type="button" class="ctrl-btn play-main" id="play-pause-btn" title="Play / Pause">▶</button>
-                  <button type="button" class="ctrl-btn" id="next-track-btn" title="Next Song">⏭</button>
-                  <button type="button" class="ctrl-btn" id="repeat-btn" title="Repeat One">↻</button>
-                </div>
-
-                <div class="vol-wrap">
-                  <span>♪</span>
-                  <input
-                    type="range"
-                    class="vol-slider"
-                    id="vol-slider"
-                    min="0"
-                    max="1"
-                    step="0.05"
-                    value="0.7"
-                    aria-label="Volume"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="playlist-wrap">
-            <div class="playlist-header">
-              <span>Playlist Queue</span>
-              <span id="queue-count">0 Tracks</span>
-            </div>
-            <ul class="playlist-list" id="playlist-list"></ul>
-          </div>
-        </div>
-      </section>
-
       <!-- Couple Shayari Card -->
       <section id="shayari">
         <div class="section-top">
           <h2>Couple Shayari</h2>
           <span class="section-note" id="shayari-total-note">105 pyari lines &middot; just for Manveer</span>
         </div>
-
         <div class="shayari-card">
           <div class="shayari-top">
             <div class="shayari-filters" id="shayari-filters">
@@ -2011,13 +1384,11 @@
             </div>
             <span class="section-note" id="shayari-index">1 / 105</span>
           </div>
-
           <div class="shayari-stage" id="shayari-stage">
             <div class="shayari-mark">“</div>
             <p class="shayari-lines" id="shayari-lines"></p>
             <div class="shayari-meta" id="shayari-cat-label">Sweet</div>
           </div>
-
           <div class="shayari-foot">
             <div class="btn-row">
               <button type="button" class="btn" id="shayari-prev-btn">Prev</button>
@@ -2031,14 +1402,12 @@
           </div>
         </div>
       </section>
-
       <!-- Birthday Countdowns -->
       <section id="birthdays">
         <div class="section-top">
           <h2>Our Birthday Countdowns</h2>
           <span class="section-note">Counting down to our favorite days</span>
         </div>
-
         <div class="birthdays-grid">
           <div class="bday-card tanveer">
             <div class="bday-head">
@@ -2065,7 +1434,6 @@
             </div>
             <div class="bday-status" id="t-status">Until 10 July</div>
           </div>
-
           <div class="bday-card manahil">
             <div class="bday-head">
               <span class="bday-name">Manahil’s Birthday</span>
@@ -2093,14 +1461,12 @@
           </div>
         </div>
       </section>
-
       <!-- Two Halves, One Heart Image -->
       <section id="our-heart">
         <div class="section-top">
           <h2>Two Halves, One Heart</h2>
           <span class="section-note">Made by both of us</span>
         </div>
-
         <div class="heart-showcase">
           <div class="heart-photo-wrap">
             <img
@@ -2114,7 +1480,6 @@
               <a class="btn primary" href="https://drive.google.com/file/d/1kBBUZ0A5di84rhI-ZUDlj2d3VxjzezPd/view" target="_blank" rel="noopener noreferrer" style="margin-top:12px;">View Picture on Drive</a>
             </div>
           </div>
-
           <div class="heart-copy">
             <span class="heart-kicker">Manveer Keepsake</span>
             <h3>Half hers, half mine — complete together.</h3>
@@ -2131,14 +1496,12 @@
           </div>
         </div>
       </section>
-
       <!-- About Us / Colors & Favorites -->
       <section id="about-us">
         <div class="section-top">
           <h2>Our Little Things</h2>
           <span class="section-note">Blue, Purple, Black &amp; everything in between</span>
         </div>
-
         <div class="duo-grid">
           <div class="duo-card">
             <div class="duo-card-header">
@@ -2159,7 +1522,6 @@
               <li><strong>Always remembers:</strong> Fresh tulips &amp; our 9 Nov, 8:27 PM start.</li>
             </ul>
           </div>
-
           <div class="duo-card">
             <div class="duo-card-header">
               <h3>Manahil</h3>
@@ -2180,7 +1542,6 @@
             </ul>
           </div>
         </div>
-
         <div class="shared-banner">
           <span>What ties us together:</span>
           <em>Black</em>
@@ -2190,13 +1551,11 @@
           <em>Manveer</em>
         </div>
       </section>
-
       <section id="first-chat">
         <div class="section-top">
           <h2>Where It All Started</h2>
           <span class="section-note">9 Nov 2026 &middot; 8:27 PM &middot; Opening lines</span>
         </div>
-
         <div class="chat-card">
           <div class="chat-topbar">
             <div class="chat-participants">
@@ -2205,65 +1564,54 @@
             </div>
             <span>9 November 2026</span>
           </div>
-
           <div class="chat-thread" id="chat-thread">
             <div class="msg-row from-tanveer">
               <span class="msg-sender">Tanveer</span>
               <div class="bubble">Assalamualaikum *Tanveer* Here</div>
             </div>
-
             <div class="msg-row from-manahil">
               <span class="msg-sender">Manahil</span>
               <div class="bubble">W.S</div>
             </div>
-
             <div class="msg-row from-tanveer">
               <span class="msg-sender">Tanveer</span>
               <div class="bubble">Kaisi hain ap</div>
             </div>
-
             <div class="msg-row from-manahil">
               <span class="msg-sender">Manahil</span>
               <div class="bubble">Alhamdulillah, ap btayen</div>
             </div>
-
             <div class="msg-row from-tanveer">
               <span class="msg-sender">Tanveer</span>
               <div class="bubble">Main Bhi Theek, kal lag tou nahi rahi thi apki tabiyat theek.
 or ghr main sab kaisy hain.</div>
             </div>
-
             <div class="msg-row from-manahil">
               <span class="msg-sender">Manahil</span>
               <div class="bubble">G bs gala kharab hai thora.
 allah ka shukar sb thk
 apke ghar mai sb kese hain?</div>
             </div>
-
             <div class="msg-row from-tanveer">
               <span class="msg-sender">Tanveer</span>
               <div class="bubble">Yahan bhi sab theek allah ka shukr</div>
             </div>
-
             <div class="msg-row from-system">
               <span class="msg-sender">System Message</span>
               <div class="bubble">BAS BAKI PRIVATE HAI SAB BTA DEIN HATH PAIR KATWA DEIN. AISA THODI HOTA :P</div>
             </div>
           </div>
-
           <div class="chat-footer">
             <span>Kept right where the story began</span>
             <button type="button" class="btn" id="replay-chat-btn">Replay Thread</button>
           </div>
         </div>
       </section>
-
       <section id="garden">
         <div class="section-top">
           <h2>Manahil’s Tulip Patch</h2>
           <span class="section-note" id="tulip-count">0 tulips planted</span>
         </div>
-
         <div class="garden-toolbar">
           <div class="palette-picks" id="palette-picks">
             <button type="button" class="swatch-btn active" data-color="#c9647d">
@@ -2284,19 +1632,16 @@ apke ghar mai sb kese hain?</div>
             <button type="button" class="btn" id="clear-garden-btn">Clear</button>
           </div>
         </div>
-
         <div class="garden-canvas-wrap">
           <canvas id="tulip-garden-canvas"></canvas>
           <span class="garden-hint">Click or tap anywhere in the patch to plant a tulip</span>
         </div>
       </section>
-
       <section id="notes">
         <div class="section-top">
           <h2>Little Notes</h2>
           <span class="section-note">Manveer &middot; Manahil &amp; Tanveer</span>
         </div>
-
         <div class="letter-box">
           <div class="letter-selector" id="note-tabs"></div>
           <h3 class="letter-heading" id="note-heading"></h3>
@@ -2309,7 +1654,6 @@ apke ghar mai sb kese hain?</div>
               <button class="btn primary" id="toggle-composer-btn" type="button">+ Write Note</button>
             </div>
           </div>
-
           <form class="composer" id="note-composer">
             <div class="composer-row">
               <input class="input" id="new-tag" type="text" maxlength="18" placeholder="Tab name (e.g. Tonight)" required />
@@ -2323,7 +1667,6 @@ apke ghar mai sb kese hain?</div>
           </form>
         </div>
       </section>
-
       <section>
         <div class="section-top">
           <h2>Where It Started</h2>
@@ -2360,7 +1703,6 @@ apke ghar mai sb kese hain?</div>
           </li>
         </ul>
       </section>
-
       <section id="promises">
         <div class="section-top">
           <h2>Small Promises</h2>
@@ -2398,7 +1740,6 @@ apke ghar mai sb kese hain?</div>
         </div>
       </section>
     </main>
-
     <footer>
       <span>8 Nov 2026 &middot; First Chat 9 Nov, 8:27 PM</span>
       <div class="btn-row">
@@ -2408,10 +1749,8 @@ apke ghar mai sb kese hain?</div>
       <span class="footer-sign">Manveer — Manahil &amp; Tanveer</span>
     </footer>
   </div>
-
   <button type="button" class="top-btn" id="top-btn" aria-label="Back to top" title="Back to top">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
     const START_MOMENT = new Date("2026-11-09T20:27:00");
     const STORAGE_KEY_NOTES = "mt_tulip_notes_v3";
@@ -2419,9 +1758,6 @@ apke ghar mai sb kese hain?</div>
     const STORAGE_KEY_GARDEN = "mt_tulip_garden_v2";
     const STORAGE_KEY_MODE = "mt_tulip_mode_v1";
     const STORAGE_KEY_FAV_SHAYARI = "mt_fav_shayari_v1";
-
-    const MUSIC_FOLDER = "music/";
-
     const DEFAULT_NOTES = [
       {
         label: "9 Nov · 8:27 PM",
@@ -2444,8 +1780,8 @@ apke ghar mai sb kese hain?</div>
         body: "Din guzarte ja rahe hain, aur har baat mein wohi pehle din jaisi apniyat aur khushi barkarar rahe."
       }
     ];
-
     const SHAYARI_LIST = [
+      // Sweet (30)
       { cat: "Sweet", text: "Baat sirf itni si hai ke tum achay lagte ho,\nBina kisi wajah ke mere dil ke paas lagte ho." },
       { cat: "Sweet", text: "Na koi badi khwahish hai, na lambe waadon ka shor,\nBas tum saath raho toh har din lagta hai kuch aur." },
       { cat: "Sweet", text: "Tumhari aik hansi hi kaafi hai din sanwarne ke liye,\nDil ko koi bada bahana nahi chahiye muskurane ke liye." },
@@ -2476,6 +1812,7 @@ apke ghar mai sb kese hain?</div>
       { cat: "Sweet", text: "Na jaane kyun tumse baat kar ke,\nSaari thakan ek pal mein door ho jati hai." },
       { cat: "Sweet", text: "Dil mein jitni bhi achhi baatein hain,\nUn sab ka taaluq kahin na kahin tumse hai." },
       { cat: "Sweet", text: "Tum meri zindagi ki woh pyari si aadat ho,\nJise chhodna nahi, umr bhar nibhana hai." },
+      // Late Talks / 8:27 PM (25)
       { cat: "Talks", text: "8:27 PM ka woh chota sa lamha,\nAaj bhi dil mein taaza phool ki tarah mehakta hai." },
       { cat: "Talks", text: "Ek 'Assalamualaikum' se shuru hui thi kahani,\nAb lagta hai puri zindagi tumhi se sunani." },
       { cat: "Talks", text: "Raat bhar baatein zaroori nahi,\nBas sone se pehle tumhari khairiyat mil jaye." },
@@ -2501,6 +1838,7 @@ apke ghar mai sb kese hain?</div>
       { cat: "Talks", text: "Phone ki battery kam ho toh chalega,\nBas hamari baaton ka silsila chalta rahe." },
       { cat: "Talks", text: "Tumhare ek 'kya kar rahe ho' se,\nMera poora mood theek ho jata hai." },
       { cat: "Talks", text: "Woh pehla din tha jab sirf naam jaante the,\nAur aaj ek doosre ki khamoshi bhi padh lete hain." },
+      // Tulips & Colors (25)
       { cat: "Tulips", text: "Tulips ki tarah naram hai tumhara andaaz,\nAur purple rang ki tarah alag hai tumhari pehchaan." },
       { cat: "Tulips", text: "Mera rang neela, tumhara rang purple,\nAur dono ko mila kar black mein sabse khoobsurat jodi." },
       { cat: "Tulips", text: "Ek phool agar dena ho toh tulip hi dunga,\nKyunki uski saadgi bilkul tumhari tarah hai." },
@@ -2526,6 +1864,7 @@ apke ghar mai sb kese hain?</div>
       { cat: "Tulips", text: "Tulips ke rang toh bohot se hote hain,\nPar meri pasand woh hai jo tumhein pasand ho." },
       { cat: "Tulips", text: "Black hamara common color hai,\nShayad kismat ne pehle hi hints diye the." },
       { cat: "Tulips", text: "Chai ki garam chuski aur halki thand,\nAur baaton mein tumhari wohi pyari si pasand." },
+      // Forever / Manveer (25)
       { cat: "Forever", text: "Manahil aur Tanveer — dono alag lafz the,\nMil kar 'Manveer' bane toh poori dua lagne lage." },
       { cat: "Forever", text: "8 November ko baat pakki hui,\nAur us din se meri har dua aur pakki hui." },
       { cat: "Forever", text: "Na jaldi hai kisi cheez ki, na shikwa hai kisi baat ka,\nBas har kadam par tumhara haath ho." },
@@ -2552,16 +1891,16 @@ apke ghar mai sb kese hain?</div>
       { cat: "Forever", text: "Aaj bhi pyara hai aur aane wala kal bhi,\nJab tak tumhara naam mere naam ke saath hai." },
       { cat: "Forever", text: "Hamesha khush raho, aabad raho aur muskurati raho,\nBas itni si dua hai Manveer ke liye." }
     ];
-
+    // Toast helper
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
     }
-
+    // Fallback handler for Google Drive heart image
     let heartFallbackTried = false;
     function handleHeartImgError(img) {
       if (!heartFallbackTried) {
@@ -2572,269 +1911,27 @@ apke ghar mai sb kese hain?</div>
         document.getElementById("heart-fallback").style.display = "block";
       }
     }
-
-    /* ================= SEPARATE BACKGROUND & PLAYLIST AUDIO ================= */
+    // Background music + manual toggle
     const bgMusic = document.getElementById("bg-music");
-    const playlistAudio = document.getElementById("playlist-audio");
-    const musicToggleHeader = document.getElementById("music-toggle");
-
-    const musicCard = document.getElementById("music-card");
-    const playPauseBtn = document.getElementById("play-pause-btn");
-    const prevTrackBtn = document.getElementById("prev-track-btn");
-    const nextTrackBtn = document.getElementById("next-track-btn");
-    const shuffleBtn = document.getElementById("shuffle-btn");
-    const repeatBtn = document.getElementById("repeat-btn");
-    const progressSlider = document.getElementById("progress-slider");
-    const volSlider = document.getElementById("vol-slider");
-    const currentTimeEl = document.getElementById("current-time");
-    const totalDurationEl = document.getElementById("total-duration");
-    const trackTitleEl = document.getElementById("track-title");
-    const trackArtistEl = document.getElementById("track-artist");
-    const trackKickerEl = document.getElementById("track-kicker");
-    const playlistListEl = document.getElementById("playlist-list");
-    const queueCountEl = document.getElementById("queue-count");
-    const playlistStatusEl = document.getElementById("playlist-status");
-
-    let ACTIVE_PLAYLIST = [];
-    let currentTrackIdx = 0;
-    let isShuffle = false;
-    let isRepeat = false;
-
-    bgMusic.volume = 0.65;
-    playlistAudio.volume = parseFloat(volSlider.value);
-
-    function formatTime(secs) {
-      if (isNaN(secs) || !isFinite(secs)) return "0:00";
-      const m = Math.floor(secs / 60);
-      const s = Math.floor(secs % 60);
-      return `${m}:${String(s).padStart(2, "0")}`;
+    const musicToggle = document.getElementById("music-toggle");
+    if (bgMusic) bgMusic.volume = 0.65;
+    function syncMusicUI() {
+      if (!bgMusic || !musicToggle) return;
+      const isPlaying = !bgMusic.paused;
+      musicToggle.textContent = isPlaying ? "♪ Pause" : "♪ Play";
+      musicToggle.classList.toggle("playing", isPlaying);
     }
-
-    function cleanFileTitle(filename) {
-      return decodeURIComponent(filename)
-        .replace(/\.(mp3|m4a|ogg|wav|flac|aac|webm)$/i, "")
-        .replace(/[-_]+/g, " ")
-        .trim();
-    }
-
-    async function loadMusicFolderTracks() {
-      const audioExts = /\.(mp3|m4a|ogg|wav|flac|aac|webm)$/i;
-      try {
-        const res = await fetch(MUSIC_FOLDER, { cache: "no-store" });
-        if (res.ok) {
-          const html = await res.text();
-          const doc = new DOMParser().parseFromString(html, "text/html");
-          const found = [];
-          const seen = new Set();
-
-          doc.querySelectorAll("a[href]").forEach((a) => {
-            const href = a.getAttribute("href");
-            if (!href || href.startsWith("?") || href.startsWith("#") || href.startsWith("..")) return;
-            const cleanPath = href.split("?")[0];
-            if (!audioExts.test(cleanPath)) return;
-            const fileName = cleanPath.split("/").pop();
-            const fullSrc = new URL(fileName, new URL(MUSIC_FOLDER, window.location.href)).href;
-            if (!seen.has(fullSrc)) {
-              seen.add(fullSrc);
-              found.push({
-                title: cleanFileTitle(fileName) || fileName,
-                artist: "music/ folder",
-                src: fullSrc
-              });
-            }
-          });
-
-          if (found.length) {
-            playlistStatusEl.textContent = `Loaded from ${MUSIC_FOLDER}`;
-            return found;
-          }
-        }
-      } catch (e) {}
-
-      playlistStatusEl.textContent = "music/ folder empty or listing off";
-      return [];
-    }
-
-    function syncBgUI() {
-      const playing = !bgMusic.paused;
-      musicToggleHeader.textContent = playing ? "♪ Pause" : "♪ Play";
-      musicToggleHeader.classList.toggle("playing", playing);
-    }
-
-    function syncPlaylistUI() {
-      const playing = !playlistAudio.paused && Boolean(playlistAudio.getAttribute("src"));
-      musicCard.classList.toggle("is-playing", playing);
-      playPauseBtn.textContent = playing ? "⏸" : "▶";
-    }
-
-    function renderPlaylist() {
-      queueCountEl.textContent = `${ACTIVE_PLAYLIST.length} ${ACTIVE_PLAYLIST.length === 1 ? "Track" : "Tracks"}`;
-      playlistListEl.innerHTML = "";
-      ACTIVE_PLAYLIST.forEach((track, i) => {
-        const li = document.createElement("li");
-        li.className = `track-item ${i === currentTrackIdx ? "active" : ""}`;
-        const isCurrentPlaying = i === currentTrackIdx && !playlistAudio.paused;
-        li.innerHTML = `
-          <div class="track-item-left">
-            <span class="track-num">${isCurrentPlaying ? "♪" : i + 1}</span>
-            <div class="track-item-info">
-              <span class="track-item-title">${track.title}</span>
-              <span class="track-item-artist">${track.artist}</span>
-            </div>
-          </div>
-          <span class="track-badge">${isCurrentPlaying ? "Playing" : (i === currentTrackIdx ? "Selected" : "Ready")}</span>
-        `;
-        li.addEventListener("click", () => loadPlaylistTrack(i, true));
-        playlistListEl.appendChild(li);
-      });
-    }
-
-    function loadPlaylistTrack(idx, autoPlay = false) {
-      if (!ACTIVE_PLAYLIST.length) {
-        trackTitleEl.textContent = "No Tracks";
-        trackArtistEl.textContent = "Add audio files to music/";
-        trackKickerEl.textContent = "0 / 0";
-        renderPlaylist();
-        return;
-      }
-      currentTrackIdx = ((idx % ACTIVE_PLAYLIST.length) + ACTIVE_PLAYLIST.length) % ACTIVE_PLAYLIST.length;
-      const track = ACTIVE_PLAYLIST[currentTrackIdx];
-      trackTitleEl.textContent = track.title;
-      trackArtistEl.textContent = track.artist;
-      trackKickerEl.textContent = `Track ${currentTrackIdx + 1} / ${ACTIVE_PLAYLIST.length}`;
-      progressSlider.value = 0;
-      currentTimeEl.textContent = "0:00";
-      totalDurationEl.textContent = "0:00";
-
-      playlistAudio.src = track.src.trim();
-      if (autoPlay) {
-        bgMusic.pause();
-        syncBgUI();
-        playlistAudio.play().then(() => {
-          syncPlaylistUI();
-          renderPlaylist();
-        }).catch(() => {
-          syncPlaylistUI();
-          renderPlaylist();
-        });
-      } else {
-        syncPlaylistUI();
-        renderPlaylist();
-      }
-    }
-
-    musicToggleHeader.addEventListener("click", (e) => {
+    musicToggle.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (!bgMusic) return;
       if (bgMusic.paused) {
-        playlistAudio.pause();
-        syncPlaylistUI();
-        renderPlaylist();
-        bgMusic.play().then(syncBgUI).catch(() => {});
+        bgMusic.play().then(syncMusicUI).catch(() => showToast("Tap anywhere to allow audio"));
       } else {
         bgMusic.pause();
-        syncBgUI();
+        syncMusicUI();
       }
     });
-
-    playPauseBtn.addEventListener("click", () => {
-      if (!ACTIVE_PLAYLIST.length) return;
-      if (!playlistAudio.getAttribute("src")) {
-        loadPlaylistTrack(currentTrackIdx, true);
-        return;
-      }
-      if (playlistAudio.paused) {
-        bgMusic.pause();
-        syncBgUI();
-        playlistAudio.play().then(() => {
-          syncPlaylistUI();
-          renderPlaylist();
-        }).catch(() => {});
-      } else {
-        playlistAudio.pause();
-        syncPlaylistUI();
-        renderPlaylist();
-      }
-    });
-
-    function playNextPlaylistTrack() {
-      if (!ACTIVE_PLAYLIST.length) return;
-      if (isShuffle && ACTIVE_PLAYLIST.length > 1) {
-        let next = currentTrackIdx;
-        while (next === currentTrackIdx) next = Math.floor(Math.random() * ACTIVE_PLAYLIST.length);
-        loadPlaylistTrack(next, true);
-      } else {
-        loadPlaylistTrack((currentTrackIdx + 1) % ACTIVE_PLAYLIST.length, true);
-      }
-    }
-
-    nextTrackBtn.addEventListener("click", playNextPlaylistTrack);
-    prevTrackBtn.addEventListener("click", () => loadPlaylistTrack(currentTrackIdx - 1, true));
-
-    shuffleBtn.addEventListener("click", () => {
-      isShuffle = !isShuffle;
-      shuffleBtn.classList.toggle("active", isShuffle);
-      showToast(isShuffle ? "Shuffle On" : "Shuffle Off");
-    });
-
-    repeatBtn.addEventListener("click", () => {
-      isRepeat = !isRepeat;
-      repeatBtn.classList.toggle("active", isRepeat);
-      showToast(isRepeat ? "Repeat One On" : "Repeat Off");
-    });
-
-    volSlider.addEventListener("input", (e) => {
-      playlistAudio.volume = parseFloat(e.target.value);
-    });
-
-    progressSlider.addEventListener("input", () => {
-      if (playlistAudio.duration) {
-        playlistAudio.currentTime = (progressSlider.value / 100) * playlistAudio.duration;
-      }
-    });
-
-    playlistAudio.addEventListener("timeupdate", () => {
-      if (playlistAudio.duration) {
-        progressSlider.value = (playlistAudio.currentTime / playlistAudio.duration) * 100;
-        currentTimeEl.textContent = formatTime(playlistAudio.currentTime);
-        totalDurationEl.textContent = formatTime(playlistAudio.duration);
-      }
-    });
-
-    playlistAudio.addEventListener("ended", () => {
-      if (isRepeat) {
-        playlistAudio.currentTime = 0;
-        playlistAudio.play().catch(() => {});
-      } else {
-        playNextPlaylistTrack();
-      }
-    });
-
-    playlistAudio.addEventListener("play", () => {
-      bgMusic.pause();
-      syncBgUI();
-      syncPlaylistUI();
-      renderPlaylist();
-    });
-
-    playlistAudio.addEventListener("pause", () => {
-      syncPlaylistUI();
-      renderPlaylist();
-    });
-
-    bgMusic.addEventListener("play", () => {
-      playlistAudio.pause();
-      syncPlaylistUI();
-      renderPlaylist();
-      syncBgUI();
-    });
-
-    bgMusic.addEventListener("pause", syncBgUI);
-
-    (async function initPlaylist() {
-      ACTIVE_PLAYLIST = await loadMusicFolderTracks();
-      loadPlaylistTrack(0, false);
-    })();
-
+    // Share button (Native Share API with clipboard fallback)
     document.getElementById("share-btn").addEventListener("click", async () => {
       const shareData = {
         title: "Manveer — Manahil & Tanveer",
@@ -2842,14 +1939,16 @@ apke ghar mai sb kese hain?</div>
         url: window.location.href
       };
       if (navigator.share) {
-        try { await navigator.share(shareData); } catch (err) {}
+        try {
+          await navigator.share(shareData);
+        } catch (err) {}
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(window.location.href).then(() => showToast("Link copied to share!"));
       } else {
         showToast("Copy the link from the address bar");
       }
     });
-
+    // Day / Evening palette toggle
     const modeToggle = document.getElementById("mode-toggle");
     function applyMode(isEvening) {
       document.body.classList.toggle("evening", isEvening);
@@ -2858,18 +1957,16 @@ apke ghar mai sb kese hain?</div>
     }
     try { applyMode(localStorage.getItem(STORAGE_KEY_MODE) === "evening"); } catch (e) {}
     modeToggle.addEventListener("click", () => applyMode(!document.body.classList.contains("evening")));
-
+    // Scroll progress bar, active nav link & back-to-top button
     const scrollFill = document.getElementById("scroll-fill");
     const topBtn = document.getElementById("top-btn");
     const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
     const trackedSections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-
     function updateScrollUI() {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       scrollFill.style.width = `${pct}%`;
       topBtn.classList.toggle("show", window.scrollY > 380);
-
       const marker = window.scrollY + window.innerHeight * 0.35;
       let activeId = "";
       trackedSections.forEach((sec) => { if (sec.offsetTop <= marker) activeId = sec.id; });
@@ -2878,14 +1975,13 @@ apke ghar mai sb kese hain?</div>
     window.addEventListener("scroll", updateScrollUI, { passive: true });
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     updateScrollUI();
-
+    // Reveal sections & chat stagger
     const msgRows = Array.from(document.querySelectorAll("#chat-thread .msg-row"));
     let chatPlayed = false;
     function playChatSequence() {
       msgRows.forEach((row) => row.classList.remove("shown"));
       msgRows.forEach((row, idx) => setTimeout(() => row.classList.add("shown"), idx * 190));
     }
-
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -2902,17 +1998,15 @@ apke ghar mai sb kese hain?</div>
     );
     document.querySelectorAll("section").forEach((sec) => observer.observe(sec));
     document.getElementById("replay-chat-btn").addEventListener("click", playChatSequence);
-
+    // Next monthly 9th helper
     function getNextNinth(fromDate) {
       const candidate = new Date(fromDate.getFullYear(), fromDate.getMonth(), 9, 20, 27, 0);
       if (candidate <= fromDate) candidate.setMonth(candidate.getMonth() + 1);
       return candidate;
     }
-
     function updateBirthdayCard(now, monthIndex, dayNum, prefix, labelName) {
       const isToday = now.getMonth() === monthIndex && now.getDate() === dayNum;
       const statusEl = document.getElementById(`${prefix}-status`);
-
       if (isToday) {
         document.getElementById(`${prefix}-days`).textContent = "0";
         document.getElementById(`${prefix}-hours`).textContent = "00";
@@ -2921,10 +2015,8 @@ apke ghar mai sb kese hain?</div>
         statusEl.textContent = `Happy Birthday, ${labelName}!`;
         return;
       }
-
       let target = new Date(now.getFullYear(), monthIndex, dayNum, 0, 0, 0);
       if (target <= now) target = new Date(now.getFullYear() + 1, monthIndex, dayNum, 0, 0, 0);
-
       let diff = target - now;
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
       diff %= 1000 * 60 * 60 * 24;
@@ -2933,24 +2025,20 @@ apke ghar mai sb kese hain?</div>
       const m = Math.floor(diff / (1000 * 60));
       diff %= 1000 * 60;
       const s = Math.floor(diff / 1000);
-
       document.getElementById(`${prefix}-days`).textContent = d;
       document.getElementById(`${prefix}-hours`).textContent = String(h).padStart(2, "0");
       document.getElementById(`${prefix}-mins`).textContent = String(m).padStart(2, "0");
       document.getElementById(`${prefix}-secs`).textContent = String(s).padStart(2, "0");
       statusEl.textContent = `Counting down to ${target.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`;
     }
-
     function updateClock() {
       const now = new Date();
       const rawDiff = now - START_MOMENT;
       const isFuture = rawDiff < 0;
       let diff = Math.abs(rawDiff);
-
       document.getElementById("clock-mode-label").textContent = isFuture
         ? "Counting down to 9 Nov 2026, 8:27 PM"
         : "Elapsed time since 9 Nov 2026, 8:27 PM";
-
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       diff %= 1000 * 60 * 60 * 24;
       const hours = Math.floor(diff / (1000 * 60 * 60));
@@ -2958,51 +2046,42 @@ apke ghar mai sb kese hain?</div>
       const minutes = Math.floor(diff / (1000 * 60));
       diff %= 1000 * 60;
       const seconds = Math.floor(diff / 1000);
-
       document.getElementById("days").textContent = days;
       document.getElementById("hours").textContent = String(hours).padStart(2, "0");
       document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
       document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
-
       const elapsedSeconds = Math.max(0, Math.floor(rawDiff / 1000));
       document.getElementById("heartbeats").textContent = Math.round((elapsedSeconds / 60) * 72).toLocaleString();
-
       const nextNinth = getNextNinth(now);
       const daysUntilNinth = Math.max(0, Math.ceil((nextNinth - now) / (1000 * 60 * 60 * 24)));
       document.getElementById("next-ninth").textContent =
         nextNinth.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ` (${daysUntilNinth}d)`;
-
       updateBirthdayCard(now, 6, 10, "t", "Tanveer");
       updateBirthdayCard(now, 7, 7, "m", "Manahil");
     }
     updateClock();
     setInterval(updateClock, 1000);
-
+    // Shayari Card Logic
     let favShayari = [];
     try {
       const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEY_FAV_SHAYARI));
       if (Array.isArray(savedFavs)) favShayari = savedFavs;
     } catch (e) {}
-
     let activeCat = "All";
     let filteredIndices = SHAYARI_LIST.map((_, i) => i);
     let currentPos = Math.floor(Math.random() * SHAYARI_LIST.length);
-
     const shayariStage = document.getElementById("shayari-stage");
     const shayariLines = document.getElementById("shayari-lines");
     const shayariCatLabel = document.getElementById("shayari-cat-label");
     const shayariIndex = document.getElementById("shayari-index");
     const shayariFavBtn = document.getElementById("shayari-fav-btn");
     const shayariTotalNote = document.getElementById("shayari-total-note");
-
     shayariTotalNote.textContent = `${SHAYARI_LIST.length} pyari lines · just for Manveer`;
-
     function getFilteredList() {
       if (activeCat === "All") return SHAYARI_LIST.map((_, i) => i);
       if (activeCat === "Favorites") return favShayari.filter((idx) => idx >= 0 && idx < SHAYARI_LIST.length);
       return SHAYARI_LIST.map((item, i) => (item.cat === activeCat ? i : -1)).filter((i) => i !== -1);
     }
-
     function renderShayari(animate = true) {
       const show = () => {
         if (filteredIndices.length === 0) {
@@ -3015,18 +2094,15 @@ apke ghar mai sb kese hain?</div>
         }
         if (currentPos >= filteredIndices.length) currentPos = 0;
         if (currentPos < 0) currentPos = filteredIndices.length - 1;
-
         const actualIdx = filteredIndices[currentPos];
         const entry = SHAYARI_LIST[actualIdx];
         shayariLines.textContent = entry.text;
         shayariCatLabel.textContent = entry.cat;
         shayariIndex.textContent = `${currentPos + 1} / ${filteredIndices.length}`;
-
         const isFav = favShayari.includes(actualIdx);
         shayariFavBtn.classList.toggle("active", isFav);
         shayariFavBtn.textContent = isFav ? "♥ Saved" : "♡ Save";
       };
-
       if (animate) {
         shayariStage.classList.add("fading");
         setTimeout(() => {
@@ -3037,7 +2113,6 @@ apke ghar mai sb kese hain?</div>
         show();
       }
     }
-
     document.querySelectorAll("#shayari-filters .pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#shayari-filters .pill").forEach((b) => b.classList.remove("active"));
@@ -3048,27 +2123,25 @@ apke ghar mai sb kese hain?</div>
         renderShayari(true);
       });
     });
-
     document.getElementById("shayari-next-btn").addEventListener("click", () => {
       if (!filteredIndices.length) return;
       currentPos = (currentPos + 1) % filteredIndices.length;
       renderShayari(true);
     });
-
     document.getElementById("shayari-prev-btn").addEventListener("click", () => {
       if (!filteredIndices.length) return;
       currentPos = (currentPos - 1 + filteredIndices.length) % filteredIndices.length;
       renderShayari(true);
     });
-
     document.getElementById("shayari-random-btn").addEventListener("click", () => {
       if (filteredIndices.length <= 1) return;
       let nextPos = currentPos;
-      while (nextPos === currentPos) nextPos = Math.floor(Math.random() * filteredIndices.length);
+      while (nextPos === currentPos) {
+        nextPos = Math.floor(Math.random() * filteredIndices.length);
+      }
       currentPos = nextPos;
       renderShayari(true);
     });
-
     shayariFavBtn.addEventListener("click", () => {
       if (!filteredIndices.length) return;
       const actualIdx = filteredIndices[currentPos];
@@ -3086,7 +2159,6 @@ apke ghar mai sb kese hain?</div>
       }
       renderShayari(false);
     });
-
     document.getElementById("shayari-copy-btn").addEventListener("click", () => {
       if (!filteredIndices.length) return;
       const text = SHAYARI_LIST[filteredIndices[currentPos]].text;
@@ -3096,15 +2168,13 @@ apke ghar mai sb kese hain?</div>
         showToast("Copy ready");
       }
     });
-
     renderShayari(false);
-
+    // Interactive Tulip Patch Canvas
     const gardenCanvas = document.getElementById("tulip-garden-canvas");
     const gCtx = gardenCanvas.getContext("2d");
     const tulipCountEl = document.getElementById("tulip-count");
     let selectedTulipColor = "#c9647d";
     let plantedTulips = [];
-
     function loadGarden() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_GARDEN));
@@ -3120,11 +2190,9 @@ apke ghar mai sb kese hain?</div>
         { nx: 0.80, color: "#e396ab", scale: 0.94 }
       ];
     }
-
     function saveGarden() {
       try { localStorage.setItem(STORAGE_KEY_GARDEN, JSON.stringify(plantedTulips)); } catch (e) {}
     }
-
     function resizeGardenCanvas() {
       const rect = gardenCanvas.parentElement.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3133,12 +2201,10 @@ apke ghar mai sb kese hain?</div>
       gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawGarden(rect.width, 230);
     }
-
     function drawSingleTulip(x, baseY, color, scale) {
       gCtx.save();
       gCtx.translate(x, baseY);
       gCtx.scale(scale, scale);
-
       gCtx.strokeStyle = "#556b58";
       gCtx.lineWidth = 3.2;
       gCtx.lineCap = "round";
@@ -3146,21 +2212,18 @@ apke ghar mai sb kese hain?</div>
       gCtx.moveTo(0, 0);
       gCtx.quadraticCurveTo(-4, -42, 0, -84);
       gCtx.stroke();
-
       gCtx.fillStyle = "#637d66";
       gCtx.beginPath();
       gCtx.moveTo(-1, -24);
       gCtx.quadraticCurveTo(-24, -36, -28, -62);
       gCtx.quadraticCurveTo(-10, -52, -1, -24);
       gCtx.fill();
-
       gCtx.fillStyle = "#556b58";
       gCtx.beginPath();
       gCtx.moveTo(1, -32);
       gCtx.quadraticCurveTo(24, -44, 28, -68);
       gCtx.quadraticCurveTo(10, -58, 1, -32);
       gCtx.fill();
-
       gCtx.fillStyle = color;
       gCtx.beginPath();
       gCtx.moveTo(-16, -86);
@@ -3169,17 +2232,14 @@ apke ghar mai sb kese hain?</div>
       gCtx.quadraticCurveTo(0, -78, -16, -86);
       gCtx.closePath();
       gCtx.fill();
-
       gCtx.strokeStyle = "rgba(255, 255, 255, 0.35)";
       gCtx.lineWidth = 1.3;
       gCtx.beginPath();
       gCtx.moveTo(0, -84);
       gCtx.quadraticCurveTo(0, -108, 0, -128);
       gCtx.stroke();
-
       gCtx.restore();
     }
-
     function drawGarden(w, h) {
       gCtx.clearRect(0, 0, w, h);
       gCtx.fillStyle = "rgba(85, 107, 88, 0.08)";
@@ -3190,11 +2250,9 @@ apke ghar mai sb kese hain?</div>
       gCtx.moveTo(0, h - 34);
       gCtx.lineTo(w, h - 34);
       gCtx.stroke();
-
       plantedTulips.forEach((t) => drawSingleTulip(t.nx * w, h - 28, t.color, t.scale || 1));
       tulipCountEl.textContent = `${plantedTulips.length} ${plantedTulips.length === 1 ? "tulip" : "tulips"} planted`;
     }
-
     document.querySelectorAll(".swatch-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".swatch-btn").forEach((b) => b.classList.remove("active"));
@@ -3202,7 +2260,6 @@ apke ghar mai sb kese hain?</div>
         selectedTulipColor = btn.dataset.color;
       });
     });
-
     gardenCanvas.addEventListener("click", (e) => {
       const rect = gardenCanvas.getBoundingClientRect();
       const nx = Math.max(0.06, Math.min(0.94, (e.clientX - rect.left) / rect.width));
@@ -3211,7 +2268,6 @@ apke ghar mai sb kese hain?</div>
       saveGarden();
       drawGarden(rect.width, 230);
     });
-
     document.getElementById("plant-bunch-btn").addEventListener("click", () => {
       const rect = gardenCanvas.getBoundingClientRect();
       for (let i = 0; i < 5; i++) {
@@ -3225,18 +2281,16 @@ apke ghar mai sb kese hain?</div>
       saveGarden();
       drawGarden(rect.width, 230);
     });
-
     document.getElementById("clear-garden-btn").addEventListener("click", () => {
       const rect = gardenCanvas.getBoundingClientRect();
       plantedTulips = [];
       saveGarden();
       drawGarden(rect.width, 230);
     });
-
     loadGarden();
     resizeGardenCanvas();
     window.addEventListener("resize", resizeGardenCanvas);
-
+    // Notes & Personal Note Composer
     let notes = [];
     try {
       const savedNotes = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES));
@@ -3244,17 +2298,14 @@ apke ghar mai sb kese hain?</div>
     } catch (e) {
       notes = [...DEFAULT_NOTES];
     }
-
     let currentNote = 0;
     const tabsEl = document.getElementById("note-tabs");
     const headingEl = document.getElementById("note-heading");
     const textEl = document.getElementById("note-text");
     const indexEl = document.getElementById("note-index");
-
     function persistNotes() {
       try { localStorage.setItem(STORAGE_KEY_NOTES, JSON.stringify(notes)); } catch (e) {}
     }
-
     function renderNote() {
       tabsEl.innerHTML = "";
       notes.forEach((n, i) => {
@@ -3268,41 +2319,34 @@ apke ghar mai sb kese hain?</div>
         });
         tabsEl.appendChild(btn);
       });
-
       const item = notes[currentNote];
       headingEl.textContent = item.title;
       textEl.textContent = item.body;
       indexEl.textContent = `${currentNote + 1} / ${notes.length}`;
     }
-
     document.getElementById("prev-btn").addEventListener("click", () => {
       currentNote = (currentNote - 1 + notes.length) % notes.length;
       renderNote();
     });
-
     document.getElementById("next-btn").addEventListener("click", () => {
       currentNote = (currentNote + 1) % notes.length;
       renderNote();
     });
-
     const composer = document.getElementById("note-composer");
     document.getElementById("toggle-composer-btn").addEventListener("click", () => {
       composer.classList.toggle("open");
       if (composer.classList.contains("open")) document.getElementById("new-tag").focus();
     });
-
     document.getElementById("cancel-note-btn").addEventListener("click", () => {
       composer.classList.remove("open");
       composer.reset();
     });
-
     composer.addEventListener("submit", (e) => {
       e.preventDefault();
       const label = document.getElementById("new-tag").value.trim();
       const title = document.getElementById("new-title").value.trim();
       const body = document.getElementById("new-body").value.trim();
       if (!label || !title || !body) return;
-
       notes.push({ label, title, body });
       currentNote = notes.length - 1;
       persistNotes();
@@ -3312,21 +2356,18 @@ apke ghar mai sb kese hain?</div>
       showToast("Note saved!");
     });
     renderNote();
-
+    // Promises Checklist
     let keptIds = [];
     try {
       const savedPromises = JSON.parse(localStorage.getItem(STORAGE_KEY_PROMISES));
       if (Array.isArray(savedPromises)) keptIds = savedPromises;
     } catch (e) {}
-
     const promiseButtons = document.querySelectorAll(".promise-item");
     const promiseTally = document.getElementById("promise-tally");
-
     function syncPromisesUI() {
       promiseButtons.forEach((btn) => btn.classList.toggle("kept", keptIds.includes(btn.dataset.id)));
       promiseTally.textContent = `${keptIds.length} / ${promiseButtons.length} marked`;
     }
-
     promiseButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.id;
@@ -3336,10 +2377,9 @@ apke ghar mai sb kese hain?</div>
       });
     });
     syncPromisesUI();
-
+    // Falling Tulip Petals
     const petalsLayer = document.getElementById("petals-layer");
     const petalColors = ["#df8299", "#e99ab0", "#d4728a", "#f2c2ce"];
-
     function spawnPetal(customLeft) {
       const el = document.createElement("div");
       el.className = "petal";
@@ -3349,28 +2389,23 @@ apke ghar mai sb kese hain?</div>
       const drift = (Math.random() - 0.5) * 120;
       const spin = (Math.random() > 0.5 ? 1 : -1) * (160 + Math.random() * 200);
       const color = petalColors[Math.floor(Math.random() * petalColors.length)];
-
       el.style.left = `${left}%`;
       el.style.animationDuration = `${duration}s`;
       el.style.animationDelay = `${delay}s`;
       el.style.setProperty("--drift", `${drift}px`);
       el.style.setProperty("--spin", `${spin}deg`);
       el.innerHTML = `<svg width="16" height="22" viewBox="0 0 16 22" fill="none"><path d="M8 1 C3 6, 1 13, 8 21 C15 13, 13 6, 8 1 Z" fill="${color}" /></svg>`;
-
       petalsLayer.appendChild(el);
       setTimeout(() => el.remove(), (duration + Math.abs(delay)) * 1000 + 500);
     }
-
     for (let i = 0; i < 8; i++) spawnPetal();
     setInterval(() => { if (petalsLayer.children.length < 14) spawnPetal(); }, 2400);
-
     const tulipCard = document.getElementById("tulip-card");
     tulipCard.addEventListener("click", () => {
       tulipCard.classList.add("bloomed");
       for (let i = 0; i < 5; i++) spawnPetal(65 + Math.random() * 25);
       setTimeout(() => tulipCard.classList.remove("bloomed"), 900);
     });
-
     document.getElementById("print-btn").addEventListener("click", () => window.print());
   </script>
 </body>
