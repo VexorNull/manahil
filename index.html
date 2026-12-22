@@ -436,6 +436,197 @@
       color: var(--tulip-deep);
       font-weight: 500;
     }
+    /* Music Player Card */
+    .player-card {
+      position: relative;
+      background:
+        radial-gradient(circle at top right, var(--tulip-mist), transparent 52%),
+        linear-gradient(180deg, var(--paper-elevated), var(--paper-soft));
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .player-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--tanveer-blue), var(--tulip), var(--manahil-purple));
+    }
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .vinyl-disc {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--paper-elevated) 0 11px, var(--tulip) 12px 15px, #1e1c20 16px 100%);
+      border: 2px solid var(--line-strong);
+      box-shadow: var(--shadow-soft);
+      flex-shrink: 0;
+      animation: spinDisc 9s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-disc.spinning {
+      animation-play-state: running;
+    }
+    @keyframes spinDisc {
+      to { transform: rotate(360deg); }
+    }
+    .player-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .player-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tulip-deep);
+      margin-bottom: 4px;
+    }
+    .player-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .player-progress-wrap {
+      margin: 12px 0 18px;
+    }
+    .player-seek {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      cursor: pointer;
+      accent-color: var(--tulip);
+    }
+    .player-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .player-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .p-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-soft);
+      color: var(--ink);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .p-btn:hover {
+      border-color: var(--tulip);
+      color: var(--tulip-deep);
+      transform: translateY(-1px);
+    }
+    .p-btn.play-main {
+      width: 48px;
+      height: 48px;
+      background: var(--tulip);
+      border-color: var(--tulip);
+      color: #fff;
+      font-size: 1.05rem;
+    }
+    .p-btn.play-main:hover {
+      background: var(--tulip-deep);
+      border-color: var(--tulip-deep);
+    }
+    .player-vol {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .player-vol input {
+      width: 86px;
+      accent-color: var(--tulip);
+      cursor: pointer;
+    }
+    .playlist-list {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .track-item {
+      width: 100%;
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .track-item:hover {
+      background: var(--paper-soft);
+      color: var(--ink);
+    }
+    .track-item.active {
+      background: var(--tulip-blush);
+      border-color: rgba(201, 100, 125, 0.28);
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .track-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tulip-deep);
+      flex-shrink: 0;
+    }
     /* Shayari Card */
     .shayari-card {
       position: relative;
@@ -1181,7 +1372,6 @@
       font-size: 1.35rem;
       color: var(--ink);
     }
-    /* Back to Top button */
     .top-btn {
       position: fixed;
       right: 20px;
@@ -1213,7 +1403,6 @@
       border-color: var(--tulip);
       color: var(--tulip-deep);
     }
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -1261,7 +1450,7 @@
       .promises-grid { grid-template-columns: 1fr; }
       .clock-row { grid-template-columns: repeat(2, 1fr); }
       .composer-row { grid-template-columns: 1fr; }
-      .letter-box, .heart-showcase, .shayari-card { padding: 24px 20px; }
+      .letter-box, .heart-showcase, .shayari-card, .player-card { padding: 24px 20px; }
       .milestones li { grid-template-columns: 1fr; gap: 6px; }
       footer { flex-direction: column; text-align: center; }
     }
@@ -1272,12 +1461,13 @@
     <div class="scroll-fill" id="scroll-fill"></div>
   </div>
   <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
-  <audio id="bg-music" src="https://files.catbox.moe/02xh3n.mp3" loop preload="auto" aria-hidden="true" style="display:none;"></audio>
+  <audio id="bg-music" src="https://files.catbox.moe/02xh3n.mp3" preload="auto" aria-hidden="true" style="display:none;"></audio>
   <div class="wrap">
     <header>
       <span class="brand-mark">Manveer <span>&middot;</span> M &amp; T</span>
       <nav class="nav-links" aria-label="Sections">
         <a href="#clock">Time</a>
+        <a href="#music">Music</a>
         <a href="#shayari">Shayari</a>
         <a href="#birthdays">Birthdays</a>
         <a href="#our-heart">Our Heart</a>
@@ -1364,6 +1554,42 @@
         <div class="clock-subbar">
           <span>Total heartbeats (~72 bpm): <strong id="heartbeats">0</strong></span>
           <span>Next monthly 9th: <strong id="next-ninth">—</strong></span>
+        </div>
+      </section>
+      <!-- Music Player Card -->
+      <section id="music">
+        <div class="section-top">
+          <h2>Our Playlist</h2>
+          <span class="section-note" id="playlist-status">Loading from music/ folder...</span>
+        </div>
+        <div class="player-card">
+          <div class="player-top">
+            <div class="vinyl-disc" id="vinyl-disc" aria-hidden="true"></div>
+            <div class="player-info">
+              <div class="player-kicker">Manveer Music</div>
+              <div class="player-title" id="track-title">Select a song</div>
+              <div class="player-sub" id="track-sub">Auto-loaded from GitHub music/ folder</div>
+            </div>
+          </div>
+          <div class="player-progress-wrap">
+            <input type="range" class="player-seek" id="seek-bar" min="0" max="100" value="0" aria-label="Seek audio" />
+            <div class="player-times">
+              <span id="cur-time">0:00</span>
+              <span id="dur-time">0:00</span>
+            </div>
+          </div>
+          <div class="player-controls">
+            <div class="player-btns">
+              <button type="button" class="p-btn" id="prev-track-btn" title="Previous">‹</button>
+              <button type="button" class="p-btn play-main" id="play-track-btn" title="Play / Pause">▶</button>
+              <button type="button" class="p-btn" id="next-track-btn" title="Next">›</button>
+            </div>
+            <div class="player-vol">
+              <span>Vol</span>
+              <input type="range" id="vol-bar" min="0" max="1" step="0.05" value="0.7" aria-label="Volume" />
+            </div>
+          </div>
+          <div class="playlist-list" id="playlist-list"></div>
         </div>
       </section>
       <!-- Couple Shayari Card -->
@@ -1758,6 +1984,15 @@ apke ghar mai sb kese hain?</div>
     const STORAGE_KEY_GARDEN = "mt_tulip_garden_v2";
     const STORAGE_KEY_MODE = "mt_tulip_mode_v1";
     const STORAGE_KEY_FAV_SHAYARI = "mt_fav_shayari_v1";
+
+    // ===== GitHub music/ Folder Auto-Loader Config =====
+    const GITHUB_USER = "VexorNull"; // apna GitHub username likhein
+    const GITHUB_REPO = "manahil";       // apni repository ka naam likhein
+    const MUSIC_FOLDER = "music";               // GitHub repo ke folder ka naam
+    const FALLBACK_TRACKS = [
+      { title: "Manveer Default Song", url: "https://files.catbox.moe/02xh3n.mp3" }
+    ];
+
     const DEFAULT_NOTES = [
       {
         label: "9 Nov · 8:27 PM",
@@ -1781,7 +2016,6 @@ apke ghar mai sb kese hain?</div>
       }
     ];
     const SHAYARI_LIST = [
-      // Sweet (30)
       { cat: "Sweet", text: "Baat sirf itni si hai ke tum achay lagte ho,\nBina kisi wajah ke mere dil ke paas lagte ho." },
       { cat: "Sweet", text: "Na koi badi khwahish hai, na lambe waadon ka shor,\nBas tum saath raho toh har din lagta hai kuch aur." },
       { cat: "Sweet", text: "Tumhari aik hansi hi kaafi hai din sanwarne ke liye,\nDil ko koi bada bahana nahi chahiye muskurane ke liye." },
@@ -1812,7 +2046,6 @@ apke ghar mai sb kese hain?</div>
       { cat: "Sweet", text: "Na jaane kyun tumse baat kar ke,\nSaari thakan ek pal mein door ho jati hai." },
       { cat: "Sweet", text: "Dil mein jitni bhi achhi baatein hain,\nUn sab ka taaluq kahin na kahin tumse hai." },
       { cat: "Sweet", text: "Tum meri zindagi ki woh pyari si aadat ho,\nJise chhodna nahi, umr bhar nibhana hai." },
-      // Late Talks / 8:27 PM (25)
       { cat: "Talks", text: "8:27 PM ka woh chota sa lamha,\nAaj bhi dil mein taaza phool ki tarah mehakta hai." },
       { cat: "Talks", text: "Ek 'Assalamualaikum' se shuru hui thi kahani,\nAb lagta hai puri zindagi tumhi se sunani." },
       { cat: "Talks", text: "Raat bhar baatein zaroori nahi,\nBas sone se pehle tumhari khairiyat mil jaye." },
@@ -1838,7 +2071,6 @@ apke ghar mai sb kese hain?</div>
       { cat: "Talks", text: "Phone ki battery kam ho toh chalega,\nBas hamari baaton ka silsila chalta rahe." },
       { cat: "Talks", text: "Tumhare ek 'kya kar rahe ho' se,\nMera poora mood theek ho jata hai." },
       { cat: "Talks", text: "Woh pehla din tha jab sirf naam jaante the,\nAur aaj ek doosre ki khamoshi bhi padh lete hain." },
-      // Tulips & Colors (25)
       { cat: "Tulips", text: "Tulips ki tarah naram hai tumhara andaaz,\nAur purple rang ki tarah alag hai tumhari pehchaan." },
       { cat: "Tulips", text: "Mera rang neela, tumhara rang purple,\nAur dono ko mila kar black mein sabse khoobsurat jodi." },
       { cat: "Tulips", text: "Ek phool agar dena ho toh tulip hi dunga,\nKyunki uski saadgi bilkul tumhari tarah hai." },
@@ -1864,7 +2096,6 @@ apke ghar mai sb kese hain?</div>
       { cat: "Tulips", text: "Tulips ke rang toh bohot se hote hain,\nPar meri pasand woh hai jo tumhein pasand ho." },
       { cat: "Tulips", text: "Black hamara common color hai,\nShayad kismat ne pehle hi hints diye the." },
       { cat: "Tulips", text: "Chai ki garam chuski aur halki thand,\nAur baaton mein tumhari wohi pyari si pasand." },
-      // Forever / Manveer (25)
       { cat: "Forever", text: "Manahil aur Tanveer — dono alag lafz the,\nMil kar 'Manveer' bane toh poori dua lagne lage." },
       { cat: "Forever", text: "8 November ko baat pakki hui,\nAur us din se meri har dua aur pakki hui." },
       { cat: "Forever", text: "Na jaldi hai kisi cheez ki, na shikwa hai kisi baat ka,\nBas har kadam par tumhara haath ho." },
@@ -1891,7 +2122,7 @@ apke ghar mai sb kese hain?</div>
       { cat: "Forever", text: "Aaj bhi pyara hai aur aane wala kal bhi,\nJab tak tumhara naam mere naam ke saath hai." },
       { cat: "Forever", text: "Hamesha khush raho, aabad raho aur muskurati raho,\nBas itni si dua hai Manveer ke liye." }
     ];
-    // Toast helper
+
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
@@ -1900,7 +2131,7 @@ apke ghar mai sb kese hain?</div>
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
     }
-    // Fallback handler for Google Drive heart image
+
     let heartFallbackTried = false;
     function handleHeartImgError(img) {
       if (!heartFallbackTried) {
@@ -1911,18 +2142,119 @@ apke ghar mai sb kese hain?</div>
         document.getElementById("heart-fallback").style.display = "block";
       }
     }
-    // Background music + manual toggle
+
+    // Audio + Header toggle + Player Card
     const bgMusic = document.getElementById("bg-music");
     const musicToggle = document.getElementById("music-toggle");
-    if (bgMusic) bgMusic.volume = 0.65;
-    function syncMusicUI() {
-      if (!bgMusic || !musicToggle) return;
-      const isPlaying = !bgMusic.paused;
-      musicToggle.textContent = isPlaying ? "♪ Pause" : "♪ Play";
-      musicToggle.classList.toggle("playing", isPlaying);
+    const vinylDisc = document.getElementById("vinyl-disc");
+    const trackTitleEl = document.getElementById("track-title");
+    const trackSubEl = document.getElementById("track-sub");
+    const playlistStatusEl = document.getElementById("playlist-status");
+    const playlistListEl = document.getElementById("playlist-list");
+    const playTrackBtn = document.getElementById("play-track-btn");
+    const prevTrackBtn = document.getElementById("prev-track-btn");
+    const nextTrackBtn = document.getElementById("next-track-btn");
+    const seekBar = document.getElementById("seek-bar");
+    const volBar = document.getElementById("vol-bar");
+    const curTimeEl = document.getElementById("cur-time");
+    const durTimeEl = document.getElementById("dur-time");
+
+    let tracks = [];
+    let currentTrack = 0;
+
+    if (bgMusic) {
+      bgMusic.loop = false;
+      bgMusic.volume = Number(volBar.value);
     }
-    musicToggle.addEventListener("click", (e) => {
-      e.stopPropagation();
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function cleanTrackName(filename) {
+      return filename.replace(/\.mp3$/i, "").replace(/[_-]+/g, " ").trim();
+    }
+
+    function syncMusicUI() {
+      const isPlaying = bgMusic && !bgMusic.paused;
+      if (musicToggle) {
+        musicToggle.textContent = isPlaying ? "♪ Pause" : "♪ Play";
+        musicToggle.classList.toggle("playing", isPlaying);
+      }
+      if (playTrackBtn) playTrackBtn.textContent = isPlaying ? "❚❚" : "▶";
+      if (vinylDisc) vinylDisc.classList.toggle("spinning", isPlaying);
+      document.querySelectorAll(".track-item").forEach((el, idx) => {
+        el.classList.toggle("active", idx === currentTrack);
+        const badge = el.querySelector(".track-badge");
+        if (badge) badge.textContent = idx === currentTrack ? (isPlaying ? "Playing" : "Ready") : "";
+      });
+    }
+
+    function renderPlaylist() {
+      playlistListEl.innerHTML = "";
+      tracks.forEach((t, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `track-item ${idx === currentTrack ? "active" : ""}`;
+        btn.innerHTML = `<span class="track-name">${idx + 1}. ${t.title}</span><span class="track-badge"></span>`;
+        btn.addEventListener("click", () => loadTrack(idx, true));
+        playlistListEl.appendChild(btn);
+      });
+      syncMusicUI();
+    }
+
+    function loadTrack(idx, autoPlay = false) {
+      if (!tracks.length || !bgMusic) return;
+      currentTrack = (idx + tracks.length) % tracks.length;
+      const item = tracks[currentTrack];
+      bgMusic.src = item.url;
+      trackTitleEl.textContent = item.title;
+      trackSubEl.textContent = `Track ${currentTrack + 1} of ${tracks.length}`;
+      seekBar.value = 0;
+      curTimeEl.textContent = "0:00";
+      durTimeEl.textContent = "0:00";
+      if (autoPlay) {
+        bgMusic.play().then(syncMusicUI).catch(() => showToast("Tap Play to allow audio"));
+      } else {
+        syncMusicUI();
+      }
+    }
+
+    async function fetchGitHubMusic() {
+      if (GITHUB_USER === "YOUR_GITHUB_USERNAME" || GITHUB_REPO === "YOUR_REPO_NAME") {
+        tracks = [...FALLBACK_TRACKS];
+        playlistStatusEl.textContent = "Set GitHub user/repo to auto-load";
+        renderPlaylist();
+        loadTrack(0, false);
+        return;
+      }
+      try {
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${MUSIC_FOLDER}`;
+        const res = await fetch(apiUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("Folder not found");
+        const files = await res.json();
+        const mp3s = files
+          .filter((f) => f.type === "file" && /\.mp3$/i.test(f.name))
+          .map((f) => ({ title: cleanTrackName(f.name), url: f.download_url }));
+        if (mp3s.length > 0) {
+          tracks = mp3s;
+          playlistStatusEl.textContent = `${tracks.length} song${tracks.length > 1 ? "s" : ""} in music/`;
+        } else {
+          tracks = [...FALLBACK_TRACKS];
+          playlistStatusEl.textContent = "No .mp3 in music/ yet";
+        }
+      } catch (e) {
+        tracks = [...FALLBACK_TRACKS];
+        playlistStatusEl.textContent = "Using default track";
+      }
+      renderPlaylist();
+      loadTrack(0, false);
+    }
+
+    function togglePlayPause() {
       if (!bgMusic) return;
       if (bgMusic.paused) {
         bgMusic.play().then(syncMusicUI).catch(() => showToast("Tap anywhere to allow audio"));
@@ -1930,8 +2262,33 @@ apke ghar mai sb kese hain?</div>
         bgMusic.pause();
         syncMusicUI();
       }
+    }
+
+    musicToggle.addEventListener("click", (e) => { e.stopPropagation(); togglePlayPause(); });
+    playTrackBtn.addEventListener("click", togglePlayPause);
+    prevTrackBtn.addEventListener("click", () => loadTrack(currentTrack - 1, true));
+    nextTrackBtn.addEventListener("click", () => loadTrack(currentTrack + 1, true));
+
+    if (bgMusic) {
+      bgMusic.addEventListener("play", syncMusicUI);
+      bgMusic.addEventListener("pause", syncMusicUI);
+      bgMusic.addEventListener("ended", () => loadTrack(currentTrack + 1, true));
+      bgMusic.addEventListener("timeupdate", () => {
+        if (!bgMusic.duration) return;
+        seekBar.value = (bgMusic.currentTime / bgMusic.duration) * 100;
+        curTimeEl.textContent = formatTime(bgMusic.currentTime);
+        durTimeEl.textContent = formatTime(bgMusic.duration);
+      });
+    }
+    seekBar.addEventListener("input", () => {
+      if (!bgMusic || !bgMusic.duration) return;
+      bgMusic.currentTime = (seekBar.value / 100) * bgMusic.duration;
     });
-    // Share button (Native Share API with clipboard fallback)
+    volBar.addEventListener("input", () => {
+      if (bgMusic) bgMusic.volume = Number(volBar.value);
+    });
+    fetchGitHubMusic();
+
     document.getElementById("share-btn").addEventListener("click", async () => {
       const shareData = {
         title: "Manveer — Manahil & Tanveer",
@@ -1939,16 +2296,14 @@ apke ghar mai sb kese hain?</div>
         url: window.location.href
       };
       if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-        } catch (err) {}
+        try { await navigator.share(shareData); } catch (err) {}
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(window.location.href).then(() => showToast("Link copied to share!"));
       } else {
         showToast("Copy the link from the address bar");
       }
     });
-    // Day / Evening palette toggle
+
     const modeToggle = document.getElementById("mode-toggle");
     function applyMode(isEvening) {
       document.body.classList.toggle("evening", isEvening);
@@ -1957,7 +2312,7 @@ apke ghar mai sb kese hain?</div>
     }
     try { applyMode(localStorage.getItem(STORAGE_KEY_MODE) === "evening"); } catch (e) {}
     modeToggle.addEventListener("click", () => applyMode(!document.body.classList.contains("evening")));
-    // Scroll progress bar, active nav link & back-to-top button
+
     const scrollFill = document.getElementById("scroll-fill");
     const topBtn = document.getElementById("top-btn");
     const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
@@ -1975,7 +2330,7 @@ apke ghar mai sb kese hain?</div>
     window.addEventListener("scroll", updateScrollUI, { passive: true });
     topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     updateScrollUI();
-    // Reveal sections & chat stagger
+
     const msgRows = Array.from(document.querySelectorAll("#chat-thread .msg-row"));
     let chatPlayed = false;
     function playChatSequence() {
@@ -1998,7 +2353,7 @@ apke ghar mai sb kese hain?</div>
     );
     document.querySelectorAll("section").forEach((sec) => observer.observe(sec));
     document.getElementById("replay-chat-btn").addEventListener("click", playChatSequence);
-    // Next monthly 9th helper
+
     function getNextNinth(fromDate) {
       const candidate = new Date(fromDate.getFullYear(), fromDate.getMonth(), 9, 20, 27, 0);
       if (candidate <= fromDate) candidate.setMonth(candidate.getMonth() + 1);
@@ -2061,7 +2416,7 @@ apke ghar mai sb kese hain?</div>
     }
     updateClock();
     setInterval(updateClock, 1000);
-    // Shayari Card Logic
+
     let favShayari = [];
     try {
       const savedFavs = JSON.parse(localStorage.getItem(STORAGE_KEY_FAV_SHAYARI));
@@ -2105,10 +2460,7 @@ apke ghar mai sb kese hain?</div>
       };
       if (animate) {
         shayariStage.classList.add("fading");
-        setTimeout(() => {
-          show();
-          shayariStage.classList.remove("fading");
-        }, 160);
+        setTimeout(() => { show(); shayariStage.classList.remove("fading"); }, 160);
       } else {
         show();
       }
@@ -2136,9 +2488,7 @@ apke ghar mai sb kese hain?</div>
     document.getElementById("shayari-random-btn").addEventListener("click", () => {
       if (filteredIndices.length <= 1) return;
       let nextPos = currentPos;
-      while (nextPos === currentPos) {
-        nextPos = Math.floor(Math.random() * filteredIndices.length);
-      }
+      while (nextPos === currentPos) nextPos = Math.floor(Math.random() * filteredIndices.length);
       currentPos = nextPos;
       renderShayari(true);
     });
@@ -2169,7 +2519,7 @@ apke ghar mai sb kese hain?</div>
       }
     });
     renderShayari(false);
-    // Interactive Tulip Patch Canvas
+
     const gardenCanvas = document.getElementById("tulip-garden-canvas");
     const gCtx = gardenCanvas.getContext("2d");
     const tulipCountEl = document.getElementById("tulip-count");
@@ -2178,10 +2528,7 @@ apke ghar mai sb kese hain?</div>
     function loadGarden() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_GARDEN));
-        if (Array.isArray(saved) && saved.length) {
-          plantedTulips = saved;
-          return;
-        }
+        if (Array.isArray(saved) && saved.length) { plantedTulips = saved; return; }
       } catch (e) {}
       plantedTulips = [
         { nx: 0.22, color: "#3b5998", scale: 0.96 },
@@ -2271,11 +2618,7 @@ apke ghar mai sb kese hain?</div>
     document.getElementById("plant-bunch-btn").addEventListener("click", () => {
       const rect = gardenCanvas.getBoundingClientRect();
       for (let i = 0; i < 5; i++) {
-        plantedTulips.push({
-          nx: 0.08 + Math.random() * 0.84,
-          color: selectedTulipColor,
-          scale: 0.86 + Math.random() * 0.24
-        });
+        plantedTulips.push({ nx: 0.08 + Math.random() * 0.84, color: selectedTulipColor, scale: 0.86 + Math.random() * 0.24 });
       }
       if (plantedTulips.length > 36) plantedTulips = plantedTulips.slice(-36);
       saveGarden();
@@ -2290,14 +2633,12 @@ apke ghar mai sb kese hain?</div>
     loadGarden();
     resizeGardenCanvas();
     window.addEventListener("resize", resizeGardenCanvas);
-    // Notes & Personal Note Composer
+
     let notes = [];
     try {
       const savedNotes = JSON.parse(localStorage.getItem(STORAGE_KEY_NOTES));
       notes = Array.isArray(savedNotes) && savedNotes.length ? savedNotes : [...DEFAULT_NOTES];
-    } catch (e) {
-      notes = [...DEFAULT_NOTES];
-    }
+    } catch (e) { notes = [...DEFAULT_NOTES]; }
     let currentNote = 0;
     const tabsEl = document.getElementById("note-tabs");
     const headingEl = document.getElementById("note-heading");
@@ -2313,10 +2654,7 @@ apke ghar mai sb kese hain?</div>
         btn.type = "button";
         btn.className = `pill ${i === currentNote ? "active" : ""}`;
         btn.textContent = n.label;
-        btn.addEventListener("click", () => {
-          currentNote = i;
-          renderNote();
-        });
+        btn.addEventListener("click", () => { currentNote = i; renderNote(); });
         tabsEl.appendChild(btn);
       });
       const item = notes[currentNote];
@@ -2324,23 +2662,14 @@ apke ghar mai sb kese hain?</div>
       textEl.textContent = item.body;
       indexEl.textContent = `${currentNote + 1} / ${notes.length}`;
     }
-    document.getElementById("prev-btn").addEventListener("click", () => {
-      currentNote = (currentNote - 1 + notes.length) % notes.length;
-      renderNote();
-    });
-    document.getElementById("next-btn").addEventListener("click", () => {
-      currentNote = (currentNote + 1) % notes.length;
-      renderNote();
-    });
+    document.getElementById("prev-btn").addEventListener("click", () => { currentNote = (currentNote - 1 + notes.length) % notes.length; renderNote(); });
+    document.getElementById("next-btn").addEventListener("click", () => { currentNote = (currentNote + 1) % notes.length; renderNote(); });
     const composer = document.getElementById("note-composer");
     document.getElementById("toggle-composer-btn").addEventListener("click", () => {
       composer.classList.toggle("open");
       if (composer.classList.contains("open")) document.getElementById("new-tag").focus();
     });
-    document.getElementById("cancel-note-btn").addEventListener("click", () => {
-      composer.classList.remove("open");
-      composer.reset();
-    });
+    document.getElementById("cancel-note-btn").addEventListener("click", () => { composer.classList.remove("open"); composer.reset(); });
     composer.addEventListener("submit", (e) => {
       e.preventDefault();
       const label = document.getElementById("new-tag").value.trim();
@@ -2356,7 +2685,7 @@ apke ghar mai sb kese hain?</div>
       showToast("Note saved!");
     });
     renderNote();
-    // Promises Checklist
+
     let keptIds = [];
     try {
       const savedPromises = JSON.parse(localStorage.getItem(STORAGE_KEY_PROMISES));
@@ -2377,7 +2706,7 @@ apke ghar mai sb kese hain?</div>
       });
     });
     syncPromisesUI();
-    // Falling Tulip Petals
+
     const petalsLayer = document.getElementById("petals-layer");
     const petalColors = ["#df8299", "#e99ab0", "#d4728a", "#f2c2ce"];
     function spawnPetal(customLeft) {
