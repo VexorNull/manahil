@@ -189,7 +189,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 13px;
+      gap: 12px;
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
@@ -774,6 +774,11 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .upload-label:hover {
+      border-color: var(--tulip);
+      color: var(--tulip-deep);
     }
     .playlist-list {
       margin-top: 20px;
@@ -801,6 +806,10 @@
       font-family: "Plus Jakarta Sans", sans-serif;
       font-size: 0.84rem;
       cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .track-item:hover {
+      background: var(--paper-soft);
     }
     .track-item.active {
       background: var(--tulip-blush);
@@ -832,6 +841,248 @@
       text-transform: uppercase;
       color: var(--tulip-deep);
       flex-shrink: 0;
+    }
+
+    /* ============ NEW PROFESSIONAL GALLERY CARD ============ */
+    .gallery-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 12%, var(--tulip-mist), transparent 46%),
+        radial-gradient(circle at 12% 88%, rgba(59, 89, 152, 0.06), transparent 48%),
+        linear-gradient(165deg, var(--paper-elevated), var(--paper-soft));
+      border: 1px solid var(--line-strong);
+      border-radius: 24px;
+      padding: 26px 24px 22px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+    .gallery-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3.5px;
+      background: linear-gradient(90deg, var(--manahil-purple), var(--tulip), var(--tanveer-blue));
+    }
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .gallery-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tulip-deep);
+      font-weight: 600;
+    }
+    .gallery-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--paper-soft);
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s var(--ease), border-color 0.3s ease, box-shadow 0.35s var(--ease);
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 100, 125, 0.45);
+      box-shadow: var(--shadow-lift);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 12px 10px;
+      background: linear-gradient(180deg, transparent, rgba(20, 16, 19, 0.76));
+      color: #fcfaf7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .gallery-item:hover .gallery-overlay,
+    .gallery-item:focus-visible .gallery-overlay {
+      opacity: 1;
+    }
+    .gallery-caption {
+      font-size: 0.76rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gallery-zoom-icon {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      flex-shrink: 0;
+    }
+    .gallery-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 42px 20px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 16px;
+      background: var(--paper);
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+    .gallery-empty strong {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    /* Fullscreen Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(16, 12, 15, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .lightbox-inner {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .lightbox-img {
+      max-width: 88vw;
+      max-height: 76vh;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      object-fit: contain;
+      background: #0d0a0c;
+    }
+    .lightbox-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: #f5eee9;
+      font-size: 0.82rem;
+    }
+    .lightbox-caption {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lightbox-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .lb-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5eee9;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.74rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .lb-btn:hover {
+      background: var(--tulip);
+      border-color: var(--tulip);
+    }
+    .lb-nav {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-size: 1.35rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lb-nav:hover {
+      background: var(--tulip);
+      border-color: var(--tulip);
+    }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .lb-close:hover {
+      background: var(--tulip);
+      border-color: var(--tulip);
     }
 
     /* Floating Mini Music Pill */
@@ -870,7 +1121,7 @@
       animation-play-state: paused;
     }
     .mini-disc.spinning { animation-play-state: running; }
-    .mini-info { min-width: 0; flex: 1; max-width: 140px; }
+    .mini-info { min-width: 0; flex: 1; max-width: 140px; cursor: pointer; }
     .mini-title {
       font-size: 0.74rem; font-weight: 500;
       color: var(--ink);
@@ -1260,7 +1511,7 @@
     .toast {
       position: fixed; bottom: 68px; left: 50%; transform: translateX(-50%) translateY(16px);
       background: var(--ink); color: var(--paper); padding: 8px 16px; border-radius: 999px;
-      font-size: 0.78rem; opacity: 0; pointer-events: none; z-index: 60;
+      font-size: 0.78rem; opacity: 0; pointer-events: none; z-index: 130;
       transition: opacity 0.25s ease, transform 0.25s var(--ease);
       white-space: nowrap;
     }
@@ -1309,7 +1560,9 @@
       .player-grid { grid-template-columns: 1fr; gap: 18px; }
       .turntable { width: 134px; height: 134px; }
       .vinyl-disc { width: 124px; height: 124px; }
-      .player-card { padding: 22px 16px 18px; }
+      .player-card, .gallery-card { padding: 22px 16px 18px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .gallery-overlay { opacity: 1; }
       .player-title { text-align: center; white-space: normal; }
       .player-sub { text-align: center; }
       .player-controls { flex-direction: column; gap: 12px; }
@@ -1320,6 +1573,9 @@
       .shayari-foot { justify-content: center; }
       .milestones li { grid-template-columns: 1fr; gap: 4px; }
       .msg-row { max-width: 90%; }
+      .lb-nav { width: 38px; height: 38px; font-size: 1.15rem; }
+      .lb-prev { left: 8px; }
+      .lb-next { right: 8px; }
       footer { flex-direction: column; text-align: center; }
     }
   </style>
@@ -1329,7 +1585,7 @@
     <div class="scroll-fill" id="scroll-fill"></div>
   </div>
   <div class="petals-layer" id="petals-layer" aria-hidden="true"></div>
-  <audio id="bg-music" src="https://files.catbox.moe/02xh3n.mp3" preload="auto" aria-hidden="true" style="display:none;"></audio>
+  <audio id="bg-music" preload="metadata" playsinline crossorigin="anonymous" aria-hidden="true" style="display:none;"></audio>
 
   <div class="wrap">
     <header>
@@ -1344,6 +1600,7 @@
       <nav class="nav-links" aria-label="Sections">
         <a href="#clock">Time</a>
         <a href="#music">Music</a>
+        <a href="#gallery">Gallery</a>
         <a href="#shayari">Shayari</a>
         <a href="#birthdays">Birthdays</a>
         <a href="#our-heart">Our Heart</a>
@@ -1432,8 +1689,8 @@
                   <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
                 </div>
                 <label class="upload-label">
-                  + Add MP3
-                  <input type="file" id="local-audio-input" accept="audio/mp3,audio/*" multiple hidden />
+                  + Add Audio
+                  <input type="file" id="local-audio-input" accept="audio/*" multiple hidden />
                 </label>
               </div>
               <div class="player-title" id="track-title">Select a song</div>
@@ -1461,6 +1718,34 @@
             </div>
           </div>
           <div class="playlist-list" id="playlist-list"></div>
+        </div>
+      </section>
+
+      <!-- ============ NEW SEPARATE GALLERY CARD ============ -->
+      <section id="gallery">
+        <div class="section-top">
+          <h2>Our Gallery</h2>
+          <span class="section-note" id="gallery-status">Loading from picture/ folder...</span>
+        </div>
+        <div class="gallery-card">
+          <div class="gallery-toolbar">
+            <div class="gallery-kicker">
+              <span>Manveer Moments &middot; Pictures</span>
+            </div>
+            <div class="gallery-meta">
+              <span id="gallery-count">0 photos</span>
+              <label class="upload-label">
+                + Add Photo
+                <input type="file" id="local-image-input" accept="image/*" multiple hidden />
+              </label>
+            </div>
+          </div>
+          <div class="gallery-grid" id="gallery-grid">
+            <div class="gallery-empty">
+              <strong>Loading memories...</strong>
+              Fetching pictures from the <code>picture/</code> folder.
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1703,6 +1988,23 @@ apke ghar mai sb kese hain?</div></div>
     </footer>
   </div>
 
+  <!-- Lightbox Modal for Gallery -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Close preview">✕</button>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous image">‹</button>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next image">›</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-img" id="lb-img" src="" alt="Gallery preview" />
+      <div class="lightbox-bar">
+        <span class="lightbox-caption" id="lb-caption"></span>
+        <div class="lightbox-actions">
+          <span id="lb-index">1 / 1</span>
+          <a class="lb-btn" id="lb-open" href="#" target="_blank" rel="noopener noreferrer">Open Original</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="mini-player" id="mini-player" aria-label="Mini music player">
     <div class="mini-disc" id="mini-disc"></div>
     <div class="mini-info" id="mini-jump">
@@ -1724,9 +2026,11 @@ apke ghar mai sb kese hain?</div></div>
     const STORAGE_KEY_MODE = "mt_tulip_mode_v1";
     const STORAGE_KEY_FAV_SHAYARI = "mt_fav_shayari_v1";
 
+    // Same GitHub Repository configuration for both Music & Gallery
     const GITHUB_USER = "VexorNull";
     const GITHUB_REPO = "manahil";
     const MUSIC_FOLDER = "music";
+    const PICTURE_FOLDER = "picture";
     const FALLBACK_TRACKS = [{ title: "Manveer Default Song", url: "https://files.catbox.moe/02xh3n.mp3" }];
 
     const DEFAULT_NOTES = [
@@ -1864,7 +2168,7 @@ apke ghar mai sb kese hain?</div></div>
       }
     }
 
-    // Music Engine
+    // ============ RELIABLE MUSIC ENGINE ============
     const bgMusic = document.getElementById("bg-music");
     const musicToggle = document.getElementById("music-toggle");
     const playerCard = document.getElementById("player-card");
@@ -1895,15 +2199,37 @@ apke ghar mai sb kese hain?</div></div>
     let currentTrack = 0;
     let isShuffle = false;
     let repeatMode = "all";
+    let audioUnlocked = false;
+    let pendingAutoPlay = false;
 
-    if (bgMusic) { bgMusic.loop = false; bgMusic.volume = Number(volBar.value); }
+    if (bgMusic) {
+      bgMusic.loop = false;
+      bgMusic.volume = Number(volBar.value);
+    }
+
+    // Unlock audio smoothly on first user interaction anywhere on the page
+    function unlockAudio() {
+      if (audioUnlocked || !bgMusic) return;
+      audioUnlocked = true;
+      if (pendingAutoPlay && tracks.length) {
+        pendingAutoPlay = false;
+        safePlay();
+      }
+      window.removeEventListener("pointerdown", unlockAudio);
+      window.removeEventListener("keydown", unlockAudio);
+    }
+    window.addEventListener("pointerdown", unlockAudio, { passive: true });
+    window.addEventListener("keydown", unlockAudio, { passive: true });
 
     function formatTime(sec) {
       if (!isFinite(sec) || sec < 0) return "0:00";
       return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
     }
-    function cleanTrackName(filename) {
-      return filename.replace(/\.(mp3|wav|ogg|m4a)$/i, "").replace(/[_-]+/g, " ").trim();
+    function cleanMediaName(filename) {
+      return filename
+        .replace(/\.(mp3|wav|ogg|m4a|aac|webm|jpg|jpeg|png|webp|gif|avif)$/i, "")
+        .replace(/[_-]+/g, " ")
+        .trim();
     }
     function updateSeekGradient() {
       const val = Number(seekBar.value);
@@ -1912,7 +2238,10 @@ apke ghar mai sb kese hain?</div></div>
     function syncMusicUI() {
       const isPlaying = bgMusic && !bgMusic.paused;
       playerCard.classList.toggle("is-playing", isPlaying);
-      if (musicToggle) { musicToggle.textContent = isPlaying ? "♪ Pause" : "♪ Play"; musicToggle.classList.toggle("playing", isPlaying); }
+      if (musicToggle) {
+        musicToggle.textContent = isPlaying ? "♪ Pause" : "♪ Play";
+        musicToggle.classList.toggle("playing", isPlaying);
+      }
       if (playTrackBtn) playTrackBtn.textContent = isPlaying ? "❚❚" : "▶";
       if (miniPlayBtn) miniPlayBtn.textContent = isPlaying ? "❚❚" : "▶";
       if (vinylDisc) vinylDisc.classList.toggle("spinning", isPlaying);
@@ -1923,6 +2252,33 @@ apke ghar mai sb kese hain?</div></div>
         const badge = el.querySelector(".track-badge");
         if (badge) badge.textContent = idx === currentTrack ? (isPlaying ? "Playing" : "Ready") : "";
       });
+    }
+    async function safePlay() {
+      if (!bgMusic || !tracks.length) return;
+      try {
+        if (!bgMusic.src || bgMusic.src === window.location.href) {
+          bgMusic.src = tracks[currentTrack].url;
+          bgMusic.load();
+        }
+        await bgMusic.play();
+        pendingAutoPlay = false;
+        syncMusicUI();
+      } catch (err) {
+        if (err && err.name === "NotAllowedError") {
+          pendingAutoPlay = true;
+          showToast("Tap Play once to start music");
+        } else {
+          // Retry once by reloading the current track source
+          try {
+            bgMusic.load();
+            await bgMusic.play();
+            syncMusicUI();
+          } catch (_) {
+            showToast("Track unavailable — skipping...");
+            if (tracks.length > 1) setTimeout(nextTrack, 700);
+          }
+        }
+      }
     }
     function renderPlaylist() {
       playlistListEl.innerHTML = "";
@@ -1940,13 +2296,17 @@ apke ghar mai sb kese hain?</div></div>
       if (!tracks.length || !bgMusic) return;
       currentTrack = (idx + tracks.length) % tracks.length;
       const item = tracks[currentTrack];
+      bgMusic.pause();
       bgMusic.src = item.url;
+      bgMusic.load();
       trackTitleEl.textContent = item.title;
       miniTitle.textContent = item.title;
       trackSubEl.textContent = `Track ${currentTrack + 1} of ${tracks.length}`;
-      seekBar.value = 0; updateSeekGradient();
-      curTimeEl.textContent = "0:00"; durTimeEl.textContent = "0:00";
-      if (autoPlay) bgMusic.play().then(syncMusicUI).catch(() => showToast("Tap Play to allow audio"));
+      seekBar.value = 0;
+      updateSeekGradient();
+      curTimeEl.textContent = "0:00";
+      durTimeEl.textContent = "0:00";
+      if (autoPlay) safePlay();
       else syncMusicUI();
     }
     function nextTrack() {
@@ -1964,24 +2324,43 @@ apke ghar mai sb kese hain?</div></div>
         const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${MUSIC_FOLDER}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Folder not found");
         const files = await res.json();
-        const mp3s = files.filter((f) => f.type === "file" && /\.mp3$/i.test(f.name)).map((f) => ({ title: cleanTrackName(f.name), url: f.download_url }));
-        if (mp3s.length > 0) { tracks = mp3s; playlistStatusEl.textContent = `${tracks.length} song${tracks.length > 1 ? "s" : ""} in music/`; }
-        else { tracks = [...FALLBACK_TRACKS]; playlistStatusEl.textContent = "No .mp3 in music/ yet"; }
-      } catch (e) { tracks = [...FALLBACK_TRACKS]; playlistStatusEl.textContent = "Using default track"; }
-      renderPlaylist(); loadTrack(0, false);
+        const audioFiles = files
+          .filter((f) => f.type === "file" && /\.(mp3|wav|ogg|m4a|aac|webm)$/i.test(f.name))
+          .map((f) => ({
+            title: cleanMediaName(f.name),
+            url: f.download_url || `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main/${MUSIC_FOLDER}/${encodeURIComponent(f.name)}`
+          }));
+        if (audioFiles.length > 0) {
+          tracks = audioFiles;
+          playlistStatusEl.textContent = `${tracks.length} song${tracks.length > 1 ? "s" : ""} in music/`;
+        } else {
+          tracks = [...FALLBACK_TRACKS];
+          playlistStatusEl.textContent = "No audio in music/ yet";
+        }
+      } catch (e) {
+        tracks = [...FALLBACK_TRACKS];
+        playlistStatusEl.textContent = "Using default track";
+      }
+      renderPlaylist();
+      loadTrack(0, false);
     }
     localAudioInput.addEventListener("change", (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      files.forEach((file) => tracks.push({ title: cleanTrackName(file.name), url: URL.createObjectURL(file) }));
+      const startIdx = tracks.length;
+      files.forEach((file) => tracks.push({ title: cleanMediaName(file.name), url: URL.createObjectURL(file) }));
       playlistStatusEl.textContent = `${tracks.length} tracks loaded`;
-      renderPlaylist(); loadTrack(tracks.length - files.length, true);
+      renderPlaylist();
+      loadTrack(startIdx, true);
       showToast(`Added ${files.length} local song${files.length > 1 ? "s" : ""}!`);
     });
     function togglePlayPause() {
-      if (!bgMusic) return;
-      if (bgMusic.paused) bgMusic.play().then(syncMusicUI).catch(() => showToast("Tap anywhere to allow audio"));
-      else { bgMusic.pause(); syncMusicUI(); }
+      if (!bgMusic || !tracks.length) return;
+      if (bgMusic.paused) safePlay();
+      else {
+        bgMusic.pause();
+        syncMusicUI();
+      }
     }
     musicToggle.addEventListener("click", (e) => { e.stopPropagation(); togglePlayPause(); });
     playTrackBtn.addEventListener("click", togglePlayPause);
@@ -1996,7 +2375,16 @@ apke ghar mai sb kese hain?</div></div>
     if (bgMusic) {
       bgMusic.addEventListener("play", syncMusicUI);
       bgMusic.addEventListener("pause", syncMusicUI);
-      bgMusic.addEventListener("ended", () => { if (repeatMode === "one") { bgMusic.currentTime = 0; bgMusic.play(); } else nextTrack(); });
+      bgMusic.addEventListener("ended", () => {
+        if (repeatMode === "one") { bgMusic.currentTime = 0; safePlay(); }
+        else nextTrack();
+      });
+      bgMusic.addEventListener("error", () => {
+        if (tracks.length > 1 && !bgMusic.paused) {
+          showToast("Skipping unreadable track");
+          nextTrack();
+        }
+      });
       bgMusic.addEventListener("timeupdate", () => {
         if (!bgMusic.duration) return;
         seekBar.value = (bgMusic.currentTime / bgMusic.duration) * 100;
@@ -2008,6 +2396,118 @@ apke ghar mai sb kese hain?</div></div>
     seekBar.addEventListener("input", () => { updateSeekGradient(); if (bgMusic && bgMusic.duration) bgMusic.currentTime = (seekBar.value / 100) * bgMusic.duration; });
     volBar.addEventListener("input", () => { if (bgMusic) bgMusic.volume = Number(volBar.value); });
     fetchGitHubMusic();
+
+    // ============ SEPARATE GALLERY ENGINE (picture/ folder) ============
+    const galleryGrid = document.getElementById("gallery-grid");
+    const galleryStatus = document.getElementById("gallery-status");
+    const galleryCount = document.getElementById("gallery-count");
+    const localImageInput = document.getElementById("local-image-input");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCaption = document.getElementById("lb-caption");
+    const lbIndex = document.getElementById("lb-index");
+    const lbOpen = document.getElementById("lb-open");
+    const lbClose = document.getElementById("lb-close");
+    const lbPrev = document.getElementById("lb-prev");
+    const lbNext = document.getElementById("lb-next");
+
+    let galleryImages = [];
+    let currentPhotoIdx = 0;
+
+    function renderGallery() {
+      galleryGrid.innerHTML = "";
+      galleryCount.textContent = `${galleryImages.length} ${galleryImages.length === 1 ? "photo" : "photos"}`;
+
+      if (!galleryImages.length) {
+        galleryGrid.innerHTML = `
+          <div class="gallery-empty">
+            <strong>No pictures in picture/ folder yet</strong>
+            Add JPG, PNG, or WEBP photos inside the <code>picture/</code> folder on GitHub, or tap <em>+ Add Photo</em> above to preview.
+          </div>
+        `;
+        return;
+      }
+
+      galleryImages.forEach((imgObj, idx) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "gallery-item";
+        card.setAttribute("aria-label", `Open ${imgObj.title}`);
+        card.innerHTML = `
+          <img src="${imgObj.url}" alt="${imgObj.title}" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-caption">${imgObj.title}</span>
+            <span class="gallery-zoom-icon">⤢</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openLightbox(idx));
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    function openLightbox(idx) {
+      if (!galleryImages.length) return;
+      currentPhotoIdx = (idx + galleryImages.length) % galleryImages.length;
+      const item = galleryImages[currentPhotoIdx];
+      lbImg.src = item.url;
+      lbImg.alt = item.title;
+      lbCaption.textContent = item.title;
+      lbIndex.textContent = `${currentPhotoIdx + 1} / ${galleryImages.length}`;
+      lbOpen.href = item.url;
+      lightbox.classList.add("open");
+      lightbox.setAttribute("aria-hidden", "false");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    lbClose.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", () => openLightbox(currentPhotoIdx - 1));
+    lbNext.addEventListener("click", () => openLightbox(currentPhotoIdx + 1));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(currentPhotoIdx - 1);
+      if (e.key === "ArrowRight") openLightbox(currentPhotoIdx + 1);
+    });
+
+    async function fetchGitHubPictures() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${PICTURE_FOLDER}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Folder not found");
+        const files = await res.json();
+        const imgs = files
+          .filter((f) => f.type === "file" && /\.(jpg|jpeg|png|webp|gif|avif)$/i.test(f.name))
+          .map((f) => ({
+            title: cleanMediaName(f.name),
+            url: f.download_url || `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main/${PICTURE_FOLDER}/${encodeURIComponent(f.name)}`
+          }));
+        galleryImages = imgs;
+        galleryStatus.textContent = imgs.length
+          ? `${imgs.length} photo${imgs.length > 1 ? "s" : ""} in picture/`
+          : "No images in picture/ yet";
+      } catch (e) {
+        galleryImages = [];
+        galleryStatus.textContent = "picture/ folder ready";
+      }
+      renderGallery();
+    }
+
+    localImageInput.addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach((file) => galleryImages.push({ title: cleanMediaName(file.name), url: URL.createObjectURL(file) }));
+      galleryStatus.textContent = `${galleryImages.length} photos loaded`;
+      renderGallery();
+      showToast(`Added ${files.length} photo${files.length > 1 ? "s" : ""}!`);
+    });
+
+    fetchGitHubPictures();
 
     // Theme & Scroll UI
     document.getElementById("share-btn").addEventListener("click", async () => {
